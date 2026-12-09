@@ -836,14 +836,6 @@ def card(record: dict, index: int, total: int) -> str:
     model = html.escape(record["model"])
     title = html.escape(record["title"])
     description = html.escape(record["description"])
-    meta_title = record.get("meta_title", "").strip()
-    meta_description = record.get("meta_description", "").strip()
-    if not meta_title or len(meta_title) > 65:
-        fail(f"{record['id']}: missing or overlong SEO meta title.")
-    if not meta_description or len(meta_description) > 165:
-        fail(f"{record['id']}: missing or overlong SEO meta description.")
-    meta_title = html.escape(meta_title)
-    meta_description = html.escape(meta_description)
     snapshot = html.escape(record["observation_snapshot"])
     href = html.escape(record["html"], quote=True)
     md_href = html.escape(f"sources/markdown/{Path(record['markdown']).name}", quote=True)
@@ -916,6 +908,14 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
     model = html.escape(record["model"])
     title = html.escape(record["title"])
     description = html.escape(record["description"])
+    meta_title = record.get("meta_title", "").strip()
+    meta_description = record.get("meta_description", "").strip()
+    if not meta_title or len(meta_title) > 65:
+        fail(f"{record['id']}: missing or overlong SEO meta title.")
+    if not meta_description or len(meta_description) > 165:
+        fail(f"{record['id']}: missing or overlong SEO meta description.")
+    meta_title = html.escape(meta_title)
+    meta_description = html.escape(meta_description)
     graph = html.escape(record["graph_approach"])
     prompt = html.escape(record["prompt_arrangement"])
     snapshot = html.escape(record["observation_snapshot"])
