@@ -836,6 +836,14 @@ def card(record: dict, index: int, total: int) -> str:
     model = html.escape(record["model"])
     title = html.escape(record["title"])
     description = html.escape(record["description"])
+    meta_title = record.get("meta_title", "").strip()
+    meta_description = record.get("meta_description", "").strip()
+    if not meta_title or len(meta_title) > 65:
+        fail(f"{record['id']}: missing or overlong SEO meta title.")
+    if not meta_description or len(meta_description) > 165:
+        fail(f"{record['id']}: missing or overlong SEO meta description.")
+    meta_title = html.escape(meta_title)
+    meta_description = html.escape(meta_description)
     snapshot = html.escape(record["observation_snapshot"])
     href = html.escape(record["html"], quote=True)
     md_href = html.escape(f"sources/markdown/{Path(record['markdown']).name}", quote=True)
@@ -931,7 +939,7 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="{description}">
+  <meta name="description" content="{meta_description}">
   <meta name="keywords" content="{html.escape(", ".join(page_profile["keywords"]), quote=True)}">
   <meta name="dio-odi:keyword-profile" content="{html.escape(page_profile["keyword_profile_id"], quote=True)}">
   <meta name="dio-odi:keyword-registry-version" content="{html.escape(registry_version, quote=True)}">
@@ -945,7 +953,7 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../assets/css/site.css">
   <script src="../assets/js/site.js" defer></script>
-  <title>{title} · DIO to DIO</title>
+  <title>{meta_title}</title>
 {schema_markup}  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body class="report-page">
