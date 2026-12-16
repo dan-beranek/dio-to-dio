@@ -9,28 +9,11 @@ function RawBlock(el)
   if el.format ~= "tex" then return nil end
   local s = el.text
   if s:match("\\begin{center}") and s:match("\\end{center}") then
-    local title = s:match("{\\LARGE%s*(.-)\\par}") or s:match("{\\Large%s*(.-)\\par}")
-    local byline = s:match("{\\large\\itshape%s*(.-)\\par}")
-    local author = s:match("{\\large%s+(.-)\\par}")
-    local rest = s
-    rest = rest:gsub("\\begin{center}", ""):gsub("\\end{center}", "")
-    rest = rest:gsub("{\\LARGE%s*.-\\par}", ""):gsub("{\\Large%s*.-\\par}", "")
-    rest = rest:gsub("{\\large\\itshape%s*.-\\par}", ""):gsub("{\\large%s*.-\\par}", "")
-    rest = rest:gsub("\\vspace%b{}", ""):gsub("\\par", "\n")
-    local details = {}
-    for line in rest:gmatch("[^\r\n]+") do
-      line = trim(line:gsub("[{}]", ""))
-      if line ~= "" then table.insert(details, line) end
-    end
-    local parts = { '<header class="source-title-block">' }
-    if title then table.insert(parts, '<div class="source-title">' .. html_escape(trim(title)) .. '</div>') end
-    if byline then table.insert(parts, '<div class="source-byline"><em>' .. html_escape(trim(byline)) .. '</em></div>') end
-    if author then table.insert(parts, '<div class="source-author">' .. html_escape(trim(author)) .. '</div>') end
-    for _, line in ipairs(details) do
-      table.insert(parts, '<div class="source-title-detail">' .. html_escape(line) .. '</div>')
-    end
-    table.insert(parts, '</header>')
-    return pandoc.RawBlock("html", table.concat(parts, "\n"))
+    -- Bibliographic title, author, affiliation, email and publication date are
+    -- rendered once by the shared HTML paper header from metadata/analyses.json.
+    -- Suppress the legacy source-level title block to prevent a duplicate title
+    -- and duplicate author/date signals in the full-text HTML representation.
+    return {}
   end
   -- A page break is a print-layout instruction, not report prose.
   if trim(s) == "\\newpage" then return {} end
