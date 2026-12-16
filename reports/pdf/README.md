@@ -13,7 +13,7 @@ The Leo AI page is the first pilot in a DIO-oriented publication experiment. Its
 
 The experiment tests whether a more explicit and consistent publication identity improves the report's referential continuity and reconstructability across search engines and scholarly discovery systems. This is an experimental objective, not a claim that Google Scholar will necessarily index the page or merge the HTML and PDF records.
 
-The page preserves the original catalogue record (description, producing system, observation snapshot, prompt arrangement, and graph approach) before the complete report text. The paper title is the sole H1; the research subtitle is H2; author details are H3; report sections and subsections follow a normalized heading hierarchy. Existing references are rendered as ordered lists.
+The page preserves the original catalogue record (description, producing system, observation snapshot, prompt arrangement, and graph approach) before the complete report text. The paper title is the sole H1. The author is the immediately following H3; affiliation, ORCID and plain-text email share the next H3 line, followed by the publication date. The model-context subtitle is styled as supporting text rather than inserted between title and author. Catalogue and report section headings remain smaller than the author line and follow a normalized hierarchy. Existing references are rendered as ordered lists.
 
 The remaining ten reports keep their current HTML pages under `/analyses/` while the pilot's presentation and discoverability are evaluated. If the pilot is accepted, the same publishing pattern can be extended through the shared generator.
 
