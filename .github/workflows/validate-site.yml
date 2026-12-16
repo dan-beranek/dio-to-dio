@@ -38,10 +38,12 @@ jobs:
         with:
           ref: ${{ github.head_ref || github.ref }}
           fetch-depth: 0
-      - name: Install Pandoc
+      - name: Install Pandoc and PDF typesetting toolchain
         run: |
           sudo apt-get update
-          sudo apt-get install --yes pandoc poppler-utils
+          sudo apt-get install --yes pandoc poppler-utils texlive-xetex texlive-latex-extra texlive-lang-cjk texlive-fonts-extra fonts-noto-cjk
+      - name: Generate and verify supplementary PDF editions
+        run: python3 scripts/build_abstract_pdf_editions.py
       - name: Compile the Python builder
         run: python3 -m py_compile scripts/build.py
       - name: Generate and validate the Leo AI scholarly HTML pilot
@@ -57,6 +59,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add reports/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html
+          git add reports/pdf/*-with-abstract-2026-12-16.pdf
           if git diff --cached --quiet; then
             echo "Tracked Leo AI HTML source is already current."
             exit 0
