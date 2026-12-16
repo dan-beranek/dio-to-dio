@@ -51,6 +51,64 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify the Leo AI scholarly HTML metadata and legacy redirect
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          page_file="$(mktemp)"
+          curl --fail --silent --show-error "${SITE_URL}sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html" --output "${page_file}"
+          python3 - "${page_file}" "${SITE_URL}sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf" <<'PY'
+          import html
+          import re
+          import sys
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          page = Path(sys.argv[1]).read_text(encoding="utf-8")
+          expected_pdf = sys.argv[2]
+
+          def meta(name):
+              values = []
+              for tag in re.findall(r"<meta\\b[^>]*>", page, re.I):
+                  n = re.search(r"""\\bname=["']([^"']+)["']""", tag, re.I)
+                  c = re.search(r"""\\bcontent=["']([^"']+)["']""", tag, re.I)
+                  if n and c and n.group(1).casefold() == name.casefold():
+                      values.append(html.unescape(c.group(1)))
+              return values
+
+          class Headings(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.levels = []
+              def handle_starttag(self, tag, attrs):
+                  if re.fullmatch(r"h[1-6]", tag):
+                      self.levels.append(int(tag[1]))
+
+          for name in ("citation_title", "citation_author", "citation_publication_date"):
+              assert len(meta(name)) == 1, name + " missing or duplicated"
+          assert meta("citation_pdf_url") == [expected_pdf], "Sibling PDF URL mismatch"
+          headings = Headings()
+          headings.feed(page)
+          assert headings.levels.count(1) == 1, "Expected exactly one H1"
+
+          catalogue = page.find('<section class="report-description shell"')
+          body = page.find('<article class="report-body"')
+          assert 0 <= catalogue < body, "Catalogue record must precede the report body"
+          assert all(text in page[catalogue:body] for text in (
+              "Catalogue record", "Report description", "Producing system",
+              "Observation snapshot", "Prompt arrangement", "Graph approach in this report"
+          )), "The full catalogue record is incomplete"
+          PY
+          rm -f "${page_file}"
+
+          redirect_file="$(mktemp)"
+          curl --fail --silent --show-error "${SITE_URL}analyses/leo-ai.html" --output "${redirect_file}"
+          grep -q 'name="robots" content="noindex,follow"' "${redirect_file}"
+          grep -q 'http-equiv="refresh"' "${redirect_file}"
+          grep -q 'rel="canonical"' "${redirect_file}"
+          rm -f "${redirect_file}"
+
       - name: Verify published report pages and metadata
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
@@ -64,6 +122,8 @@ jobs:
             "analyses/gemini-deep-research.html"
             "analyses/gemini-pro-latest.html"
             "analyses/leo-ai.html"
+            "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html"
+            "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf"
             "analyses/lumo.html"
             "analyses/mistral.html"
             "analyses/qwen.html"
