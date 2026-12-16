@@ -1189,10 +1189,10 @@ def validate_scholarly_report_page(
 ) -> None:
     def meta_values(name: str) -> list[str]:
         values = []
-        for match in re.finditer(r"<meta\\b[^>]*>", page_html, re.IGNORECASE):
+        for match in re.finditer(r"<meta\b[^>]*>", page_html, re.IGNORECASE):
             tag = match.group(0)
-            name_match = re.search(r"\\bname\\s*=\\s*(['\\"])(.*?)\\1", tag, re.IGNORECASE)
-            content_match = re.search(r"\\bcontent\\s*=\\s*(['\\"])(.*?)\\1", tag, re.IGNORECASE)
+            name_match = re.search(r"\bname\s*=\s*(['\"])(.*?)\1", tag, re.IGNORECASE)
+            content_match = re.search(r"\bcontent\s*=\s*(['\"])(.*?)\1", tag, re.IGNORECASE)
             if name_match and content_match and name_match.group(2).casefold() == name.casefold():
                 values.append(html.unescape(content_match.group(2)))
         return values
@@ -1213,15 +1213,15 @@ def validate_scholarly_report_page(
         if meta_values(name) != [value]:
             fail(f"{record['id']}: missing, duplicate, or incorrect {name} metadata.")
 
-    if len(re.findall(r"<h1\\b", page_html, re.IGNORECASE)) != 1:
+    if len(re.findall(r"<h1\b", page_html, re.IGNORECASE)) != 1:
         fail(f"{record['id']}: scholarly HTML must contain exactly one H1.")
-    if not re.search(r'<h1\\b[^>]*class=["\\'][^"\\']*\\bcitation_title\\b', page_html, re.IGNORECASE):
+    if not re.search(r'<h1\b[^>]*class=["\'][^"\']*\bcitation_title\b', page_html, re.IGNORECASE):
         fail(f"{record['id']}: H1 must carry the citation_title class.")
-    if not re.search(r'<h2\\b[^>]*class=["\\'][^"\\']*\\bcitation_subtitle\\b', page_html, re.IGNORECASE):
+    if not re.search(r'<h2\b[^>]*class=["\'][^"\']*\bcitation_subtitle\b', page_html, re.IGNORECASE):
         fail(f"{record['id']}: author-led research subtitle must be an H2.")
     for class_name in ("citation_author", "citation_affiliation", "citation_email", "citation_publication_date"):
         if not re.search(
-            rf'<h3\\b[^>]*class=["\\'][^"\\']*\\b{re.escape(class_name)}\\b',
+            rf'<h3\b[^>]*class=["\'][^"\']*\b{re.escape(class_name)}\b',
             page_html,
             re.IGNORECASE,
         ):
@@ -1249,7 +1249,7 @@ def validate_scholarly_report_page(
         "references", "bibliography", "works cited", "source citations", "sources",
     }
     has_references = any(item["title"].strip().casefold() in reference_labels for item in article_headings.headings)
-    if has_references and not re.search(r"<ol\\b", article_html, re.IGNORECASE):
+    if has_references and not re.search(r"<ol\b", article_html, re.IGNORECASE):
         fail(f"{record['id']}: a bibliography/reference section must use an ordered list.")
 
     if not pdf_path.is_file():
