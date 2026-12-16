@@ -534,7 +534,7 @@ def normalize_report_heading_levels(html_fragment: str) -> str:
         folded = title.casefold()
         if folded in top_level_labels or folded.startswith("appendix:"):
             return 2
-        numbered = re.match(r"^(\d+(?:\.\d+)*)(?:[.)]?\s+", title)
+        numbered = re.match(r"^(\d+(?:\.\d+)*)(?:[.)])?\s+", title)
         if numbered:
             depth = numbered.group(1).count(".") + 1
             return min(6, 1 + depth)
