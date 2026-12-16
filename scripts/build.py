@@ -983,8 +983,8 @@ def extract_opening_paper_material(html_fragment: str) -> tuple[str, str, str, s
         attrs = re.sub(r"\s+class\s*=\s*(['\"]).*?\1", "", attrs, flags=re.IGNORECASE)
         new_heading = '<h2 id="abstract-heading">Abstract</h2>'
     else:
-        if not re.search(r"\bid\s*=", attrs, re.IGNORECASE):
-            attrs += ' id="executive-summary-heading"'
+        attrs = re.sub(r"\s+id\s*=\s*(['\"]).*?\1", "", attrs, flags=re.IGNORECASE)
+        attrs += ' id="executive-summary-heading"'
         new_heading = f'<h{level}{attrs}>{candidate.group(3)}</h{level}>'
 
     summary = summary.replace(candidate.group(0), new_heading, 1)
@@ -1016,9 +1016,9 @@ def report_opening_markup(preamble: str, summary: str, summary_kind: str) -> str
 
     return (
         '<section class="report-paper-opening shell" '
-        'data-document-layer="paper-content">\\n'
-        + "\\n".join(opening_parts)
-        + "\\n</section>"
+        'data-document-layer="paper-content">\n'
+        + "\n".join(opening_parts)
+        + "\n</section>"
     )
 
 
