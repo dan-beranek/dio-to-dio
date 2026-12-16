@@ -918,12 +918,17 @@ def report_header_navigation(root_prefix: str = "../") -> str:
 
 
 
-def extract_opening_paper_material(html_fragment: str) -> tuple[str, str, str, str]:
-    """Promote a leading Abstract or Executive Summary ahead of catalogue metadata.
+def extract_opening_paper_material(
+    html_fragment: str,
+    abstract_override: list[str] | None = None,
+    report_id: str = "report",
+) -> tuple[str, str, str, str]:
+    """Promote source summary material or an explicit page-level abstract override.
 
     A plain, single-level Executive Summary is presented as Abstract. A structured
-    Executive Summary with its own subheadings retains its original label. The
-    source Markdown remains untouched.
+    Executive Summary with its own subheadings retains its original label. When no
+    source summary exists, an optional metadata override may supply the web-only
+    abstract without modifying the source Markdown or original PDF.
     """
     heading_pattern = re.compile(
         r"<h([1-6])\b([^>]*)>(.*?)</h\1\s*>", re.IGNORECASE | re.DOTALL
@@ -955,7 +960,24 @@ def extract_opening_paper_material(html_fragment: str) -> tuple[str, str, str, s
             break
 
     if candidate_index is None:
-        return "", "", html_fragment, ""
+        if abstract_override is None:
+            return "", "", html_fragment, ""
+        if (
+            not isinstance(abstract_override, list)
+            or not abstract_override
+            or any(not isinstance(item, str) or not item.strip() for item in abstract_override)
+        ):
+            fail(f"{report_id}: html_abstract_override must be a non-empty array of paragraph strings.")
+        abstract_html = "".join(
+            f"<p>{html.escape(item.strip())}</p>" for item in abstract_override
+        )
+        summary_html = (
+            '<h2 id="abstract-heading">Abstract</h2>' + abstract_html
+        )
+        return "", summary_html, html_fragment, "abstract"
+
+    if abstract_override is not None:
+        fail(f"{report_id}: do not combine html_abstract_override with a source Abstract/Executive Summary.")
 
     candidate = matches[candidate_index]
     level = int(candidate.group(1))
@@ -1072,7 +1094,9 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
     snapshot = html.escape(record["observation_snapshot"])
     page_url = urljoin(site_url, record["html"])
     preamble_html, summary_html, report_body_html, summary_kind = (
-        extract_opening_paper_material(html_fragment)
+        extract_opening_paper_material(
+            html_fragment, record.get("html_abstract_override"), record["id"]
+        )
     )
     opening_markup = report_opening_markup(
         preamble_html, summary_html, summary_kind
