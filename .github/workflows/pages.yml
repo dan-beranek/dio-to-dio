@@ -126,9 +126,9 @@ jobs:
           expected_pdf = sys.argv[2]
           def meta(name):
               found = []
-              for tag in re.findall(r"<meta\\b[^>]*>", page, re.I):
-                  n = re.search(r"""\\bname=["']([^"']+)["']""", tag, re.I)
-                  c = re.search(r"""\\bcontent=["']([^"']+)["']""", tag, re.I)
+              for tag in re.findall(r"<meta\b[^>]*>", page, re.I):
+                  n = re.search(r"""\bname=["']([^"']+)["']""", tag, re.I)
+                  c = re.search(r"""\bcontent=["']([^"']+)["']""", tag, re.I)
                   if n and c and n.group(1).casefold() == name.casefold():
                       found.append(html.unescape(c.group(1)))
               return found
@@ -136,8 +136,8 @@ jobs:
           assert len(meta("citation_author")) == 1, "citation_author missing or duplicated"
           assert len(meta("citation_publication_date")) == 1, "citation_publication_date missing or duplicated"
           assert meta("citation_pdf_url") == [expected_pdf], "citation_pdf_url does not point to the sibling PDF"
-          assert len(re.findall(r"<h1\\b", page, re.I)) == 1, "HTML must contain exactly one H1"
-          assert re.search(r"""<h1\\b[^>]*class=["'][^"']*\\bcitation_title\\b""", page, re.I), "H1 lacks citation_title class"
+          assert len(re.findall(r"<h1\b", page, re.I)) == 1, "HTML must contain exactly one H1"
+          assert re.search(r"""<h1\b[^>]*class=["'][^"']*\bcitation_title\b""", page, re.I), "H1 lacks citation_title class"
           PY
             rm -f "${page_file}"
           done
