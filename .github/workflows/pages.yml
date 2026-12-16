@@ -30,12 +30,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Install Pandoc and PDF typesetting toolchain
+      - name: Install Pandoc
         run: |
           sudo apt-get update
-          sudo apt-get install --yes pandoc poppler-utils texlive-xetex texlive-latex-extra texlive-lang-cjk texlive-fonts-extra fonts-noto-cjk
-      - name: Generate and verify supplementary PDF editions
-        run: python3 scripts/build_abstract_pdf_editions.py
+          sudo apt-get install --yes pandoc poppler-utils
       - name: Build static website
         run: python3 scripts/build.py
       - name: Upload Pages artifact
