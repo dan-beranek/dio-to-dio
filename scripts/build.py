@@ -1052,12 +1052,22 @@ def validate_report_layer_order(page_html: str, report_id: str) -> None:
     catalogue_start = page_html.find(
         '<section class="report-description report-catalogue-record shell"'
     )
+    publication_note_start = page_html.find(
+        '<div class="report-rendered-heading"'
+    )
     article_start = page_html.find('<article class="report-body"')
 
     if catalogue_start < 0 or article_start < 0 or catalogue_start > article_start:
         fail(f"{report_id}: catalogue metadata must precede the remaining report body.")
     if 'data-document-layer="catalogue-metadata"' not in page_html[catalogue_start:article_start]:
         fail(f"{report_id}: catalogue metadata layer marker is missing.")
+    if (
+        publication_note_start < catalogue_start
+        or publication_note_start > article_start
+        or 'data-document-layer="publication-metadata"' not in page_html[publication_note_start:article_start]
+        or 'data-metadata-kind="source-rendering-note"' not in page_html[publication_note_start:article_start]
+    ):
+        fail(f"{report_id}: the source-rendering note must be a separate publication-metadata layer.")
     if opening_start >= 0 and opening_start > catalogue_start:
         fail(f"{report_id}: opening paper content must precede the catalogue record.")
     if opening_start >= 0 and 'data-document-layer="paper-content"' not in page_html[opening_start:catalogue_start]:
@@ -1174,7 +1184,7 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
       </dl>
     </section>
     <section class="report-rendered shell">
-      <div class="report-rendered-heading">
+      <div class="report-rendered-heading" data-document-layer="publication-metadata" data-metadata-kind="source-rendering-note" role="note">
         <p class="eyebrow">Original report</p>
         <p>The report is rendered from the unchanged Markdown source. The original PDF and Markdown files are available above.</p>
       </div>
@@ -1467,7 +1477,7 @@ def scholarly_report_page(
       </dl>
     </section>
     <section class="report-rendered shell">
-      <div class="report-rendered-heading">
+      <div class="report-rendered-heading" data-document-layer="publication-metadata" data-metadata-kind="source-rendering-note" role="note">
         <p class="eyebrow">Original report</p>
         <p>The report is rendered from the unchanged Markdown source. The original PDF and Markdown files are available above.</p>
       </div>
@@ -1534,14 +1544,20 @@ def validate_scholarly_pilot_page(page_html: str, record: dict, site_url: str, p
     catalogue_start = page_html.find(
         '<section class="report-description report-catalogue-record shell"'
     )
+    publication_note_start = page_html.find(
+        '<div class="report-rendered-heading"'
+    )
     article_start = page_html.find('<article class="report-body"')
     article_end = page_html.find("</article>", article_start)
     if (
-        abstract_start < 0 or catalogue_start < 0 or article_start < 0
-        or not (abstract_start < catalogue_start < article_start)
+        abstract_start < 0 or catalogue_start < 0 or publication_note_start < 0
+        or article_start < 0
+        or not (abstract_start < catalogue_start < publication_note_start < article_start)
+        or 'data-document-layer="publication-metadata"' not in page_html[publication_note_start:article_start]
+        or 'data-metadata-kind="source-rendering-note"' not in page_html[publication_note_start:article_start]
         or article_end < 0
     ):
-        fail("leo-ai: Abstract must precede the separate catalogue record and report body.")
+        fail("leo-ai: Abstract, Catalogue record, publication note and paper body must remain separate, ordered layers.")
     catalogue_html = page_html[catalogue_start:article_start]
     catalogue_text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", catalogue_html)).split())
     for value in (record["description"], record["model"], record["observation_snapshot"], record["prompt_arrangement"], record["graph_approach"]):
