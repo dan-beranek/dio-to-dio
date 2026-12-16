@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the DIO to DIO static portfolio from unchanged Markdown/PDF sources."""
 from __future__ import annotations
-import hashlib, html, json, re, shutil, subprocess, sys, urllib.request
+import argparse, hashlib, html, json, re, shutil, subprocess, sys, urllib.request
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import quote, urljoin
@@ -621,6 +621,19 @@ def report_schema_nodes(record: dict, site_url: str, config: dict, keyword_profi
         "publisher": person_ref,
         "mainEntityOfPage": {"@id": page_id}
     }
+    if record.get("id") == "leo-ai":
+        citation_date = record.get("citation_publication_date", "").replace("/", "-")
+        work.update({
+            "@type": "ScholarlyArticle",
+            "headline": record["title"],
+            "genre": "Author-led research report",
+            "datePublished": citation_date,
+            "author": person_ref,
+            "isAccessibleForFree": True,
+            "associatedMedia": {
+                "@id": dataset_id + "-distribution-" + record["id"] + "-pdf"
+            }
+        })
     return page, work
 
 
@@ -885,9 +898,9 @@ def resource_menu(mobile: bool = False) -> str:
         </div>'''
 
 
-def report_header_navigation() -> str:
+def report_header_navigation(root_prefix: str = "../") -> str:
     desktop = f'''<nav class="primary-nav" aria-label="Report navigation">
-        <a href="../">All analyses</a>
+        <a href="{root_prefix}#analyses">All analyses</a>
         <a href="https://github.com/dan-beranek/dio-to-dio" target="_blank" rel="noopener noreferrer">Website repository (GitHub)</a>
         {resource_menu()}
       </nav>'''
@@ -895,7 +908,7 @@ def report_header_navigation() -> str:
         <summary class="mobile-menu-toggle" aria-label="Toggle navigation"><span class="menu-icon" aria-hidden="true"></span></summary>
         <div class="mobile-menu-panel">
           <nav aria-label="Mobile navigation">
-            <a href="../">All analyses</a>
+            <a href="{root_prefix}#analyses">All analyses</a>
             <a href="https://github.com/dan-beranek/dio-to-dio">Source repository</a>
             {resource_menu(True)}
           </nav>
@@ -1002,7 +1015,355 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
 </html>
 '''
 
+
+def normalize_scholarly_report_headings(html_fragment: str, paper_title: str) -> str:
+    """Remove the embedded source title block and map the report to one H1 hierarchy."""
+    html_fragment = re.sub(
+        r'<header class="source-title-block">[\s\S]*?</header>',
+        "",
+        html_fragment,
+        count=1,
+    )
+    pattern = re.compile(r"<h([1-6])\b([^>]*)>(.*?)</h\1\s*>", re.IGNORECASE | re.DOTALL)
+    matches = list(pattern.finditer(html_fragment))
+    if not matches:
+        fail("Leo AI report body contains no semantic headings.")
+
+    def heading_text(value: str) -> str:
+        value = re.sub(r"<[^>]+>", " ", value)
+        return " ".join(html.unescape(value).split())
+
+    # If the title also appears as a Markdown heading, suppress that duplicate.
+    if heading_text(matches[0].group(3)).casefold() == paper_title.strip().casefold():
+        first = matches[0]
+        html_fragment = html_fragment[:first.start()] + html_fragment[first.end():]
+        matches = list(pattern.finditer(html_fragment))
+
+    heading_records = [
+        {
+            "level": int(match.group(1)),
+            "attrs": match.group(2),
+            "inner": match.group(3),
+            "title": heading_text(match.group(3)),
+        }
+        for match in matches
+    ]
+    numbered_major_levels = [
+        item["level"]
+        for item in heading_records
+        if re.match(r"^\d+[.)]?\s+", item["title"])
+    ]
+    source_main_level = min(numbered_major_levels) if numbered_major_levels else min(
+        item["level"] for item in heading_records
+    )
+    top_level_labels = {
+        "abstract",
+        "executive summary",
+        "references",
+        "bibliography",
+        "works cited",
+        "appendix",
+        "authorship and ai use",
+        "acknowledgements",
+        "acknowledgments",
+    }
+
+    replacements = []
+    for match, item in zip(matches, heading_records):
+        label = item["title"].strip()
+        numbered = re.match(r"^(\d+(?:\.\d+)*)(?:[.)])?\s+", label)
+        if numbered:
+            depth = numbered.group(1).count(".") + 1
+            target_level = min(6, depth + 1)
+        elif label.casefold() in top_level_labels or label.casefold().startswith("appendix:"):
+            target_level = 2
+        else:
+            target_level = min(6, max(3, 2 + item["level"] - source_main_level))
+        replacements.append((
+            match.start(),
+            match.end(),
+            f'<h{target_level}{item["attrs"]}>{item["inner"]}</h{target_level}>',
+        ))
+
+    output = []
+    cursor = 0
+    for start, end, replacement in replacements:
+        output.append(html_fragment[cursor:start])
+        output.append(replacement)
+        cursor = end
+    output.append(html_fragment[cursor:])
+    return "".join(output)
+
+
+def redirect_page(target_url: str, title: str) -> str:
+    target = html.escape(target_url, quote=True)
+    safe_title = html.escape(title)
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,follow">
+  <meta http-equiv="refresh" content="0;url={target}">
+  <link rel="canonical" href="{target}">
+  <title>Moved: {safe_title}</title>
+  <script>window.location.replace("{target}");</script>
+</head>
+<body>
+  <p>This report has moved to its full-text publication page: <a href="{target}">{safe_title}</a>.</p>
+</body>
+</html>
+'''
+
+
+def scholarly_report_page(
+    record: dict,
+    index: int,
+    total: int,
+    html_fragment: str,
+    site_url: str,
+    structured_data: dict,
+    integrity_records: list,
+    all_records: list,
+    keyword_profiles: dict,
+    registry_version: str,
+    manifest_url: str,
+    project_metadata: dict,
+) -> str:
+    if record.get("id") != "leo-ai":
+        fail("The scholarly pilot renderer is restricted to the Leo AI report.")
+
+    model = html.escape(record["model"])
+    title = html.escape(record["title"])
+    description = html.escape(record["description"])
+    graph = html.escape(record["graph_approach"])
+    prompt = html.escape(record["prompt_arrangement"])
+    snapshot = html.escape(record["observation_snapshot"])
+    meta_title = record.get("meta_title", "").strip()
+    meta_description = record.get("meta_description", "").strip()
+    if not meta_title or len(meta_title) > 65:
+        fail("leo-ai: missing or overlong SEO meta title.")
+    if not meta_description or len(meta_description) > 165:
+        fail("leo-ai: missing or overlong SEO meta description.")
+
+    citation_date = record.get("citation_publication_date", "")
+    date_match = re.fullmatch(r"(\d{4})/(\d{1,2})/(\d{1,2})", citation_date)
+    if not date_match:
+        fail("leo-ai: citation_publication_date must be YYYY/M/D.")
+    year, month, day = date_match.groups()
+    month_int, day_int = int(month), int(day)
+    if not (1 <= month_int <= 12 and 1 <= day_int <= 31):
+        fail("leo-ai: invalid citation publication date.")
+    publication_iso = f"{year}-{month_int:02d}-{day_int:02d}"
+    month_names = (
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+    )
+    publication_display = f"{month_names[month_int - 1]} {day_int}, {year}"
+
+    author_value = project_metadata.get("publication_author", "Daniel Beránek")
+    affiliation_value = project_metadata.get(
+        "publication_affiliation", "Independent Researcher, Brno, Czech Republic"
+    )
+    email_value = project_metadata.get("publication_author_email", "dan@danielberanek.cz")
+    language = html.escape(project_metadata.get("publication_language", "en"))
+    author = html.escape(author_value)
+    affiliation = html.escape(affiliation_value)
+    author_email = html.escape(email_value)
+
+    html_fragment = normalize_scholarly_report_headings(html_fragment, record["title"])
+    page_url = urljoin(site_url, record["html"])
+    pdf_filename = Path(record["pdf"]).name
+    pdf_url = urljoin(site_url, "sources/pdf/" + pdf_filename)
+    canonical = html.escape(page_url, quote=True)
+    pdf_url_escaped = html.escape(pdf_url, quote=True)
+    root_prefix = "../../"
+    toc_markup = report_toc_markup(html_fragment, page_url)
+
+    page_profile = keyword_profiles.get(record["id"])
+    if page_profile is None:
+        fail("Missing keyword surface profile for Leo AI.")
+    schema = build_jsonld(
+        structured_data, site_url, all_records, integrity_records,
+        current_record=record, keyword_profiles=keyword_profiles
+    )
+    schema_markup = jsonld_script(schema)
+
+    citation_keywords = html.escape("; ".join(page_profile["keywords"]), quote=True)
+    pdf_link = html.escape(pdf_filename, quote=True)
+    md_link = html.escape("../markdown/" + Path(record["markdown"]).name, quote=True)
+
+    return f'''<!doctype html>
+<html lang="{language}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="{html.escape(meta_description, quote=True)}">
+  <meta name="keywords" content="{html.escape(", ".join(page_profile["keywords"]), quote=True)}">
+  <meta name="dio-odi:keyword-profile" content="{html.escape(page_profile["keyword_profile_id"], quote=True)}">
+  <meta name="dio-odi:keyword-registry-version" content="{html.escape(registry_version, quote=True)}">
+  <meta name="citation_title" content="{title}">
+  <meta name="citation_author" content="{author}">
+  <meta name="citation_author_institution" content="{affiliation}">
+  <meta name="citation_author_email" content="{author_email}">
+  <meta name="citation_publication_date" content="{html.escape(citation_date, quote=True)}">
+  <meta name="citation_language" content="{language}">
+  <meta name="citation_keywords" content="{citation_keywords}">
+  <meta name="citation_pdf_url" content="{pdf_url_escaped}">
+  <meta name="DC.title" content="{title}">
+  <meta name="DC.creator" content="{author}">
+  <meta name="DC.date" content="{publication_iso}">
+  <meta name="DC.identifier" content="{pdf_url_escaped}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:site_name" content="DIO to DIO">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{html.escape(description, quote=True)}">
+  <link rel="canonical" href="{canonical}">
+  <link rel="alternate" type="application/pdf" href="{pdf_url_escaped}" title="Full-text PDF">
+  <link rel="describedby" type="application/json" href="{html.escape(manifest_url, quote=True)}" title="Resolved page metadata and keyword profiles">
+  <link rel="icon" type="image/svg+xml" href="{root_prefix}favicon.svg">
+  <link rel="stylesheet" href="{root_prefix}assets/css/site.css">
+  <script src="{root_prefix}assets/js/site.js" defer></script>
+  <title>{html.escape(meta_title)}</title>
+{schema_markup}  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="report-page scholarly-report">
+  <a class="skip-link" href="#report-content">Skip to report</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="{root_prefix}" aria-label="DIO to DIO home">
+        <img src="{root_prefix}assets/brand/logo-dio-odi.svg" alt="DIO/ODI" width="148" height="40">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-project">DIO to DIO</span>
+      </a>
+      {report_header_navigation(root_prefix)}
+    </div>
+  </header>
+  {toc_markup}
+  <main id="report-content">
+    <header class="report-intro shell">
+      <h1 class="citation_title" id="paper-title">{title}</h1>
+      <h2 class="citation_subtitle">Author-Led Research Using {model}</h2>
+      <h3 class="citation_author">{author}</h3>
+      <h3 class="citation_affiliation">{affiliation}</h3>
+      <h3 class="citation_email"><a href="mailto:{author_email}">{author_email}</a></h3>
+      <h3 class="citation_publication_date"><time datetime="{publication_iso}">{publication_display}</time></h3>
+      <p class="eyebrow report-kind">Author-led research report · {index:02d} / {total:02d}</p>
+      <div class="report-source-links">
+        <a href="{pdf_link}" type="application/pdf">PDF</a>
+        <a href="{md_link}" type="text/markdown">Markdown source</a>
+      </div>
+    </header>
+    <section class="report-description shell" aria-labelledby="description-heading">
+      <div class="report-description-main">
+        <p class="eyebrow">Catalogue record</p>
+        <h2 id="description-heading">Report description</h2>
+        <p>{description}</p>
+      </div>
+      <dl class="report-facts">
+        <div><dt>Producing system</dt><dd>{model}</dd></div>
+        <div><dt>Observation snapshot</dt><dd>{snapshot}</dd></div>
+        <div><dt>Prompt arrangement</dt><dd>{prompt}</dd></div>
+        <div><dt>Graph approach in this report</dt><dd>{graph}</dd></div>
+      </dl>
+    </section>
+    <section class="report-rendered shell">
+      <div class="report-rendered-heading">
+        <p class="eyebrow">Original report</p>
+        <p>The report below is rendered from the unchanged Markdown source. The original PDF and Markdown files are available above.</p>
+      </div>
+      <article class="report-body" itemscope itemtype="https://schema.org/ScholarlyArticle">{html_fragment}</article>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><a href="https://danielberanek.cz/" class="footer-author">Daniel Beránek</a><span>DIO to DIO · {index:02d} / {total:02d}</span><a href="{root_prefix}#analyses">Back to all analyses</a></div></footer>
+</body>
+</html>
+'''
+
+
+def validate_scholarly_pilot_page(page_html: str, record: dict, site_url: str, project_metadata: dict, pdf_path: Path) -> None:
+    def meta_value(name: str) -> list[str]:
+        values = []
+        for tag_match in re.finditer(r"<meta\b[^>]*>", page_html, re.IGNORECASE):
+            tag = tag_match.group(0)
+            name_match = re.search(r"\bname\s*=\s*(['\"])(.*?)\1", tag, re.IGNORECASE)
+            content_match = re.search(r"\bcontent\s*=\s*(['\"])(.*?)\1", tag, re.IGNORECASE)
+            if name_match and content_match and name_match.group(2).casefold() == name.casefold():
+                values.append(html.unescape(content_match.group(2)))
+        return values
+
+    expected_pdf = urljoin(site_url, "sources/pdf/" + Path(record["pdf"]).name)
+    expectations = {
+        "citation_title": record["title"],
+        "citation_author": project_metadata.get("publication_author", "Daniel Beránek"),
+        "citation_author_institution": project_metadata.get(
+            "publication_affiliation", "Independent Researcher, Brno, Czech Republic"
+        ),
+        "citation_author_email": project_metadata.get("publication_author_email", "dan@danielberanek.cz"),
+        "citation_publication_date": record["citation_publication_date"],
+        "citation_pdf_url": expected_pdf,
+    }
+    for name, value in expectations.items():
+        if meta_value(name) != [value]:
+            fail(f"leo-ai: missing, duplicate or incorrect {name} metadata.")
+
+    headings = ReportHeadingCollector()
+    headings.feed(page_html)
+    headings.close()
+    if sum(1 for item in headings.headings if item["level"] == 1) != 1:
+        fail("leo-ai: scholarly HTML must contain exactly one semantic H1.")
+    if headings.headings[0]["level"] != 1 or headings.headings[0]["title"] != record["title"]:
+        fail("leo-ai: paper title must be the first semantic heading.")
+    if headings.headings[1]["level"] != 2 or headings.headings[1]["title"] != "Author-Led Research Using Leo AI":
+        fail("leo-ai: research subtitle must be the second semantic heading.")
+
+    catalogue_start = page_html.find('<section class="report-description shell"')
+    article_start = page_html.find('<article class="report-body"')
+    article_end = page_html.find("</article>", article_start)
+    if catalogue_start < 0 or article_start < 0 or catalogue_start > article_start or article_end < 0:
+        fail("leo-ai: complete catalogue record must precede the report body.")
+    catalogue_html = page_html[catalogue_start:article_start]
+    catalogue_text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", catalogue_html)).split())
+    for value in (record["description"], record["model"], record["observation_snapshot"], record["prompt_arrangement"], record["graph_approach"]):
+        if " ".join(str(value).split()) not in catalogue_text:
+            fail("leo-ai: catalogue record is missing or truncates a metadata field.")
+    article_html = page_html[article_start:article_end]
+    article_headings = ReportHeadingCollector()
+    article_headings.feed(article_html)
+    article_headings.close()
+    if any(item["title"].strip().casefold() == record["title"].casefold() for item in article_headings.headings):
+        fail("leo-ai: the source title must not be duplicated as a report-body heading.")
+    if any(item["title"].strip().casefold() == "references" for item in article_headings.headings) and not re.search(r"<ol\b", article_html, re.IGNORECASE):
+        fail("leo-ai: the references section must use an ordered list.")
+    if not pdf_path.is_file():
+        fail("leo-ai: linked PDF is missing.")
+    if pdf_path.stat().st_size >= 5 * 1024 * 1024:
+        fail("leo-ai: PDF is above the 5 MB recommendation.")
+    pdftotext = shutil.which("pdftotext")
+    if pdftotext:
+        result = subprocess.run(
+            [pdftotext, str(pdf_path), "-"],
+            cwd=ROOT,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            capture_output=True,
+        )
+        if result.returncode != 0 or not result.stdout.strip():
+            fail("leo-ai: PDF does not expose extractable text.")
+
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Build and validate the DIO to DIO research portfolio.")
+    parser.add_argument(
+        "--sync-leo-html",
+        action="store_true",
+        help="Regenerate the single tracked Leo AI scholarly HTML pilot under reports/pdf/.",
+    )
+    args = parser.parse_args()
+
     metadata = json.loads((ROOT / "metadata" / "analyses.json").read_text(encoding="utf-8"))
     records = metadata.get("analyses", [])
     structured_data = json.loads((ROOT / "metadata" / "structured-data.json").read_text(encoding="utf-8"))
@@ -1067,14 +1428,42 @@ def main() -> None:
             fail(f"Rendered page path must end in .html: {output_rel}")
         output_path = OUT / output_rel
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(
-            report_page(
+
+        if record.get("id") == "leo-ai":
+            page_html = scholarly_report_page(
+                record, index, len(records), fragment, site_url, structured_data,
+                integrity_records, records, keyword_profiles,
+                registry_info["registry_version"], manifest_url, metadata.get("project", {})
+            )
+            validate_scholarly_pilot_page(
+                page_html, record, site_url, metadata.get("project", {}),
+                ROOT / safe_relative(record["pdf"])
+            )
+            source_html_rel = safe_relative(record["html_source"])
+            source_html_path = ROOT / source_html_rel
+            if args.sync_leo_html:
+                source_html_path.parent.mkdir(parents=True, exist_ok=True)
+                source_html_path.write_text(page_html, encoding="utf-8", newline="\\n")
+            else:
+                if not source_html_path.is_file():
+                    fail("Missing tracked Leo AI scholarly HTML source; run scripts/build.py --sync-leo-html.")
+                tracked_html = source_html_path.read_text(encoding="utf-8")
+                if tracked_html != page_html:
+                    fail("Tracked Leo AI scholarly HTML is stale; run scripts/build.py --sync-leo-html.")
+        else:
+            page_html = report_page(
                 record, index, len(records), fragment, site_url, structured_data,
                 integrity_records, records, keyword_profiles,
                 registry_info["registry_version"], manifest_url
-            ),
-            encoding="utf-8"
-        )
+            )
+
+        output_path.write_text(page_html, encoding="utf-8")
+
+        legacy_html = record.get("legacy_html")
+        if legacy_html:
+            legacy_path = OUT / safe_relative(legacy_html)
+            legacy_path.parent.mkdir(parents=True, exist_ok=True)
+            legacy_path.write_text(redirect_page(urljoin(site_url, record["html"]), record["title"]), encoding="utf-8")
 
     index_html = (ROOT / "index.html").read_text(encoding="utf-8")
     if CATALOGUE_START not in index_html or CATALOGUE_END not in index_html:
@@ -1101,7 +1490,12 @@ def main() -> None:
     (OUT / "index.html").write_text(index_html, encoding="utf-8")
 
     # Keep the shared navigation present and complete on the landing page and every report.
-    published_pages = [OUT / "index.html", *sorted((OUT / "analyses").glob("*.html"))]
+    published_pages = [
+        OUT / "index.html",
+        *sorted((OUT / "analyses").glob("*.html")),
+        OUT / safe_relative(next(r["html"] for r in records if r.get("id") == "leo-ai")),
+    ]
+    published_pages = [page for page in published_pages if page.name != "leo-ai.html" or page.parent.name != "analyses"]
     css_text = (OUT / "assets" / "css" / "site.css").read_text(encoding="utf-8")
     if "position: sticky;" not in css_text or "top: 0;" not in css_text:
         fail("The shared site header must be sticky at the top of the viewport.")
