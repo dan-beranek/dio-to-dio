@@ -923,15 +923,15 @@ def extract_opening_paper_material(
     abstract_override: list[str] | None = None,
     report_id: str = "report",
 ) -> tuple[str, str, str, str]:
-    """Promote source summary material or an explicit page-level abstract override.
+    """Promote an Abstract and, when present immediately after it, a structured Executive Summary.
 
-    A plain, single-level Executive Summary is presented as Abstract. A structured
-    Executive Summary with its own subheadings retains its original label. When no
-    source summary exists, an optional metadata override may supply the web-only
-    abstract without modifying the source Markdown or original PDF.
+    A plain, single-level Executive Summary is presented as Abstract without rewriting
+    its prose. A structured Executive Summary retains its label. If an explicit Abstract
+    precedes a structured Executive Summary, both are kept together in the paper-content
+    opening, before catalogue metadata.
     """
     heading_pattern = re.compile(
-        r"<h([1-6])\b([^>]*)>(.*?)</h\1\s*>", re.IGNORECASE | re.DOTALL
+        r"<h([1-6])\\b([^>]*)>(.*?)</h\\1\\s*>", re.IGNORECASE | re.DOTALL
     )
     matches = list(heading_pattern.finditer(html_fragment))
 
@@ -939,19 +939,34 @@ def extract_opening_paper_material(
         value = re.sub(r"<[^>]+>", " ", value)
         return " ".join(html.unescape(value).split())
 
+    def normalized_heading(match, title: str, heading_id: str) -> str:
+        return f'<h2 id="{heading_id}">{html.escape(title)}</h2>'
+
+    def section_end(index: int) -> tuple[int, bool]:
+        level = int(matches[index].group(1))
+        end = len(html_fragment)
+        nested = False
+        for later in matches[index + 1:]:
+            later_level = int(later.group(1))
+            if later_level <= level:
+                end = later.start()
+                break
+            nested = True
+        return end, nested
+
     candidate_index = None
     candidate_title = ""
     for index, match in enumerate(matches):
         title = heading_text(match.group(3))
         unnumbered = re.sub(
-            r"^\d+(?:\.\d+)*(?:[.)])?\s+", "", title
+            r"^\\d+(?:\\.\\d+)*(?:[.)])?\\s+", "", title
         ).strip().casefold()
         if unnumbered in {"abstract", "executive summary"}:
             preceding = matches[:index]
             if len(preceding) > 2:
                 return "", "", html_fragment, ""
             if any(
-                re.match(r"^\d+(?:\.\d+)*(?:[.)])?\s+", heading_text(item.group(3)))
+                re.match(r"^\\d+(?:\\.\\d+)*(?:[.)])?\\s+", heading_text(item.group(3)))
                 for item in preceding
             ):
                 return "", "", html_fragment, ""
@@ -980,41 +995,72 @@ def extract_opening_paper_material(
         fail(f"{report_id}: do not combine html_abstract_override with a source Abstract/Executive Summary.")
 
     candidate = matches[candidate_index]
-    level = int(candidate.group(1))
-    end = len(html_fragment)
-    nested_headings = False
-    for later in matches[candidate_index + 1:]:
-        later_level = int(later.group(1))
-        if later_level <= level:
-            end = later.start()
-            break
-        nested_headings = True
-
-    summary_kind = (
-        "executive-summary"
-        if candidate_title == "executive summary" and nested_headings
-        else "abstract"
-    )
     preamble = html_fragment[:candidate.start()]
-    summary = html_fragment[candidate.start():end]
-    report_body = html_fragment[end:]
+    candidate_end, nested_headings = section_end(candidate_index)
 
-    attrs = candidate.group(2)
-    if summary_kind == "abstract":
-        attrs = re.sub(r"\s+id\s*=\s*(['\"]).*?\1", "", attrs, flags=re.IGNORECASE)
-        attrs = re.sub(r"\s+class\s*=\s*(['\"]).*?\1", "", attrs, flags=re.IGNORECASE)
-        new_heading = '<h2 id="abstract-heading">Abstract</h2>'
-    else:
-        attrs = re.sub(r"\s+id\s*=\s*(['\"]).*?\1", "", attrs, flags=re.IGNORECASE)
-        attrs += ' id="executive-summary-heading"'
-        new_heading = f'<h{level}{attrs}>{candidate.group(3)}</h{level}>'
+    if candidate_title == "abstract":
+        abstract_content = html_fragment[candidate.start():candidate_end]
+        abstract_content = abstract_content.replace(
+            candidate.group(0),
+            normalized_heading(candidate, "Abstract", "abstract-heading"),
+            1
+        )
+        next_index = candidate_index + 1
+        while next_index < len(matches) and matches[next_index].start() < candidate_end:
+            next_index += 1
 
-    summary = summary.replace(candidate.group(0), new_heading, 1)
-    return preamble, summary, report_body, summary_kind
+        if next_index < len(matches):
+            next_title = re.sub(
+                r"^\\d+(?:\\.\\d+)*(?:[.)])?\\s+",
+                "",
+                heading_text(matches[next_index].group(3))
+            ).strip().casefold()
+            if next_title == "executive summary":
+                executive = matches[next_index]
+                executive_end, executive_nested = section_end(next_index)
+                executive_content = html_fragment[executive.start():executive_end]
+                executive_content = executive_content.replace(
+                    executive.group(0),
+                    normalized_heading(
+                        executive, "Executive Summary", "executive-summary-heading"
+                    ),
+                    1
+                )
+                combined = (
+                    '<section class="report-abstract" aria-labelledby="abstract-heading" '
+                    'data-summary-kind="abstract">'
+                    + abstract_content
+                    + '</section>'
+                    + '<section class="report-executive-summary" '
+                    'aria-labelledby="executive-summary-heading" '
+                    'data-summary-kind="executive-summary">'
+                    + executive_content
+                    + '</section>'
+                )
+                return preamble, combined, html_fragment[executive_end:], "combined"
+
+        return preamble, abstract_content, html_fragment[candidate_end:], "abstract"
+
+    if candidate_title == "executive summary" and nested_headings:
+        summary = html_fragment[candidate.start():candidate_end]
+        summary = summary.replace(
+            candidate.group(0),
+            normalized_heading(candidate, "Executive Summary", "executive-summary-heading"),
+            1
+        )
+        return preamble, summary, html_fragment[candidate_end:], "executive-summary"
+
+    summary = html_fragment[candidate.start():candidate_end]
+    summary = summary.replace(
+        candidate.group(0),
+        normalized_heading(candidate, "Abstract", "abstract-heading"),
+        1
+    )
+    return preamble, summary, html_fragment[candidate_end:], "abstract"
 
 
 def report_opening_markup(preamble: str, summary: str, summary_kind: str) -> str:
-    """Render source front matter and its opening summary as paper-content layer."""
+    """Render source front matter and opening summary blocks as paper content."""
     if not preamble.strip() and not summary.strip():
         return ""
 
@@ -1025,27 +1071,30 @@ def report_opening_markup(preamble: str, summary: str, summary_kind: str) -> str
         )
 
     if summary.strip():
-        if summary_kind == "abstract":
-            summary_class = "report-abstract"
-            heading_id = "abstract-heading"
+        if summary_kind == "combined":
+            opening_parts.append(summary)
         else:
-            summary_class = "report-executive-summary"
-            heading_id = "executive-summary-heading"
-        opening_parts.append(
-            f'<section class="{summary_class}" aria-labelledby="{heading_id}" '
-            f'data-summary-kind="{summary_kind}">{summary}</section>'
-        )
+            if summary_kind == "abstract":
+                summary_class = "report-abstract"
+                heading_id = "abstract-heading"
+            else:
+                summary_class = "report-executive-summary"
+                heading_id = "executive-summary-heading"
+            opening_parts.append(
+                f'<section class="{summary_class}" aria-labelledby="{heading_id}" '
+                f'data-summary-kind="{summary_kind}">{summary}</section>'
+            )
 
     return (
         '<section class="report-paper-opening shell" '
-        'data-document-layer="paper-content">\n'
-        + "\n".join(opening_parts)
-        + "\n</section>"
+        'data-document-layer="paper-content">\\n'
+        + "\\n".join(opening_parts)
+        + "\\n</section>"
     )
 
 
 def validate_report_layer_order(page_html: str, report_id: str) -> None:
-    """Verify that paper content and catalogue metadata remain separate layers."""
+    """Verify that Abstract/Executive Summary paper content precedes separate metadata."""
     opening_start = page_html.find('<section class="report-paper-opening shell"')
     abstract_start = page_html.find('<section class="report-abstract"')
     executive_summary_start = page_html.find('<section class="report-executive-summary"')
@@ -1072,19 +1121,26 @@ def validate_report_layer_order(page_html: str, report_id: str) -> None:
         fail(f"{report_id}: opening paper content must precede the catalogue record.")
     if opening_start >= 0 and 'data-document-layer="paper-content"' not in page_html[opening_start:catalogue_start]:
         fail(f"{report_id}: opening paper-content layer marker is missing.")
-    if abstract_start >= 0 and executive_summary_start >= 0:
-        fail(f"{report_id}: page cannot contain both Abstract and Executive Summary opening blocks.")
+    if abstract_start >= 0 and executive_summary_start >= 0 and abstract_start > executive_summary_start:
+        fail(f"{report_id}: Abstract must precede the Executive Summary.")
     for label, position in (
         ("Abstract", abstract_start),
         ("Executive Summary", executive_summary_start),
     ):
         if position >= 0 and position > catalogue_start:
             fail(f"{report_id}: {label} must precede the catalogue record.")
+        if position >= 0 and (opening_start < 0 or position < opening_start or position > catalogue_start):
+            fail(f"{report_id}: {label} must be inside the paper-content opening.")
     if abstract_start >= 0:
         abstract_end = page_html.find("</section>", abstract_start)
         abstract_markup = page_html[abstract_start:abstract_end]
         if '<h2 id="abstract-heading">Abstract</h2>' not in abstract_markup:
             fail(f"{report_id}: promoted abstract must have a semantic H2 named Abstract.")
+    if executive_summary_start >= 0:
+        executive_end = page_html.find("</section>", executive_summary_start)
+        executive_markup = page_html[executive_summary_start:executive_end]
+        if '<h2 id="executive-summary-heading">Executive Summary</h2>' not in executive_markup:
+            fail(f"{report_id}: retained Executive Summary must have a semantic H2.")
 
 
 def report_page(record: dict, index: int, total: int, html_fragment: str, site_url: str, structured_data: dict, integrity_records: list, all_records: list, keyword_profiles: dict, registry_version: str, manifest_url: str) -> str:
