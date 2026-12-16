@@ -45,7 +45,7 @@ jobs:
       - name: Generate and verify supplementary PDF editions
         run: python3 scripts/build_abstract_pdf_editions.py
       - name: Compile the Python builder
-        run: python3 -m py_compile scripts/build.py
+        run: python3 -m py_compile scripts/build.py scripts/build_abstract_pdf_editions.py
       - name: Generate and validate the Leo AI scholarly HTML pilot
         run: python3 scripts/build.py --sync-leo-html
       - name: Rebuild and verify tracked HTML reproducibility
