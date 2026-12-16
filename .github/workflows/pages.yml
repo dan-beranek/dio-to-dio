@@ -124,21 +124,40 @@ jobs:
           set -euo pipefail
           paths=(
             ""
+            "sources/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.html"
+            "sources/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.html"
+            "sources/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.html"
+            "sources/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.html"
+            "sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.html"
+            "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html"
+            "sources/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.html"
+            "sources/pdf/Mistral-DIO-ODI-Applied-to-Itself.html"
+            "sources/pdf/Qwen-Implementation-Distribution-Reconstructability.html"
+            "sources/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.html"
+            "sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html"
+            "sources/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.pdf"
+            "sources/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.pdf"
+            "sources/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.pdf"
+            "sources/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.pdf"
+            "sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.pdf"
+            "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf"
+            "sources/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.pdf"
+            "sources/pdf/Mistral-DIO-ODI-Applied-to-Itself.pdf"
+            "sources/pdf/Qwen-Implementation-Distribution-Reconstructability.pdf"
+            "sources/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.pdf"
+            "sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.pdf"
             "analyses/brave-ai.html"
             "analyses/chatgpt.html"
             "analyses/deepseek.html"
             "analyses/gemini-deep-research.html"
             "analyses/gemini-pro-latest.html"
             "analyses/leo-ai.html"
-            "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html"
-            "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf"
-            "pdf-editions.json"
-            "sources/pdf/Mistral-DIO-ODI-Applied-to-Itself-abstract-edition.pdf"
             "analyses/lumo.html"
             "analyses/mistral.html"
             "analyses/qwen.html"
             "analyses/grok.html"
             "analyses/claude.html"
+            "pdf-editions.json"
             "resolved-artifact-metadata.json"
             "keyword-registry.resolved.json"
             "llms.txt"
@@ -153,17 +172,17 @@ jobs:
 
           site = os.environ["SITE_URL"]
           pages = [
-              "analyses/brave-ai.html",
-              "analyses/chatgpt.html",
-              "analyses/claude.html",
-              "analyses/deepseek.html",
-              "analyses/gemini-deep-research.html",
-              "analyses/gemini-pro-latest.html",
+              "sources/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.html",
+              "sources/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.html",
+              "sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html",
+              "sources/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.html",
+              "sources/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.html",
+              "sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.html",
               "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html",
-              "analyses/lumo.html",
-              "analyses/mistral.html",
-              "analyses/qwen.html",
-              "analyses/grok.html",
+              "sources/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.html",
+              "sources/pdf/Mistral-DIO-ODI-Applied-to-Itself.html",
+              "sources/pdf/Qwen-Implementation-Distribution-Reconstructability.html",
+              "sources/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.html",
           ]
           required = {
               "citation_title",
@@ -186,6 +205,29 @@ jobs:
               assert pdf_url.startswith(site + "sources/pdf/"), f"{path}: citation_pdf_url is not absolute/site-local: {pdf_url}"
               assert pdf_url.startswith("https://"), f"{path}: citation PDF URL must be absolute: {pdf_url}"
           print(f"Verified citation meta tags and citation PDF targets on {len(pages)} report pages.")
+
+          redirects = [
+              ("analyses/brave-ai.html", "sources/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.html"),
+              ("analyses/chatgpt.html", "sources/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.html"),
+              ("analyses/claude.html", "sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html"),
+              ("analyses/deepseek.html", "sources/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.html"),
+              ("analyses/gemini-deep-research.html", "sources/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.html"),
+              ("analyses/gemini-pro-latest.html", "sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.html"),
+              ("analyses/leo-ai.html", "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html"),
+              ("analyses/lumo.html", "sources/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.html"),
+              ("analyses/mistral.html", "sources/pdf/Mistral-DIO-ODI-Applied-to-Itself.html"),
+              ("analyses/qwen.html", "sources/pdf/Qwen-Implementation-Distribution-Reconstructability.html"),
+              ("analyses/grok.html", "sources/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.html"),
+          ]
+          for legacy, target in redirects:
+              with urlopen(site + legacy) as response:
+                  redirect = response.read().decode("utf-8")
+              target_url = site + target
+              assert '<meta name="robots" content="noindex,follow">' in redirect, f"{legacy}: should be noindex,follow"
+              assert f'<link rel="canonical" href="{target_url}">' in redirect, f"{legacy}: canonical target mismatch"
+              assert f'content="0;url={target_url}"' in redirect, f"{legacy}: refresh target mismatch"
+              assert f'href="{target_url}"' in redirect, f"{legacy}: fallback link missing"
+          print(f"Verified {len(redirects)} legacy redirects to the PDF-adjacent canonical pages.")
           PY
           curl --fail --location --silent --show-error "${SITE_URL}pdf-editions.json" | python3 -c '
           import json, sys
