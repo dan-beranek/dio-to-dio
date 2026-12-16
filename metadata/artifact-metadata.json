@@ -109,12 +109,12 @@
       "page_key": "leo-ai",
       "keyword_profile_id": "dio-to-dio-leo-ai",
       "paths": [
-        "analyses/leo-ai.html"
+        "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html"
       ],
       "urls": [
-        "https://dan-beranek.github.io/dio-to-dio/analyses/leo-ai.html"
+        "https://dan-beranek.github.io/dio-to-dio/sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html"
       ],
-      "artifact_role": "Individual Leo AI report page; its keyword profile reflects this report's own analysis, observation boundary and graph approach."
+      "artifact_role": "Full-text HTML representation of the Leo AI research report, published alongside its unchanged PDF as the first scholarly HTML pilot."
     },
     {
       "id": "dio-to-dio-lumo",

@@ -23,21 +23,43 @@ on:
       - ".github/workflows/**"
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: validate-site-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-and-validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out the source branch
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+          fetch-depth: 0
       - name: Install Pandoc
         run: |
           sudo apt-get update
-          sudo apt-get install --yes pandoc
+          sudo apt-get install --yes pandoc poppler-utils
       - name: Compile the Python builder
         run: python3 -m py_compile scripts/build.py
-      - name: Generate and validate the static website
+      - name: Generate and validate the Leo AI scholarly HTML pilot
+        run: python3 scripts/build.py --sync-leo-html
+      - name: Rebuild and verify tracked HTML reproducibility
         run: python3 scripts/build.py
       - name: Check patch whitespace
         run: git diff --check
+      - name: Commit generated Leo AI HTML source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html
+          if git diff --cached --quiet; then
+            echo "Tracked Leo AI HTML source is already current."
+            exit 0
+          fi
+          git commit -m "Add generated Leo AI scholarly HTML pilot"
+          git push origin "HEAD:${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
