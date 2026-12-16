@@ -174,35 +174,17 @@ h3 { margin: 1.7rem 0 .7rem; font-size: 1.3rem; letter-spacing: -.02em; }
 }
 .scholarly-report .report-description {
   margin-top: 0;
-  text-align: center;
+  text-align: left;
 }
 .scholarly-report .report-description-main > p:last-child {
-  margin-inline: auto;
+  margin-inline: 0;
 }
 .scholarly-report .report-facts dt,
 .scholarly-report .report-facts dd {
-  text-align: center;
+  text-align: left;
 }
 .scholarly-report .report-rendered { padding-top: 2.5rem; }
-.scholarly-report .report-rendered-heading {
-  display: block;
-  text-align: center;
-}
-.scholarly-report .report-rendered-heading p:last-child {
-  max-width: 68ch;
-  margin: .4rem auto 0;
-}
 .scholarly-report .report-body { text-align: left; }
-.scholarly-report .report-body > h2#abstract {
-  text-align: center;
-}
-.scholarly-report .report-body > h2#abstract + p,
-.scholarly-report .report-body > h2#abstract + p + p {
-  max-width: 76ch;
-  margin-right: auto;
-  margin-left: auto;
-  text-align: center;
-}
 .scholarly-report .report-body {
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 1.05rem;
