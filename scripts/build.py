@@ -1900,11 +1900,9 @@ def scholarly_report_page(
       <h1 class="citation_title" id="paper-title">{title}</h1>
       <h2 class="citation_subtitle">Author-Led Research Using {model}</h2>
       <h3 class="citation_author">{author}</h3>
-      <h3 class="citation_affiliation">
-        {affiliation}
-        <span class="author-identifiers">· ORCID: <a href="https://orcid.org/0009-0004-0050-0264" rel="me" target="_blank">0009-0004-0050-0264</a> · <span class="author-email">{author_email}</span></span>
-      </h3>
-      <h3 class="citation_publication_date"><time datetime="{publication_iso}">{publication_display}</time></h3>
+      <p class="citation_affiliation">{affiliation}</p>
+      <p class="author-identifiers">· ORCID: <a href="https://orcid.org/0009-0004-0050-0264" rel="me" target="_blank">0009-0004-0050-0264</a> · <span class="author-email">{author_email}</span></p>
+      <p class="citation_publication_date"><time datetime="{publication_iso}">{publication_display}</time></p>
       <p class="eyebrow report-kind">Author-led research report · {index:02d} / {total:02d}</p>
       <div class="report-source-links">
         <a class="citation_pdf_url" href="{pdf_link}" type="application/pdf">PDF</a>
