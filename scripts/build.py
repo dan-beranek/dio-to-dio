@@ -1003,11 +1003,24 @@ def extract_opening_paper_material(
             break
         nested_headings = True
 
-    summary_kind = (
-        "executive-summary"
-        if candidate_title == "executive summary" and nested_headings
-        else "abstract"
-    )
+    summary_kind = "abstract"
+    if candidate_title == "executive summary":
+        summary_content = html_fragment[candidate.end():end]
+        summary_text = html.unescape(
+            re.sub(r"<[^>]+>", " ", summary_content)
+        )
+        summary_word_count = len(
+            re.findall(r"\\b[\\w]+(?:[’'‐‑–—/-][\\w]+)*\\b", summary_text)
+        )
+        has_structured_content = bool(
+            re.search(
+                r"<(?:figure|img|svg|table|ul|ol|pre)\\b",
+                summary_content,
+                re.IGNORECASE,
+            )
+        )
+        if nested_headings or has_structured_content or summary_word_count > 250:
+            summary_kind = "executive-summary"
     if single_paragraph_abstract and candidate_title == "abstract":
         paragraph_end = re.search(
             r"</p\s*>", html_fragment[candidate.end():end], re.IGNORECASE
