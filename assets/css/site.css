@@ -142,9 +142,7 @@ h3 { margin: 1.7rem 0 .7rem; font-size: 1.3rem; letter-spacing: -.02em; }
   letter-spacing: 0;
   line-height: 1.55;
 }
-.scholarly-report .report-intro h3.citation_author,
-.scholarly-report .report-intro h3.citation_affiliation,
-.scholarly-report .report-intro h3.citation_publication_date {
+.scholarly-report .report-intro h3.citation_author {
   max-width: none;
   margin: .28rem 0;
   color: #384150;
@@ -154,12 +152,20 @@ h3 { margin: 1.7rem 0 .7rem; font-size: 1.3rem; letter-spacing: -.02em; }
   letter-spacing: 0;
   line-height: 1.55;
 }
-.scholarly-report .author-identifiers {
-  display: inline;
-  margin-left: .35rem;
+.scholarly-report .report-intro p.citation_affiliation,
+.scholarly-report .report-intro p.author-identifiers,
+.scholarly-report .report-intro p.citation_publication_date {
+  max-width: none;
+  margin: .2rem 0;
   color: #505969;
-  font-size: .94em;
+  font-family: inherit;
+  font-size: 1.02rem;
   font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+.scholarly-report .author-identifiers {
+  display: block;
 }
 .scholarly-report .author-identifiers a {
   color: var(--blue-dark);
