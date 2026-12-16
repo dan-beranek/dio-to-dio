@@ -558,7 +558,7 @@ def distribution_records(records: list, site_url: str, integrity_records: list) 
         integrity = hashes[record["id"]]
         items = [
             ("markdown", "Markdown", "sources/markdown/" + Path(record["markdown"]).name, "text/markdown", "https://www.iana.org/assignments/media-types/text/markdown", integrity["markdown_sha256"]),
-            ("pdf", "PDF", "sources/pdf/" + Path(record["pdf"]).name, "application/pdf", "https://www.iana.org/assignments/media-types/application/pdf", integrity["pdf_sha256"]),
+            ("pdf", "Original PDF" if record.get("pdf_editions") else "PDF", "sources/pdf/" + Path(record["pdf"]).name, "application/pdf", "https://www.iana.org/assignments/media-types/application/pdf", integrity["pdf_sha256"]),
             ("html", "HTML", record["html"], "text/html", "https://www.iana.org/assignments/media-types/text/html", None)
         ]
         for key, label, path, media_type, media_type_uri, digest in items:
@@ -572,6 +572,18 @@ def distribution_records(records: list, site_url: str, integrity_records: list) 
                 "media_type": media_type,
                 "media_type_uri": media_type_uri,
                 "sha256": digest
+            })
+        for edition in integrity.get("pdf_editions", []):
+            distributions.append({
+                "id": f"{record['id']}-{edition['id']}",
+                "record_id": record["id"],
+                "format": "pdf",
+                "label": edition["label"],
+                "title": f"{record['model']} — {edition['label']}",
+                "url": urljoin(site_url, "sources/pdf/" + Path(edition["path"]).name),
+                "media_type": "application/pdf",
+                "media_type_uri": "https://www.iana.org/assignments/media-types/application/pdf",
+                "sha256": edition["sha256"]
             })
     distributions.append({
         "id": "source-integrity",
@@ -922,6 +934,7 @@ def extract_opening_paper_material(
     html_fragment: str,
     abstract_override: list[str] | None = None,
     report_id: str = "report",
+    single_paragraph_abstract: bool = False,
 ) -> tuple[str, str, str, str]:
     """Promote source summary material or an explicit page-level abstract override.
 
@@ -995,6 +1008,13 @@ def extract_opening_paper_material(
         if candidate_title == "executive summary" and nested_headings
         else "abstract"
     )
+    if single_paragraph_abstract and candidate_title == "abstract":
+        paragraph_end = re.search(
+            r"</p\\s*>", html_fragment[candidate.end():end], re.IGNORECASE
+        )
+        if paragraph_end is None:
+            fail(f"{report_id}: single-paragraph Abstract contains no paragraph element.")
+        end = candidate.end() + paragraph_end.end()
     preamble = html_fragment[:candidate.start()]
     summary = html_fragment[candidate.start():end]
     report_body = html_fragment[end:]
@@ -1119,7 +1139,10 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
     page_url = urljoin(site_url, record["html"])
     preamble_html, summary_html, report_body_html, summary_kind = (
         extract_opening_paper_material(
-            html_fragment, record.get("html_abstract_override"), record["id"]
+            html_fragment,
+            record.get("html_abstract_override"),
+            record["id"],
+            record.get("html_abstract_single_paragraph", False),
         )
     )
     opening_markup = report_opening_markup(
@@ -1139,6 +1162,17 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
         )
     )
     pdf_link = html.escape(f"../sources/pdf/{Path(record['pdf']).name}", quote=True)
+    if record.get("pdf_editions"):
+        pdf_links_markup = f'<a href="{pdf_link}">Original PDF</a>'
+        for edition in record["pdf_editions"]:
+            edition_path = safe_relative(edition["path"])
+            edition_url = html.escape(
+                "../sources/pdf/" + edition_path.name, quote=True
+            )
+            edition_label = html.escape(edition["label"])
+            pdf_links_markup += f'<a href="{edition_url}">{edition_label}</a>'
+    else:
+        pdf_links_markup = f'<a href="{pdf_link}">PDF</a>'
     md_link = html.escape(f"../sources/markdown/{Path(record['markdown']).name}", quote=True)
     return f'''<!doctype html>
 <html lang="en">
@@ -1181,7 +1215,7 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
       <p class="eyebrow">Author-led research report · {index:02d} / {total:02d}</p>
       <h1>{model}</h1>
       <p class="report-title-meta">{title}</p>
-      <div class="report-source-links"><a href="{md_link}">Markdown</a><a href="{pdf_link}">PDF</a><a href="../{html.escape(record["html"], quote=True)}">HTML</a></div>
+      <div class="report-source-links"><a href="{md_link}">Markdown</a>{pdf_links_markup}<a href="../{html.escape(record["html"], quote=True)}">HTML</a></div>
     </section>
     {opening_markup}
     <section class="report-description report-catalogue-record shell" aria-labelledby="catalogue-record-label" data-document-layer="catalogue-metadata">
@@ -1652,10 +1686,31 @@ def main() -> None:
             fail(f"Markdown/PDF filename stems do not match: {md_rel} / {pdf_rel}")
         expected_md.add(md_path.name)
         expected_pdf.add(pdf_path.name)
+        edition_integrity = []
+        for edition in record.get("pdf_editions", []):
+            edition_rel = safe_relative(edition.get("path", ""))
+            edition_path = ROOT / edition_rel
+            if edition_rel.parent != Path("reports/pdf") or edition_rel.suffix.lower() != ".pdf":
+                fail(f"{record['id']}: supplementary PDF editions must be stored directly in reports/pdf/.")
+            if edition_path.name in expected_pdf:
+                fail(f"{record['id']}: duplicate PDF inventory path: {edition_path.name}")
+            if not edition_path.is_file():
+                fail(f"Missing supplementary PDF edition: {edition_rel}")
+            if not edition.get("id") or not edition.get("label") or not edition.get("generated_on"):
+                fail(f"{record['id']}: each PDF edition requires id, label, and generated_on.")
+            expected_pdf.add(edition_path.name)
+            edition_integrity.append({
+                "id": edition["id"],
+                "label": edition["label"],
+                "path": edition["path"],
+                "generated_on": edition["generated_on"],
+                "sha256": sha256(edition_path)
+            })
         integrity_records.append({
             "id": record["id"], "markdown": record["markdown"],
             "markdown_sha256": sha256(md_path), "pdf": record["pdf"],
-            "pdf_sha256": sha256(pdf_path)
+            "pdf_sha256": sha256(pdf_path),
+            "pdf_editions": edition_integrity
         })
 
     actual_md = {p.name for p in source_md_dir.glob("*.md") if p.name != "README.md"}
