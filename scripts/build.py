@@ -1262,7 +1262,7 @@ def scholarly_report_page(
       <h3 class="citation_author">{author}</h3>
       <h3 class="citation_affiliation">
         {affiliation}
-        <span class="author-identifiers">· ORCID: <a href="https://orcid.org/0009-0004-0050-0264" rel="me" target="_blank">0009-0004-0050-0264</a> · Email: <span class="author-email">{author_email}</span></span>
+        <span class="author-identifiers">· ORCID: <a href="https://orcid.org/0009-0004-0050-0264" rel="me" target="_blank">0009-0004-0050-0264</a> · <span class="author-email">{author_email}</span></span>
       </h3>
       <h3 class="citation_publication_date"><time datetime="{publication_iso}">{publication_display}</time></h3>
       <p class="citation_subtitle">Author-Led Research Using {model}</p>
@@ -1347,6 +1347,8 @@ def validate_scholarly_pilot_page(page_html: str, record: dict, site_url: str, p
         fail("leo-ai: PDF and HTML links must be present in the source-link row.")
     if 'href="mailto:' in page_html:
         fail("leo-ai: the visible author email must not be a mailto link.")
+    if "Email:" in page_html:
+        fail("leo-ai: do not label the plain-text email address in the visible author line.")
     if 'href="https://orcid.org/0009-0004-0050-0264"' not in page_html:
         fail("leo-ai: visible author ORCID link is missing.")
 
