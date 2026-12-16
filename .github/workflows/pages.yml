@@ -33,8 +33,10 @@ jobs:
       - name: Install Pandoc
         run: |
           sudo apt-get update
-          sudo apt-get install --yes pandoc poppler-utils fonts-dejavu-core
-          python3 -m pip install --user pypdf reportlab
+          sudo apt-get install --yes pandoc poppler-utils fonts-dejavu-core python3-venv
+          python3 -m venv "$RUNNER_TEMP/dio-to-dio-venv"
+          "$RUNNER_TEMP/dio-to-dio-venv/bin/pip" install pypdf reportlab
+          echo "$RUNNER_TEMP/dio-to-dio-venv/bin" >> "$GITHUB_PATH"
       - name: Build static website
         run: python3 scripts/build.py
       - name: Upload Pages artifact
