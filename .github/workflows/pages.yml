@@ -30,10 +30,12 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Install Pandoc
+      - name: Install Pandoc and PDF typesetting toolchain
         run: |
           sudo apt-get update
-          sudo apt-get install --yes pandoc poppler-utils
+          sudo apt-get install --yes pandoc poppler-utils texlive-xetex texlive-latex-extra texlive-lang-cjk texlive-fonts-extra fonts-noto-cjk
+      - name: Generate and verify supplementary PDF editions
+        run: python3 scripts/build_abstract_pdf_editions.py
       - name: Build static website
         run: python3 scripts/build.py
       - name: Upload Pages artifact
@@ -129,6 +131,8 @@ jobs:
             "analyses/leo-ai.html"
             "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html"
             "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf"
+            "sources/pdf/Mistral-DIO-ODI-Applied-to-Itself-with-abstract-2026-12-16.pdf"
+            "sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI-with-abstract-2026-12-16.pdf"
             "analyses/lumo.html"
             "analyses/mistral.html"
             "analyses/qwen.html"
