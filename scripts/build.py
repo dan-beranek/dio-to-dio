@@ -1025,26 +1025,30 @@ def report_page(
     meta_description = html.escape(meta_description)
 
     citation_date = record.get("citation_publication_date", "").strip()
-    date_match = re.fullmatch(r"(\d{4})/(\d{1,2})(?:/(\d{1,2}))?", citation_date)
+    date_match = re.fullmatch(r"(\\d{4})(?:/(\\d{1,2})(?:/(\\d{1,2}))?)?", citation_date)
     if not date_match:
-        fail(f"{record['id']}: citation_publication_date must be YYYY/M or YYYY/M/D.")
+        fail(f"{record['id']}: citation_publication_date must be YYYY, YYYY/M, or YYYY/M/D.")
     year, month, day = date_match.groups()
-    month_int = int(month)
-    if month_int < 1 or month_int > 12:
-        fail(f"{record['id']}: invalid citation publication month.")
     month_names = (
         "January", "February", "March", "April", "May", "June",
         "July", "August", "September", "October", "November", "December",
     )
-    if day:
-        day_int = int(day)
-        if day_int < 1 or day_int > 31:
-            fail(f"{record['id']}: invalid citation publication day.")
-        publication_iso = f"{year}-{month_int:02d}-{day_int:02d}"
-        publication_display = f"{month_names[month_int - 1]} {day_int}, {year}"
+    if month is None:
+        publication_iso = year
+        publication_display = record.get("citation_publication_date_display", year)
     else:
-        publication_iso = f"{year}-{month_int:02d}"
-        publication_display = f"{month_names[month_int - 1]} {year}"
+        month_int = int(month)
+        if month_int < 1 or month_int > 12:
+            fail(f"{record['id']}: invalid citation publication month.")
+        if day:
+            day_int = int(day)
+            if day_int < 1 or day_int > 31:
+                fail(f"{record['id']}: invalid citation publication day.")
+            publication_iso = f"{year}-{month_int:02d}-{day_int:02d}"
+            publication_display = f"{month_names[month_int - 1]} {day_int}, {year}"
+        else:
+            publication_iso = f"{year}-{month_int:02d}"
+            publication_display = f"{month_names[month_int - 1]} {year}"
 
     author = html.escape(project_metadata.get("publication_author", "Daniel Beránek"))
     affiliation = html.escape(project_metadata.get(
