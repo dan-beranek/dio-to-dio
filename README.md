@@ -88,7 +88,7 @@ The logo assets in `assets/brand/` are exact copies of the canonical DIO/ODI SVG
 
 The publication layer is part of an ongoing DIO optimization experiment. The current iteration makes the paper's opening material, catalogue metadata, and publication-stage additions separately identifiable.
 
-- **Paper-content layer:** an Abstract (or a structurally distinct Executive Summary) appears immediately after the bibliographic header. The report body follows it. A post-generation Abstract may be added to the Markdown source, but it is kept separate from the original report body and its provenance is recorded.
+- **Paper-content layer:** an Abstract (or a structurally distinct Executive Summary) appears immediately after the bibliographic header. A prose-only, unstructured source `Executive Summary` without subordinate headings, figures, tables, lists or code blocks is rendered under the heading `Abstract` in HTML, regardless of word count. This is presentation-only relabelling; original Markdown and PDF headings/content remain unchanged. The report body follows the opening material. A post-generation Abstract may be added to the Markdown source, but it remains separate from the original report body and its provenance is recorded.
 - **Catalogue-metadata layer:** the Catalogue record follows the paper opening and is explicitly marked with `data-document-layer="catalogue-metadata"`. It describes the report and its production context; it is not a section of the paper. Where an Abstract was generated in a follow-up, the record identifies its authoring model, prompt, date, and provenance.
 - **Publication-metadata note:** the publication note is explicitly marked with `data-document-layer="publication-metadata"` and `data-metadata-kind="source-rendering-note"`. It sits outside the paper body and uses the same dark surface treatment as the Catalogue record.
 - **Abstract extraction:** the new follow-up Abstracts are single paragraphs. HTML extraction is configured to isolate that paragraph so adjacent material such as a research question or scope statement stays in the report body.
@@ -97,7 +97,7 @@ The publication layer is part of an ongoing DIO optimization experiment. The cur
 
 ### Abstract audit and naming
 
-The initial source audit identified three reports without a standalone opening `Abstract` heading: Gemini Deep Research, Gemini Pro Latest, and Mistral. Only Gemini Pro Latest and Mistral lacked any opening summary. Gemini Deep Research already had a structured `Executive Summary` with a diagram; it now also has a separately generated single-paragraph `Abstract` before that retained Executive Summary. All three follow-up Abstracts are documented additions.
+The initial source audit identified three reports without a standalone opening `Abstract` heading: Gemini Deep Research, Gemini Pro Latest, and Mistral. Only Gemini Pro Latest and Mistral lacked any opening summary. Gemini Deep Research already had a structured `Executive Summary` with a diagram; it now also has a separately generated single-paragraph `Abstract` before that retained Executive Summary. Among the other six Executive Summaries, five prose-only summaries are relabelled as `Abstract` in HTML; Lumo's numbered findings remain an `Executive Summary`. No new text was generated for those five reports.
 
 ### Standard follow-up prompt
 
