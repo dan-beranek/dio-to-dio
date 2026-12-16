@@ -73,7 +73,7 @@ def create_edition(record: dict, edition: dict, force: bool) -> None:
 
     notice = (
         f"> **Publication note — Supplementary PDF edition "
-        f"({edition['generated_on']}).**\\n"
+        f"({edition['generated_on']}).**\n"
         f"> {edition['notice']}\n\n"
     )
     derived_text = (
@@ -84,8 +84,8 @@ def create_edition(record: dict, edition: dict, force: bool) -> None:
     # The source Markdown preserves the original font declaration. Ubuntu's
     # fonts-noto-cjk package exposes the family under this explicit CJK name.
     derived_text = derived_text.replace(
-        r"\\setCJKmainfont{Noto Sans SC}",
-        r"\\setCJKmainfont{Noto Sans CJK SC}",
+        r"\setCJKmainfont{Noto Sans SC}",
+        r"\setCJKmainfont{Noto Sans CJK SC}",
     )
 
     if output.exists() and not force:
