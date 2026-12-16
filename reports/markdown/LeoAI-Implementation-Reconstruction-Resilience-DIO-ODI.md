@@ -352,39 +352,39 @@ The interpretation the assignment allowed to emerge has emerged: referential con
 
 # References
 
-\[1\] Beránek, Daniel. *Author website and LinkedIn profile*. <https://danielberanek.cz/>; <https://www.linkedin.com/in/danielberanek/>.
+1. [1] Beránek, Daniel. *Author website and LinkedIn profile*. <https://danielberanek.cz/>; <https://www.linkedin.com/in/danielberanek/>.
 
-\[2\] Beránek, Daniel. *Living manifesto editions: Czech, English, Italian and Spanish*. Czech edition: <https://danielberanek.cz/manifest-digital-identity-optimization-dio/>. English edition: <https://danielberanek.cz/manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/>. Multilingual navigation hub: <https://danielberanek.cz/manifest-dio/>.
+1. [2] Beránek, Daniel. *Living manifesto editions: Czech, English, Italian and Spanish*. Czech edition: <https://danielberanek.cz/manifest-digital-identity-optimization-dio/>. English edition: <https://danielberanek.cz/manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/>. Multilingual navigation hub: <https://danielberanek.cz/manifest-dio/>.
 
-\[3\] Beránek, Daniel. (2026). *Digital Identity Optimization (DIO): A Conceptual Framework for Entity-Based Visibility in the Age of AI-Mediated Search*. Version 1.1.0, Zenodo: <https://doi.org/10.5281/zenodo.23305929>. SSRN representation: <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7247578>; <https://doi.org/10.2139/ssrn.7247578>.
+1. [3] Beránek, Daniel. (2026). *Digital Identity Optimization (DIO): A Conceptual Framework for Entity-Based Visibility in the Age of AI-Mediated Search*. Version 1.1.0, Zenodo: <https://doi.org/10.5281/zenodo.23305929>. SSRN representation: <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7247578>; <https://doi.org/10.2139/ssrn.7247578>.
 
-\[4\] Beránek, Daniel. (2026). *Minimum Viable Digital Identity Optimization (DIO): From Adversarial Reduction to the Semantic Field Dynamics of Digital Identity*. Version 1.0.0. Zenodo. <https://doi.org/10.5281/zenodo.23226205>.
+1. [4] Beránek, Daniel. (2026). *Minimum Viable Digital Identity Optimization (DIO): From Adversarial Reduction to the Semantic Field Dynamics of Digital Identity*. Version 1.0.0. Zenodo. <https://doi.org/10.5281/zenodo.23226205>.
 
-\[5\] Beránek, Daniel. (2026). *From Entity Resolution Anomalies to Reconstruction Failure Modes: A Taxonomic Note Following Minimum Viable DIO*. Version 1.0.0. Zenodo. <https://doi.org/10.5281/zenodo.23269323>.
+1. [5] Beránek, Daniel. (2026). *From Entity Resolution Anomalies to Reconstruction Failure Modes: A Taxonomic Note Following Minimum Viable DIO*. Version 1.0.0. Zenodo. <https://doi.org/10.5281/zenodo.23269323>.
 
-\[6\] Beránek, Daniel. *DIO/ODI Reference Model: Release history, v0.1.0–v0.5.0*. GitHub. <https://github.com/dan-beranek/dio-odi-reference-model/releases>.
+1. [6] Beránek, Daniel. *DIO/ODI Reference Model: Release history, v0.1.0–v0.5.0*. GitHub. <https://github.com/dan-beranek/dio-odi-reference-model/releases>.
 
-\[7\] Beránek, Daniel. *DIO/ODI Reference Model: Pull requests 9 and 12*. GitHub. <https://github.com/dan-beranek/dio-odi-reference-model/pull/9>; <https://github.com/dan-beranek/dio-odi-reference-model/pull/12>.
+1. [7] Beránek, Daniel. *DIO/ODI Reference Model: Pull requests 9 and 12*. GitHub. <https://github.com/dan-beranek/dio-odi-reference-model/pull/9>; <https://github.com/dan-beranek/dio-odi-reference-model/pull/12>.
 
-\[8\] Beránek, Daniel. (2026). *Manifest of Digital Identity Optimization (DIO) and Ontology of Digital Identity (ODI): Canonical Multilingual Edition*. Version 1.0.0. Zenodo. <https://doi.org/10.5281/zenodo.21610934>.
+1. [8] Beránek, Daniel. (2026). *Manifest of Digital Identity Optimization (DIO) and Ontology of Digital Identity (ODI): Canonical Multilingual Edition*. Version 1.0.0. Zenodo. <https://doi.org/10.5281/zenodo.21610934>.
 
-\[9\] Beránek, Daniel. (2026). *DIO/ODI Reference Model: Archived releases v0.4.0 and v0.5.0*. Zenodo. Version 0.4.0: <https://doi.org/10.5281/zenodo.23632619>. Version 0.5.0: <https://doi.org/10.5281/zenodo.23643845>.
+1. [9] Beránek, Daniel. (2026). *DIO/ODI Reference Model: Archived releases v0.4.0 and v0.5.0*. Zenodo. Version 0.4.0: <https://doi.org/10.5281/zenodo.23632619>. Version 0.5.0: <https://doi.org/10.5281/zenodo.23643845>.
 
-\[10\] Beránek, Daniel. *DIO/ODI Reference Vocabulary*. <https://vocab.danielberanek.cz/dio-odi/>.
+1. [10] Beránek, Daniel. *DIO/ODI Reference Vocabulary*. <https://vocab.danielberanek.cz/dio-odi/>.
 
-\[11\] Beránek, Daniel. *ORCID record: 0009-0004-0050-0264*. ORCID. <https://orcid.org/0009-0004-0050-0264>.
+1. [11] Beránek, Daniel. *ORCID record: 0009-0004-0050-0264*. ORCID. <https://orcid.org/0009-0004-0050-0264>.
 
-\[12\] *Wikidata entry Q141392733 and archive captures*. Wikidata: <https://www.wikidata.org/wiki/Q141392733>; archive.is / archive.ph captures.
+1. [12] *Wikidata entry Q141392733 and archive captures*. Wikidata: <https://www.wikidata.org/wiki/Q141392733>; archive.is / archive.ph captures.
 
-\[13\] Beránek, Daniel. *AI-oriented context files: llms.txt and llms-full.txt*. <https://danielberanek.cz/llms.txt>; <https://danielberanek.cz/llms-full.txt>.
+1. [13] Beránek, Daniel. *AI-oriented context files: llms.txt and llms-full.txt*. <https://danielberanek.cz/llms.txt>; <https://danielberanek.cz/llms-full.txt>.
 
-\[14\] Beránek, Daniel. (2026). *Constraining the Commit Boundary: A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution*. arXiv:2610.37407. <https://arxiv.org/abs/2610.37407>. Zenodo representation: <https://doi.org/10.5281/zenodo.23580733>.
+1. [14] Beránek, Daniel. (2026). *Constraining the Commit Boundary: A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution*. arXiv:2610.37407. <https://arxiv.org/abs/2610.37407>. Zenodo representation: <https://doi.org/10.5281/zenodo.23580733>.
 
-\[15\] Beránek, Daniel. *ResearchGate profile*. ResearchGate. <https://www.researchgate.net/profile/Daniel-Beranek>.
+1. [15] Beránek, Daniel. *ResearchGate profile*. ResearchGate. <https://www.researchgate.net/profile/Daniel-Beranek>.
 
-\[16\] *TechBehemoths / Yelp business records*.
+1. [16] *TechBehemoths / Yelp business records*.
 
-\[17\] Beránek, Daniel. *LinkedIn activity stream: Author commentary*. LinkedIn. <https://www.linkedin.com/in/danielberanek/recent-activity/all/>.
+1. [17] Beránek, Daniel. *LinkedIn activity stream: Author commentary*. LinkedIn. <https://www.linkedin.com/in/danielberanek/recent-activity/all/>.
 
 # Authorship and AI use
 
