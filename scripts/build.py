@@ -827,9 +827,21 @@ def distribution_records(records: list, site_url: str, integrity_records: list) 
         integrity = hashes[record["id"]]
         items = [
             ("markdown", "Markdown", "sources/markdown/" + Path(record["markdown"]).name, "text/markdown", "https://www.iana.org/assignments/media-types/text/markdown", integrity["markdown_sha256"]),
-            ("pdf", "PDF", "sources/pdf/" + Path(record["pdf"]).name, "application/pdf", "https://www.iana.org/assignments/media-types/application/pdf", integrity["pdf_sha256"]),
+            ("pdf", "Original PDF", "sources/pdf/" + Path(record["pdf"]).name, "application/pdf", "https://www.iana.org/assignments/media-types/application/pdf", integrity["pdf_sha256"]),
             ("html", "HTML", record["html"], "text/html", "https://www.iana.org/assignments/media-types/text/html", None)
         ]
+        if record.get("generate_abstract_pdf_edition"):
+            items.insert(
+                2,
+                (
+                    "pdf-abstract-edition",
+                    "PDF edition with Abstract",
+                    "sources/pdf/" + Path(record["pdf"]).stem + "-abstract-edition.pdf",
+                    "application/pdf",
+                    "https://www.iana.org/assignments/media-types/application/pdf",
+                    None
+                )
+            )
         for key, label, path, media_type, media_type_uri, digest in items:
             distributions.append({
                 "id": f"{record['id']}-{key}",
@@ -1121,12 +1133,19 @@ def card(record: dict, index: int, total: int) -> str:
     snapshot = html.escape(record["observation_snapshot"])
     href = html.escape(record["html"], quote=True)
     md_href = html.escape(f"sources/markdown/{Path(record['markdown']).name}", quote=True)
-    pdf_href = html.escape(f"sources/pdf/{Path(record['pdf']).name}", quote=True)
+    if record.get("generate_abstract_pdf_edition"):
+        pdf_href = html.escape(
+            f"sources/pdf/{Path(record['pdf']).stem}-abstract-edition.pdf", quote=True
+        )
+        pdf_label = "PDF edition · Abstract"
+    else:
+        pdf_href = html.escape(f"sources/pdf/{Path(record['pdf']).name}", quote=True)
+        pdf_label = "PDF"
     return f'''<article class="analysis-card">
   <div class="analysis-card-meta"><span>{index:02d} / {total:02d}</span><span>{model}</span><time>{snapshot}</time></div>
   <h3><a href="{href}">{title}</a></h3>
   <p>{description}</p>
-  <div class="analysis-card-links"><a href="{md_href}">Markdown</a><a href="{pdf_href}">PDF</a><a href="{href}">HTML</a></div>
+  <div class="analysis-card-links"><a href="{md_href}">Markdown</a><a href="{pdf_href}">{pdf_label}</a><a href="{href}">HTML</a></div>
 </article>'''
 
 EXTERNAL_RESOURCES = [
@@ -1463,7 +1482,20 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
             current_record=record, keyword_profiles=keyword_profiles
         )
     )
-    pdf_link = html.escape(f"../sources/pdf/{Path(record['pdf']).name}", quote=True)
+    if record.get("generate_abstract_pdf_edition"):
+        pdf_link = html.escape(
+            f"../sources/pdf/{Path(record['pdf']).stem}-abstract-edition.pdf", quote=True
+        )
+        original_pdf_link = html.escape(
+            f"../sources/pdf/{Path(record['pdf']).name}", quote=True
+        )
+        pdf_links_markup = (
+            f'<a href="{pdf_link}">PDF edition · Abstract</a>'
+            f'<a href="{original_pdf_link}">Original PDF</a>'
+        )
+    else:
+        pdf_link = html.escape(f"../sources/pdf/{Path(record['pdf']).name}", quote=True)
+        pdf_links_markup = f'<a href="{pdf_link}">PDF</a>'
     md_link = html.escape(f"../sources/markdown/{Path(record['markdown']).name}", quote=True)
     return f'''<!doctype html>
 <html lang="en">
@@ -1506,7 +1538,7 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
       <p class="eyebrow">Author-led research report · {index:02d} / {total:02d}</p>
       <h1>{model}</h1>
       <p class="report-title-meta">{title}</p>
-      <div class="report-source-links"><a href="{md_link}">Markdown</a><a href="{pdf_link}">PDF</a><a href="../{html.escape(record["html"], quote=True)}">HTML</a></div>
+      <div class="report-source-links"><a href="{md_link}">Markdown</a>{pdf_links_markup}<a href="../{html.escape(record["html"], quote=True)}">HTML</a></div>
     </section>
     {opening_markup}
     <section class="report-description report-catalogue-record shell" aria-labelledby="catalogue-record-label" data-document-layer="catalogue-metadata">
@@ -2004,6 +2036,26 @@ def main() -> None:
     shutil.copytree(source_pdf_dir, OUT / "sources" / "pdf")
     (OUT / "analyses").mkdir(parents=True)
 
+    pdf_edition_records = []
+    for record in records:
+        if record.get("generate_abstract_pdf_edition"):
+            pdf_edition_records.append(
+                create_abstract_pdf_edition(
+                    record,
+                    ROOT / safe_relative(record["markdown"]),
+                    ROOT / safe_relative(record["pdf"]),
+                    OUT / "sources" / "pdf"
+                )
+            )
+    (OUT / "pdf-editions.json").write_text(
+        json.dumps({
+            "edition_date": "2026-12-16",
+            "policy": "Each Abstract edition prepends a separately typeset Abstract sheet to the original report PDF. The original source PDF remains available as a separate file and is never overwritten.",
+            "editions": pdf_edition_records
+        }, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8"
+    )
+
     site_url = metadata.get("project", {}).get("site_url", "https://dan-beranek.github.io/dio-to-dio/")
     keyword_profiles, surface_manifest, registry_text, registry_snapshot_filename, registry_info = (
         load_page_surface_profiles(site_url, records)
@@ -2167,7 +2219,14 @@ def main() -> None:
         llms_lines.extend([
             f"### {record['model']}: {record['title']}",
             f"- Markdown: {urljoin(site_url, 'sources/markdown/' + Path(record['markdown']).name)}",
-            f"- PDF: {urljoin(site_url, 'sources/pdf/' + Path(record['pdf']).name)}",
+            *(
+                [
+                    f"- PDF edition with Abstract: {urljoin(site_url, 'sources/pdf/' + Path(record['pdf']).stem + '-abstract-edition.pdf')}",
+                    f"- Original PDF: {urljoin(site_url, 'sources/pdf/' + Path(record['pdf']).name)}"
+                ]
+                if record.get("generate_abstract_pdf_edition")
+                else [f"- PDF: {urljoin(site_url, 'sources/pdf/' + Path(record['pdf']).name)}"]
+            ),
             f"- HTML: {urljoin(site_url, record['html'])}",
             f"- Description: {record['description']}", ""
         ])
