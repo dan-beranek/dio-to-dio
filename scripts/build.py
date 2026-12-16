@@ -1010,7 +1010,7 @@ def extract_opening_paper_material(
     )
     if single_paragraph_abstract and candidate_title == "abstract":
         paragraph_end = re.search(
-            r"</p\\s*>", html_fragment[candidate.end():end], re.IGNORECASE
+            r"</p\s*>", html_fragment[candidate.end():end], re.IGNORECASE
         )
         if paragraph_end is None:
             fail(f"{report_id}: single-paragraph Abstract contains no paragraph element.")
