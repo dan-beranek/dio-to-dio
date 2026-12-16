@@ -52,16 +52,26 @@ def extract_abstract_source(markdown_path: Path) -> tuple[str, str]:
         fail(f"{markdown_path.name}: no Abstract or Executive Summary heading is available for the PDF edition.")
     start_index, level, title, source_heading = matches[0]
     end_index = len(lines)
+    marker_index = next(
+        (
+            index for index in range(start_index + 1, len(lines))
+            if "<!-- abstract:end -->" in lines[index]
+        ),
+        None
+    )
     nested = False
-    for index in range(start_index + 1, len(lines)):
-        match = heading_pattern.match(lines[index])
-        if not match:
-            continue
-        heading_level = len(match.group(1))
-        if heading_level <= level:
-            end_index = index
-            break
-        nested = True
+    if marker_index is not None:
+        end_index = marker_index
+    else:
+        for index in range(start_index + 1, len(lines)):
+            match = heading_pattern.match(lines[index])
+            if not match:
+                continue
+            heading_level = len(match.group(1))
+            if heading_level <= level:
+                end_index = index
+                break
+            nested = True
 
     if nested:
         fail(
@@ -129,6 +139,13 @@ def create_abstract_pdf_edition(record: dict, markdown_path: Path, original_pdf_
         pdfmetrics.registerFont(TTFont("DIOBody", str(regular_font)))
         pdfmetrics.registerFont(TTFont("DIOBodyBold", str(bold_font)))
         pdfmetrics.registerFont(TTFont("DIOCode", str(mono_font)))
+        pdfmetrics.registerFontFamily(
+            "DIOBody",
+            normal="DIOBody",
+            bold="DIOBodyBold",
+            italic="DIOBody",
+            boldItalic="DIOBodyBold"
+        )
 
     styles = {
         "eyebrow": ParagraphStyle(
