@@ -29,8 +29,8 @@ For the framework's canonical terminology and current machine-readable reference
 
 - The original Markdown files in `reports/markdown/` are the authoritative text sources.
 - Individual HTML report pages are generated from those Markdown files using Pandoc. The conversion is a presentation transformation; it does not rewrite, shorten, or editorially normalize report prose.
-- Original PDFs in `reports/pdf/` are copied to the published site unchanged.
-- Each catalogue record exposes three browser-accessible representations: Markdown, PDF, and generated HTML. Links do not force file downloads.
+- Original PDFs in `reports/pdf/` are copied to the published site unchanged. Each is paired with a generated full-text HTML representation stored beside it under the same filename stem.
+- Each catalogue record exposes three browser-accessible representations: Markdown, PDF, and full-text HTML. The canonical HTML report is published beside its PDF under `/sources/pdf/`; the previous `/analyses/*.html` URLs remain immediate redirects.
 - Factual descriptions and report metadata are maintained separately in `metadata/analyses.json`.
 - Shared Schema.org JSON-LD identity and Dataset metadata are maintained in `metadata/structured-data.json` and rendered consistently into the landing page and all report pages.
 - The build emits a DCAT 3 dataset catalogue as `dataset.jsonld` and `dataset.ttl`, with explicit distributions, media types, canonical DIO/ODI SKOS subject URIs, and SHA-256 checksums for the original Markdown/PDF sources.
@@ -52,7 +52,7 @@ For the framework's canonical terminology and current machine-readable reference
 │   └── structured-data.json   # Person, project, website, Dataset and DIO/ODI subjects
 ├── reports/
 │   ├── markdown/              # Original author-led research reports
-│   └── pdf/                   # Original PDFs
+│   └── pdf/                   # Original PDFs and co-located generated HTML reports
 ├── scripts/
 │   ├── build.py               # Static site generator
 │   └── filters/preserve-title.lua
@@ -69,10 +69,11 @@ Requirements: Python 3 and [Pandoc](https://pandoc.org/).
 From the repository root:
 
 ```bash
+python3 scripts/build.py --sync-html-sources
 python3 scripts/build.py
 ```
 
-The build verifies every Markdown/PDF pair and exact filename matching, checks that the catalogue and source inventory agree, copies source files without modifying them, calculates SHA-256 hashes for the published source-integrity manifest, and generates the static pages, sitemap, robots.txt, and `llms.txt`.
+The first command regenerates the eleven tracked HTML publication files in `reports/pdf/` from their Markdown sources. The second command validates that the tracked HTML matches the build output and generates the static site. The build verifies every Markdown/PDF/HTML filename pair, bibliographic metadata, heading hierarchy, PDF availability and text extraction, preserves the original PDFs unchanged, calculates SHA-256 hashes for the source-integrity manifest, and generates the canonical page metadata, redirects, sitemap, robots.txt, and `llms.txt`.
 
 ## GitHub Pages
 
