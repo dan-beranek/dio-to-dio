@@ -84,7 +84,12 @@ def create_edition(record: dict, edition: dict, force: bool) -> None:
     # Use portable TeX Live defaults for the supplementary edition instead
     # of relying on the Libertinus family being installed on every runner.
     derived_text = re.sub(
-        r"(?m)^(?:mainfont|mathfont):[^\n]*\n",
+        r"(?m)^mainfont:[^\\n]*\\n",
+        "mainfont: Latin Modern Roman\\n",
+        derived_text,
+    )
+    derived_text = re.sub(
+        r"(?m)^mathfont:[^\\n]*\\n",
         "",
         derived_text,
     )
