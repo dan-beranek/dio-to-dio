@@ -16,14 +16,15 @@ Each generated page distinguishes two layers:
 - **Paper content** (`data-document-layer="paper-content"`): opening material from the paper itself, including an Abstract where the source contains one. It appears immediately after the paper header.
 - **Catalogue metadata** (`data-document-layer="catalogue-metadata"`): the separate Catalogue record, including report description, producing system, observation snapshot, prompt arrangement, and graph approach. It is rendered as a visually distinct metadata panel.
 
-The opening section is promoted from the existing Markdown source; no new abstract text is generated. A simple, unstructured `Executive Summary` is presented as `Abstract` in HTML only. The source Markdown and original PDF retain their original wording and headings.
+The opening section is promoted from the existing Markdown source where available. A concise, unstructured `Executive Summary` that functions as the report's scholarly abstract is rendered under the standard heading **Abstract** in HTML only. The original Markdown heading and PDF remain unchanged. A structured Executive Summary with its own subordinate sections or figures retains its distinct label.
 
-### Source-specific exceptions
+### Source-specific exceptions and current status
 
-- The Gemini Deep Research report contains a structured Executive Summary with its own subsections and diagram. It remains labelled **Executive Summary** and is promoted as a distinct paper-content block rather than being renamed to Abstract.
-- The Gemini Pro Latest and Mistral reports do not contain a separate Abstract or Executive Summary section. No synthetic abstract is added; their report text begins after the Catalogue record. Any later editorial abstract for these reports must be explicitly supplied as a page-level override rather than inferred by the generator.
+- **Gemini Deep Research:** its Executive Summary has internal structure and a diagram. It remains labelled **Executive Summary** and is promoted as a distinct paper-content block rather than being renamed to Abstract.
+- **Gemini Pro Latest and Mistral:** neither source contains an Abstract or Executive Summary. Their abstracts will be requested from the same LLM that produced each report, using the original research assignment and relevant original prompt context. No other model will author or rewrite them. The exact follow-up instruction, model identity/version, generation date, and returned text will be recorded as provenance. Once reviewed, each response will be stored in the corresponding `html_abstract_override` field in `metadata/analyses.json` and rendered as an Abstract in the HTML paper-content layer.
+- **Other reports:** a source Abstract is retained as Abstract; a concise, unstructured Executive Summary is promoted as Abstract in HTML only. The source Markdown and PDF are not renamed or edited.
 
-These distinctions are enforced through the shared generator and its page-layer validation.
+The generation step for Gemini Pro Latest and Mistral is pending retrieval of their original task prompts and the corresponding model responses. No replacement abstract has been drafted or inserted by the publishing pipeline.
 
 ## Publication identity and scholarly discovery
 
