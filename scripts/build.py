@@ -1460,6 +1460,36 @@ def validate_report_layer_order(page_html: str, report_id: str) -> None:
             fail(f"{report_id}: retained Executive Summary must have a semantic H2.")
 
 
+def validate_scholar_citation_metadata(page_html: str, record: dict, site_url: str) -> None:
+    """Require the four core Google Scholar citation meta tags on every report page."""
+    citation_date = record.get("citation_publication_date", "").strip()
+    if not re.fullmatch(r"\d{4}/\d{2}(?:/\d{2})?", citation_date):
+        fail(f"{record['id']}: citation_publication_date must be YYYY/MM or YYYY/MM/DD.")
+    pdf_name = (
+        Path(record["pdf"]).stem + "-abstract-edition.pdf"
+        if record.get("generate_abstract_pdf_edition")
+        else Path(record["pdf"]).name
+    )
+    expected = {
+        "citation_title": record["title"],
+        "citation_author": "Daniel Beránek",
+        "citation_publication_date": citation_date,
+        "citation_pdf_url": urljoin(site_url, "sources/pdf/" + pdf_name)
+    }
+    for name, value in expected.items():
+        matches = re.findall(
+            r'<meta\\b(?=[^>]*\\bname=["\\\']' + re.escape(name)
+            + r'["\\\'])(?=[^>]*\\bcontent=["\\\']([^"\\\']+)["\\\'])[^>]*>',
+            page_html,
+            re.IGNORECASE
+        )
+        if len(matches) != 1 or html.unescape(matches[0]) != value:
+            fail(
+                f"{record['id']}: expected exactly one {name} meta tag with "
+                f"value {value!r}; found {matches!r}."
+            )
+
+
 def report_page(record: dict, index: int, total: int, html_fragment: str, site_url: str, structured_data: dict, integrity_records: list, all_records: list, keyword_profiles: dict, registry_version: str, manifest_url: str) -> str:
     model = html.escape(record["model"])
     title = html.escape(record["title"])
@@ -2146,6 +2176,7 @@ def main() -> None:
             )
 
         validate_report_layer_order(page_html, record["id"])
+        validate_scholar_citation_metadata(page_html, record, site_url)
         output_path.write_text(page_html, encoding="utf-8")
 
         legacy_html = record.get("legacy_html")
