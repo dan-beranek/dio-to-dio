@@ -296,77 +296,114 @@ Further work that would materially sharpen the assessment: hreflang verification
 
 ---
 
-## 9. Sources
-
 ## 9. References
 
-1. [DIO/ODI Reference Vocabulary](https://vocab.danielberanek.cz/dio-odi/) — **Credibility:** 4/5; **Last updated:** 2026-10-25.
+1. [DIO/ODI Reference Vocabulary](https://vocab.danielberanek.cz/dio-odi/).
 
-2. [DIO/ODI Reference Model repository (GitHub)](https://github.com/dan-beranek/dio-odi-reference-model) — **Credibility:** 4/5; **Last updated:** 2026-10-26.
+2. [DIO/ODI Reference Model repository (GitHub)](https://github.com/dan-beranek/dio-odi-reference-model).
 
-3. [Canonical SKOS vocabulary (Turtle)](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/vocabulary/dio-odi-skos.ttl) — **Credibility:** 4/5; **Last updated:** 2026-10-25.
+3. [Canonical SKOS vocabulary (Turtle)](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/vocabulary/dio-odi-skos.ttl).
 
-4. [Metadata registry: works.json](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/metadata/works.json) — **Credibility:** 4/5; **Last updated:** 2026-10-25.
+4. [Metadata registry: works.json](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/metadata/works.json).
 
-5. [Metadata registry: relations.json](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/metadata/relations.json) — **Credibility:** 4/5; **Last updated:** 2026-10-25.
+5. [Metadata registry: relations.json](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/metadata/relations.json).
 
-6. [Metadata registry: distributions.json](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/metadata/distributions.json) — **Credibility:** 4/5; **Last updated:** 2026-10-25.
+6. [Metadata registry: distributions.json](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/metadata/distributions.json).
 
-7. [Metadata registry: keywords.json](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/metadata/keywords.json) — **Credibility:** 4/5; **Last updated:** 2026-10-25.
+7. [Metadata registry: keywords.json](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/metadata/keywords.json).
 
-8. [Metadata registry README](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/metadata/README.md) — **Credibility:** 4/5; **Last updated:** 2026-10-25.
+8. [Metadata registry README](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/metadata/README.md).
 
-9. [terminology.md](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/docs/terminology.md) — **Credibility:** 4/5; **Last updated:** 2026-10-25.
+9. [terminology.md](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/docs/terminology.md).
 
-10. [source-map.md](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/docs/source-map.md) — **Credibility:** 4/5; **Last updated:** 2026-10-25.
+10. [source-map.md](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/docs/source-map.md).
 
-11. [Application Mapping: Failure Modes × RAG](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/mappings/rag-pipeline-mapping.md) — **Credibility:** 4/5; **Last updated:** 2026-10-25.
+11. [Application Mapping: Failure Modes × RAG](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/mappings/rag-pipeline-mapping.md).
 
-12. [Application Mapping: HEM × DIO](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/mappings/hem-dio-mapping.md) — **Credibility:** 4/5; **Last updated:** 2026-10-25.
+12. [Application Mapping: HEM × DIO](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/mappings/hem-dio-mapping.md).
 
-13. [Application Mapping: Commit-Boundary × Policy-as-Code](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/mappings/commit-boundary-policy-mapping.md) — **Credibility:** 4/5; **Last updated:** 2026-10-25.
+13. [Application Mapping: Commit-Boundary × Policy-as-Code](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/mappings/commit-boundary-policy-mapping.md).
 
-14. [Zenodo: Manifest v1.0.0 (21610934)](https://zenodo.org/records/21610934) — **Credibility:** 5/5; **Last updated:** 2026-07-27.
+14. [Zenodo: Manifest v1.0.0 (21610934)](https://zenodo.org/records/21610934).
 
-15. [Zenodo: Conceptual Framework v1 (21839423)](https://zenodo.org/records/21839423) — **Credibility:** 5/5; **Last updated:** 2026-08-07.
+15. [Zenodo: Conceptual Framework v1 (21839423)](https://zenodo.org/records/21839423).
 
-16. [Zenodo: Conceptual Framework v1.1.0 (23305929)](https://zenodo.org/records/23305929) — **Credibility:** 5/5; **Last updated:** 2026-10-11.
+16. [Zenodo: Conceptual Framework v1.1.0 (23305929)](https://zenodo.org/records/23305929).
 
-17. [Zenodo: Crisis v1.0.0 (22257504)](https://zenodo.org/records/22257504) — **Credibility:** 5/5; **Last updated:** 2026-09-02.
+17. [Zenodo: Crisis v1.0.0 (22257504)](https://zenodo.org/records/22257504).
 
-18. [Zenodo: MVDIO (23226205)](https://zenodo.org/records/23226205) — **Credibility:** 5/5; **Last updated:** 2026-10-08.
+18. [Zenodo: MVDIO (23226205)](https://zenodo.org/records/23226205).
 
-19. [Zenodo: Taxonomic Note (23269323)](https://zenodo.org/records/23269323) — **Credibility:** 5/5; **Last updated:** 2026-10-09.
+19. [Zenodo: Taxonomic Note (23269323)](https://zenodo.org/records/23269323).
 
-20. [Zenodo: Commit-Boundary paper (23580733)](https://zenodo.org/records/23580733) — **Credibility:** 5/5; **Last updated:** 2026-10-22.
+20. [Zenodo: Commit-Boundary paper (23580733)](https://zenodo.org/records/23580733).
 
-21. [Zenodo: Vocabulary Concept DOI (23272897)](https://zenodo.org/records/23272897) — **Credibility:** 5/5; **Last updated:** 2026-10-25.
+21. [Zenodo: Vocabulary Concept DOI (23272897)](https://zenodo.org/records/23272897).
 
-22. [Zenodo: Reference Model v0.5.0 (23643845)](https://zenodo.org/records/23643845) — **Credibility:** 5/5; **Last updated:** 2026-10-25.
+22. [Zenodo: Reference Model v0.5.0 (23643845)](https://zenodo.org/records/23643845).
 
-23. [ORCID record 0009-0004-0050-0264](https://orcid.org/0009-0004-0050-0264) — **Credibility:** 4/5; **Last updated:** 2026-10 (record page).
+23. [ORCID record 0009-0004-0050-0264](https://orcid.org/0009-0004-0050-0264).
 
-24. [ResearchGate profile](https://www.researchgate.net/profile/Daniel-Beranek) — **Credibility:** 3/5; **Last updated:** 2026-10 (scraped).
+24. [ResearchGate profile](https://www.researchgate.net/profile/Daniel-Beranek).
 
-25. [arXiv:2610.37407](https://arxiv.org/abs/2610.37407) — **Credibility:** 5/5; **Last updated:** 2026-10-27.
+25. [arXiv:2610.37407](https://arxiv.org/abs/2610.37407).
 
-26. [danielberanek.cz root](https://danielberanek.cz/) — **Credibility:** 4/5; **Last updated:** 2026-09-23.
+26. [danielberanek.cz root](https://danielberanek.cz/).
 
-27. [DIO/ODI hub /manifest-dio/](https://danielberanek.cz/manifest-dio/) — **Credibility:** 4/5; **Last updated:** 2026-10-29.
+27. [DIO/ODI hub /manifest-dio/](https://danielberanek.cz/manifest-dio/).
 
-28. [Czech manifesto (current)](https://danielberanek.cz/manifest-digital-identity-optimization-dio/) — **Credibility:** 4/5; **Last updated:** 2026-08-20.
+28. [Czech manifesto (current)](https://danielberanek.cz/manifest-digital-identity-optimization-dio/).
 
-29. [English manifesto (current)](https://danielberanek.cz/manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) — **Credibility:** 4/5; **Last updated:** 2026-08-20.
+29. [English manifesto (current)](https://danielberanek.cz/manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/).
 
-30. [German manifesto](https://danielberanek.cz/manifest-der-digital-identity-optimization-dio-und-die-ontology-of-digital-identity-odi/) · [French](https://danielberanek.cz/manifeste-de-la-digital-identity-optimization-dio-et-de-lontology-of-digital-identity-odi/) · [Spanish](https://danielberanek.cz/manifiesto-de-digital-identity-optimization-dio-y-ontology-of-digital-identity-odi/) · [Italian](https://danielberanek.cz/manifesto-della-digital-identity-optimization-dio-e-dellontology-of-digital-identity-odi/) · [Portuguese](https://danielberanek.cz/manifesto-de-digital-identity-optimization-dio-e-ontology-of-digital-identity-odi/) · [Polish](https://danielberanek.cz/manifest-digital-identity-optimization-dio-i-ontology-of-digital-identity-odi/) · [Finnish](https://danielberanek.cz/digital-identity-optimization-dio-ja-ontology-of-digital-identity-odi-manifesti/) · [Hungarian](https://danielberanek.cz/a-digital-identity-optimization-dio-es-az-ontology-of-digital-identity-odi-manifesztuma/) · [Ukrainian](https://danielberanek.cz/uk-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) · [Chinese](https://danielberanek.cz/zh-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) · [Japanese](https://danielberanek.cz/ja-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) · [Korean](https://danielberanek.cz/ko-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) · [Arabic](https://danielberanek.cz/ar-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) · [Hindi](https://danielberanek.cz/hi-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) — all 14 inspected directly — **Credibility:** 4/5; **Last updated:** 2026-07 (earlier-framing projections).
+30. [German manifesto](https://danielberanek.cz/manifest-der-digital-identity-optimization-dio-und-die-ontology-of-digital-identity-odi/) · [French](https://danielberanek.cz/manifeste-de-la-digital-identity-optimization-dio-et-de-lontology-of-digital-identity-odi/) · [Spanish](https://danielberanek.cz/manifiesto-de-digital-identity-optimization-dio-y-ontology-of-digital-identity-odi/) · [Italian](https://danielberanek.cz/manifesto-della-digital-identity-optimization-dio-e-dellontology-of-digital-identity-odi/) · [Portuguese](https://danielberanek.cz/manifesto-de-digital-identity-optimization-dio-e-ontology-of-digital-identity-odi/) · [Polish](https://danielberanek.cz/manifest-digital-identity-optimization-dio-i-ontology-of-digital-identity-odi/) · [Finnish](https://danielberanek.cz/digital-identity-optimization-dio-ja-ontology-of-digital-identity-odi-manifesti/) · [Hungarian](https://danielberanek.cz/a-digital-identity-optimization-dio-es-az-ontology-of-digital-identity-odi-manifesztuma/) · [Ukrainian](https://danielberanek.cz/uk-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) · [Chinese](https://danielberanek.cz/zh-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) · [Japanese](https://danielberanek.cz/ja-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) · [Korean](https://danielberanek.cz/ko-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) · [Arabic](https://danielberanek.cz/ar-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) · [Hindi](https://danielberanek.cz/hi-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) — all 14 inspected directly.
 
-31. [Professional bio](https://danielberanek.cz/od-pultu-az-k-seo-a-copy-s-ostrymi-hroty-profesni-bio/) — **Credibility:** 4/5; **Last updated:** 2026-10 (living).
+31. [Professional bio](https://danielberanek.cz/od-pultu-az-k-seo-a-copy-s-ostrymi-hroty-profesni-bio/).
 
-32. [DIO service page](https://danielberanek.cz/digital-identity-optimization-dio/) — **Credibility:** 4/5; **Last updated:** 2026-10-01.
+32. [DIO service page](https://danielberanek.cz/digital-identity-optimization-dio/).
 
-33. [Site llms.txt](https://danielberanek.cz/llms.txt) · [llms-full.txt](https://danielberanek.cz/llms-full.txt) · [sitemap.xml](https://danielberanek.cz/sitemap.xml) — **Credibility:** 4/5; **Last updated:** 2026-10-29.
+33. [Site llms.txt](https://danielberanek.cz/llms.txt) · [llms-full.txt](https://danielberanek.cz/llms-full.txt) · [sitemap.xml](https://danielberanek.cz/sitemap.xml).
 
-34. [Repository llms.txt](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/llms.txt) · [CITATION.cff](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/CITATION.cff) — **Credibility:** 4/5; **Last updated:** 2026-10-25.
+34. [Repository llms.txt](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/llms.txt) · [CITATION.cff](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/CITATION.cff).
+
+## Source assessment metadata
+
+| Source | Credibility | Last updated |
+|---|---:|---|
+| [DIO/ODI Reference Vocabulary](https://vocab.danielberanek.cz/dio-odi/) | 4/5 | 2026-10-25 |
+| [DIO/ODI Reference Model repository (GitHub)](https://github.com/dan-beranek/dio-odi-reference-model) | 4/5 | 2026-10-26 |
+| [Canonical SKOS vocabulary (Turtle)](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/vocabulary/dio-odi-skos.ttl) | 4/5 | 2026-10-25 |
+| [Metadata registry: works.json](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/metadata/works.json) | 4/5 | 2026-10-25 |
+| [Metadata registry: relations.json](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/metadata/relations.json) | 4/5 | 2026-10-25 |
+| [Metadata registry: distributions.json](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/metadata/distributions.json) | 4/5 | 2026-10-25 |
+| [Metadata registry: keywords.json](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/metadata/keywords.json) | 4/5 | 2026-10-25 |
+| [Metadata registry README](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/metadata/README.md) | 4/5 | 2026-10-25 |
+| [terminology.md](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/docs/terminology.md) | 4/5 | 2026-10-25 |
+| [source-map.md](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/docs/source-map.md) | 4/5 | 2026-10-25 |
+| [Application Mapping: Failure Modes × RAG](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/mappings/rag-pipeline-mapping.md) | 4/5 | 2026-10-25 |
+| [Application Mapping: HEM × DIO](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/mappings/hem-dio-mapping.md) | 4/5 | 2026-10-25 |
+| [Application Mapping: Commit-Boundary × Policy-as-Code](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/mappings/commit-boundary-policy-mapping.md) | 4/5 | 2026-10-25 |
+| [Zenodo: Manifest v1.0.0 (21610934)](https://zenodo.org/records/21610934) | 5/5 | 2026-07-27 |
+| [Zenodo: Conceptual Framework v1 (21839423)](https://zenodo.org/records/21839423) | 5/5 | 2026-08-07 |
+| [Zenodo: Conceptual Framework v1.1.0 (23305929)](https://zenodo.org/records/23305929) | 5/5 | 2026-10-11 |
+| [Zenodo: Crisis v1.0.0 (22257504)](https://zenodo.org/records/22257504) | 5/5 | 2026-09-02 |
+| [Zenodo: MVDIO (23226205)](https://zenodo.org/records/23226205) | 5/5 | 2026-10-08 |
+| [Zenodo: Taxonomic Note (23269323)](https://zenodo.org/records/23269323) | 5/5 | 2026-10-09 |
+| [Zenodo: Commit-Boundary paper (23580733)](https://zenodo.org/records/23580733) | 5/5 | 2026-10-22 |
+| [Zenodo: Vocabulary Concept DOI (23272897)](https://zenodo.org/records/23272897) | 5/5 | 2026-10-25 |
+| [Zenodo: Reference Model v0.5.0 (23643845)](https://zenodo.org/records/23643845) | 5/5 | 2026-10-25 |
+| [ORCID record 0009-0004-0050-0264](https://orcid.org/0009-0004-0050-0264) | 4/5 | 2026-10 (record page) |
+| [ResearchGate profile](https://www.researchgate.net/profile/Daniel-Beranek) | 3/5 | 2026-10 (scraped) |
+| [arXiv:2610.37407](https://arxiv.org/abs/2610.37407) | 5/5 | 2026-10-27 |
+| [danielberanek.cz root](https://danielberanek.cz/) | 4/5 | 2026-09-23 |
+| [DIO/ODI hub /manifest-dio/](https://danielberanek.cz/manifest-dio/) | 4/5 | 2026-10-29 |
+| [Czech manifesto (current)](https://danielberanek.cz/manifest-digital-identity-optimization-dio/) | 4/5 | 2026-08-20 |
+| [English manifesto (current)](https://danielberanek.cz/manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) | 4/5 | 2026-08-20 |
+| [German manifesto](https://danielberanek.cz/manifest-der-digital-identity-optimization-dio-und-die-ontology-of-digital-identity-odi/) · [French](https://danielberanek.cz/manifeste-de-la-digital-identity-optimization-dio-et-de-lontology-of-digital-identity-odi/) · [Spanish](https://danielberanek.cz/manifiesto-de-digital-identity-optimization-dio-y-ontology-of-digital-identity-odi/) · [Italian](https://danielberanek.cz/manifesto-della-digital-identity-optimization-dio-e-dellontology-of-digital-identity-odi/) · [Portuguese](https://danielberanek.cz/manifesto-de-digital-identity-optimization-dio-e-ontology-of-digital-identity-odi/) · [Polish](https://danielberanek.cz/manifest-digital-identity-optimization-dio-i-ontology-of-digital-identity-odi/) · [Finnish](https://danielberanek.cz/digital-identity-optimization-dio-ja-ontology-of-digital-identity-odi-manifesti/) · [Hungarian](https://danielberanek.cz/a-digital-identity-optimization-dio-es-az-ontology-of-digital-identity-odi-manifesztuma/) · [Ukrainian](https://danielberanek.cz/uk-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) · [Chinese](https://danielberanek.cz/zh-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) · [Japanese](https://danielberanek.cz/ja-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) · [Korean](https://danielberanek.cz/ko-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) · [Arabic](https://danielberanek.cz/ar-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) · [Hindi](https://danielberanek.cz/hi-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/) — all 14 inspected directly | 4/5 | 2026-07 (earlier-framing projections) |
+| [Professional bio](https://danielberanek.cz/od-pultu-az-k-seo-a-copy-s-ostrymi-hroty-profesni-bio/) | 4/5 | 2026-10 (living) |
+| [DIO service page](https://danielberanek.cz/digital-identity-optimization-dio/) | 4/5 | 2026-10-01 |
+| [Site llms.txt](https://danielberanek.cz/llms.txt) · [llms-full.txt](https://danielberanek.cz/llms-full.txt) · [sitemap.xml](https://danielberanek.cz/sitemap.xml) | 4/5 | 2026-10-29 |
+| [Repository llms.txt](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/llms.txt) · [CITATION.cff](https://raw.githubusercontent.com/dan-beranek/dio-odi-reference-model/main/CITATION.cff) | 4/5 | 2026-10-25 |
 
 **Credibility rubric:** 5/5 = archival registry of record for the state it certifies; 4/5 = author-controlled primary sources (authoritative for what they claim about themselves, not independent); 3/5 = platform-scraped data of unverified provenance. All sources are self-ecosystem sources; statements about reception and downstream effects are bounded by the search limits stated in §7.3.
 
