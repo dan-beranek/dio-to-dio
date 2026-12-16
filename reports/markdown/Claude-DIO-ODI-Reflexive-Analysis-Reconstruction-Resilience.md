@@ -391,8 +391,6 @@ The mechanisms of section 4 and the strains of section 8 act at different levels
 
 ## References
 
-Pages opened (accessed 6–7 November 2026; content reached me as summaries produced by the fetch tool).
-
 1. [DIO/ODI Reference Vocabulary site](https://vocab.danielberanek.cz/dio-odi/#SemanticFragmentation) and its [Turtle/SKOS file](https://vocab.danielberanek.cz/vocabulary/dio-odi-skos.ttl)
 1. Application mappings: [index](https://vocab.danielberanek.cz/mappings/), [commit-boundary × policy-as-code](https://vocab.danielberanek.cz/mappings/commit-boundary-policy/), [agentic ER architecture](https://vocab.danielberanek.cz/mappings/agentic-er-architecture/)
 1. [GitHub repository dan-beranek/dio-odi-reference-model](https://github.com/dan-beranek/dio-odi-reference-model) and its [llms.txt](https://github.com/dan-beranek/dio-odi-reference-model/blob/main/llms.txt)
@@ -401,7 +399,11 @@ Pages opened (accessed 6–7 November 2026; content reached me as summaries prod
 1. [Hugging Face organization page](https://huggingface.co/danielberanek)
 1. Web search results (titles and snippets only, not opened) for the author's LinkedIn profile and for the framework's English manifesto, repository and Zenodo records.
 
-Not opened or not reachable in the session: ORCID, ResearchGate, website `llms.txt` and `llms-full.txt`, vocabulary JSON-LD and DCAT files, Kaggle, arXiv, repository directory listings (robots.txt). Graph data (edge list, metrics, figure) were computed from the pages above in the working session.
+## Research access note
+
+Pages opened (accessed 6–7 November 2026; content reached me as summaries produced by the fetch tool).
+
+Sources not opened or not reachable in the research session:ORCID, ResearchGate, website `llms.txt` and `llms-full.txt`, vocabulary JSON-LD and DCAT files, Kaggle, arXiv, repository directory listings (robots.txt). Graph data (edge list, metrics, figure) were computed from the pages above in the working session.
 
 
 ## Authorship and AI use
