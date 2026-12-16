@@ -19,7 +19,7 @@ Both metadata blocks use the shared DIO Web Design System dark-surface palette. 
 
 ## HTML Abstract naming
 
-A prose-only, unstructured source `Executive Summary` without subordinate headings, figures, tables, lists or code blocks is rendered under the standard heading **Abstract**, regardless of its original word count. This is presentation-only relabelling; original Markdown and PDF headings/content remain unchanged. A structurally distinct summary retains its original label. Gemini Deep Research keeps its structured Executive Summary and diagram after the new Abstract; Lumo keeps its numbered findings under Executive Summary.
+A flat source `Executive Summary` without subordinate headings, figures, tables or code blocks is rendered under the standard heading **Abstract**, regardless of its original word count. Existing lists are preserved. This is presentation-only relabelling; original Markdown and PDF headings/content remain unchanged. A structurally distinct summary retains its original label. Gemini Deep Research keeps its structured Executive Summary and diagram after the new Abstract.
 
 ## Abstract additions and PDF editions
 
@@ -33,7 +33,7 @@ All three supplied Abstracts are reproduced verbatim in the Markdown sources. Ea
 
 ## Original Abstract audit
 
-The initial source audit identified three reports without a standalone opening `Abstract` heading: Gemini Deep Research, Gemini Pro Latest, and Mistral. Only Gemini Pro Latest and Mistral lacked any opening summary. Gemini Deep Research already had a structured `Executive Summary` with a diagram; a separate one-paragraph Abstract is now placed before it, while the original Executive Summary and diagram remain unchanged. Of the other six Executive Summaries, five prose-only summaries are relabelled as Abstract in HTML only; Lumo's numbered findings retain the Executive Summary label. No new text was generated for the five relabelled reports.
+The initial source audit identified three reports without a standalone opening `Abstract` heading: Gemini Deep Research, Gemini Pro Latest, and Mistral. Only Gemini Pro Latest and Mistral lacked any opening summary. Gemini Deep Research already had a structured `Executive Summary` with a diagram; a separate one-paragraph Abstract is now placed before it, while the original Executive Summary and diagram remain unchanged. All six other Executive Summaries lack subordinate headings, figures, tables or code blocks and are relabelled as Abstract in HTML only, including Lumo's numbered findings (whose list structure is preserved). No new text was generated for these six reports.
 
 Gemini 4 Hydrogen is recorded as the substitute model for the Gemini report's follow-up Abstract (model ID `gemini-4-hydrogen`; Google AI Studio; `xhigh` thinking level). It did not produce the original Gemini Pro Latest report.
 
