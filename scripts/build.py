@@ -1259,13 +1259,13 @@ def scholarly_report_page(
   <main id="report-content">
     <header class="report-intro shell">
       <h1 class="citation_title" id="paper-title">{title}</h1>
+      <h2 class="citation_subtitle">Author-Led Research Using {model}</h2>
       <h3 class="citation_author">{author}</h3>
       <h3 class="citation_affiliation">
         {affiliation}
         <span class="author-identifiers">· ORCID: <a href="https://orcid.org/0009-0004-0050-0264" rel="me" target="_blank">0009-0004-0050-0264</a> · <span class="author-email">{author_email}</span></span>
       </h3>
       <h3 class="citation_publication_date"><time datetime="{publication_iso}">{publication_display}</time></h3>
-      <p class="citation_subtitle">Author-Led Research Using {model}</p>
       <p class="eyebrow report-kind">Author-led research report · {index:02d} / {total:02d}</p>
       <div class="report-source-links">
         <a class="citation_pdf_url" href="{pdf_link}" type="application/pdf">PDF</a>
@@ -1333,16 +1333,14 @@ def validate_scholarly_pilot_page(page_html: str, record: dict, site_url: str, p
         fail("leo-ai: scholarly HTML must contain exactly one semantic H1.")
     if headings.headings[0]["level"] != 1 or headings.headings[0]["title"] != record["title"]:
         fail("leo-ai: paper title must be the first semantic heading.")
-    if headings.headings[1]["level"] != 3 or headings.headings[1]["title"] != project_metadata.get("publication_author", "Daniel Beránek"):
-        fail("leo-ai: the author H3 must immediately follow the paper-title H1.")
-    if headings.headings[2]["level"] != 3 or "Independent Researcher, Brno, Czech Republic" not in headings.headings[2]["title"]:
+    if headings.headings[1]["level"] != 2 or not headings.headings[1]["title"].startswith("Author-Led Research Using "):
+        fail("leo-ai: the model-context subtitle must be the semantic H2 immediately after the paper-title H1.")
+    if headings.headings[2]["level"] != 3 or headings.headings[2]["title"] != project_metadata.get("publication_author", "Daniel Beránek"):
+        fail("leo-ai: the author must be represented by an H3 following the H2 subtitle.")
+    if headings.headings[3]["level"] != 3 or "Independent Researcher, Brno, Czech Republic" not in headings.headings[3]["title"]:
         fail("leo-ai: affiliation and secondary identifiers must share one H3 line.")
-    if headings.headings[3]["level"] != 3 or not headings.headings[3]["title"].startswith("October 30, 2026"):
+    if headings.headings[4]["level"] != 3 or not headings.headings[4]["title"].startswith("October 30, 2026"):
         fail("leo-ai: publication date must remain in the bibliographic H3 block.")
-    subtitle_start = page_html.find('<p class="citation_subtitle">')
-    date_end = page_html.find("</h3>", page_html.find('class="citation_publication_date"'))
-    if subtitle_start < date_end or subtitle_start < 0:
-        fail("leo-ai: the research subtitle must follow the author/date block, not interrupt title-author adjacency.")
     if 'class="citation_pdf_url"' not in page_html or 'type="text/html">HTML</a>' not in page_html:
         fail("leo-ai: PDF and HTML links must be present in the source-link row.")
     if 'href="mailto:' in page_html:

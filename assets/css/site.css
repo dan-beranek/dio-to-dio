@@ -119,10 +119,11 @@ h3 { margin: 1.7rem 0 .7rem; font-size: 1.3rem; letter-spacing: -.02em; }
 .scholarly-report .report-intro {
   padding-block: clamp(2.8rem, 5vw, 4.2rem) 2.4rem;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  text-align: center;
 }
 .scholarly-report .citation_title {
   max-width: 26ch;
-  margin: 0;
+  margin: 0 auto;
   color: var(--ink);
   font-family: inherit;
   font-size: clamp(2.35rem, 4.2vw, 3.2rem);
@@ -131,14 +132,15 @@ h3 { margin: 1.7rem 0 .7rem; font-size: 1.3rem; letter-spacing: -.02em; }
   letter-spacing: -.045em;
 }
 .scholarly-report .citation_subtitle {
-  max-width: none;
-  margin: 1rem 0 1.25rem;
+  max-width: 68ch;
+  margin: .65rem auto 1rem;
   color: #505969;
   font-family: inherit;
-  font-size: clamp(1.1rem, 1.7vw, 1.25rem);
-  font-weight: 560;
-  letter-spacing: -.015em;
-  line-height: 1.45;
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.55;
 }
 .scholarly-report .report-intro h3.citation_author,
 .scholarly-report .report-intro h3.citation_affiliation,
@@ -151,11 +153,6 @@ h3 { margin: 1.7rem 0 .7rem; font-size: 1.3rem; letter-spacing: -.02em; }
   font-weight: 560;
   letter-spacing: 0;
   line-height: 1.55;
-}
-.scholarly-report .report-intro h3.citation_author {
-  margin-top: .2rem;
-  font-size: 1.35rem;
-  font-weight: 740;
 }
 .scholarly-report .author-identifiers {
   display: inline;
@@ -170,15 +167,42 @@ h3 { margin: 1.7rem 0 .7rem; font-size: 1.3rem; letter-spacing: -.02em; }
   text-underline-offset: .18em;
 }
 .scholarly-report .author-email { overflow-wrap: anywhere; }
-.scholarly-report .report-intro h3.citation_publication_date {
-  margin-top: .4rem;
-  color: var(--muted);
-  font-size: 1.05rem;
-}
 .scholarly-report .report-kind { margin: 1.25rem 0 0; }
-.scholarly-report .report-source-links { margin-top: .85rem; }
-.scholarly-report .report-description { margin-top: 0; }
+.scholarly-report .report-source-links {
+  justify-content: center;
+  margin-top: .85rem;
+}
+.scholarly-report .report-description {
+  margin-top: 0;
+  text-align: center;
+}
+.scholarly-report .report-description-main > p:last-child {
+  margin-inline: auto;
+}
+.scholarly-report .report-facts dt,
+.scholarly-report .report-facts dd {
+  text-align: center;
+}
 .scholarly-report .report-rendered { padding-top: 2.5rem; }
+.scholarly-report .report-rendered-heading {
+  display: block;
+  text-align: center;
+}
+.scholarly-report .report-rendered-heading p:last-child {
+  max-width: 68ch;
+  margin: .4rem auto 0;
+}
+.scholarly-report .report-body { text-align: left; }
+.scholarly-report .report-body > h2#abstract {
+  text-align: center;
+}
+.scholarly-report .report-body > h2#abstract + p,
+.scholarly-report .report-body > h2#abstract + p + p {
+  max-width: 76ch;
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
 .scholarly-report .report-body {
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 1.05rem;
