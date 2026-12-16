@@ -1273,7 +1273,7 @@ def scholarly_report_page(
         <p class="eyebrow">Original report</p>
         <p>The report below is rendered from the unchanged Markdown source. The original PDF and Markdown files are available above.</p>
       </div>
-      <article class="report-body" itemscope itemtype="https://schema.org/ScholarlyArticle">{html_fragment}</article>
+      <article class="report-body">{html_fragment}</article>
     </section>
   </main>
   <footer class="site-footer"><div class="shell footer-inner"><a href="https://danielberanek.cz/" class="footer-author">Daniel Beránek</a><span>DIO to DIO · {index:02d} / {total:02d}</span><a href="{root_prefix}#analyses">Back to all analyses</a></div></footer>
