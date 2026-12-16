@@ -392,19 +392,19 @@ When DIO/ODI's own conceptual apparatus is applied to its implementation and dis
 
 ---
 
-### Source Citations
+## References
 
-- `llms.txt` and `llms-full.txt`, supplied by the user (snapshot date 2026-10-29). Key sections: `identity`, `eeat`, `manifesto`, `research`, `reference-artifacts`, `ai-usage-policy`, `crawling-priorities`, `export-metadata`.
-- Zenodo Manifest dataset, DOI 10.5281/zenodo.21610934, v1.0.0, 2026-07-26.
-- Zenodo Reference Model v0.5.0, DOI 10.5281/zenodo.23643845, 2026-10-25.
-- Zenodo Reference Model v0.3.1, DOI 10.5281/zenodo.23290683, 2026-10-11.
-- Zenodo MVDIO, DOI 10.5281/zenodo.23226205, v1.0.0, 2026-10-08.
-- Zenodo Taxonomic Note, DOI 10.5281/zenodo.23269323, 2026-10-09.
-- Zenodo *Crisis of Entity Resolution*, DOI 10.5281/zenodo.22257504, v1.0.0, 2026-09-02.
-- ORCID record, `https://orcid.org/0009-0004-0050-0264`.
-- Reference Vocabulary, `https://vocab.danielberanek.cz/dio-odi/`.
-- GitHub repository, `https://github.com/dan-beranek/dio-odi-reference-model`.
-- Wikidata deletion discussion for Q141392733.
+1. `llms.txt` and `llms-full.txt`, supplied by the user (snapshot date 2026-10-29). Key sections: `identity`, `eeat`, `manifesto`, `research`, `reference-artifacts`, `ai-usage-policy`, `crawling-priorities`, `export-metadata`.
+1. Zenodo Manifest dataset, DOI 10.5281/zenodo.21610934, v1.0.0, 2026-07-26.
+1. Zenodo Reference Model v0.5.0, DOI 10.5281/zenodo.23643845, 2026-10-25.
+1. Zenodo Reference Model v0.3.1, DOI 10.5281/zenodo.23290683, 2026-10-11.
+1. Zenodo MVDIO, DOI 10.5281/zenodo.23226205, v1.0.0, 2026-10-08.
+1. Zenodo Taxonomic Note, DOI 10.5281/zenodo.23269323, 2026-10-09.
+1. Zenodo *Crisis of Entity Resolution*, DOI 10.5281/zenodo.22257504, v1.0.0, 2026-09-02.
+1. ORCID record, `https://orcid.org/0009-0004-0050-0264`.
+1. Reference Vocabulary, `https://vocab.danielberanek.cz/dio-odi/`.
+1. GitHub repository, `https://github.com/dan-beranek/dio-odi-reference-model`.
+1. Wikidata deletion discussion for Q141392733.
 
 ---
 
