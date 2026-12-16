@@ -27,10 +27,10 @@ For the framework's canonical terminology and current machine-readable reference
 
 ## Publication principles
 
-- The original Markdown files in `reports/markdown/` are the authoritative text sources.
+- The Markdown files in `reports/markdown/` are the authoritative text sources for the published HTML and supplementary PDF editions. Original model-authored report bodies are preserved; any later Abstract is a clearly marked, provenance-recorded addition.
 - Individual HTML report pages are generated from those Markdown files using Pandoc. The conversion is a presentation transformation; it does not rewrite, shorten, or editorially normalize report prose.
-- Original PDFs in `reports/pdf/` are copied to the published site unchanged. The directory currently includes one full-text HTML pilot (Leo AI) beside its matching PDF; the other report pages retain their existing routes pending pilot evaluation.
-- Each catalogue record exposes three browser-accessible representations: Markdown, PDF, and generated HTML. The Leo AI HTML page is the first scholarly publication pilot and is co-located with its unchanged PDF; the other ten HTML pages remain under `/analyses/` for now. Links do not force file downloads.
+- Original PDFs in `reports/pdf/` are copied to the published site unchanged. Where a post-generation Abstract has been added, a separately named supplementary PDF edition is generated from Markdown; the original PDF remains available beside it.
+- Each catalogue record exposes Markdown, the preserved original PDF, any separately identified supplementary PDF editions, and generated HTML. The Leo AI HTML page is the first scholarly publication pilot and is co-located with its unchanged PDF; the other ten HTML pages remain under `/analyses/` for now. Links do not force file downloads.
 - Factual descriptions and report metadata are maintained separately in `metadata/analyses.json`.
 - Shared Schema.org JSON-LD identity and Dataset metadata are maintained in `metadata/structured-data.json` and rendered consistently into the landing page and all report pages.
 - The build emits a DCAT 3 dataset catalogue as `dataset.jsonld` and `dataset.ttl`, with explicit distributions, media types, canonical DIO/ODI SKOS subject URIs, and SHA-256 checksums for the original Markdown/PDF sources.
@@ -89,15 +89,15 @@ The logo assets in `assets/brand/` are exact copies of the canonical DIO/ODI SVG
 The publication layer is part of an ongoing DIO optimization experiment. The current iteration makes the paper's opening material, catalogue metadata, and publication-stage additions separately identifiable.
 
 - **Paper-content layer:** an Abstract (or a structurally distinct Executive Summary) appears immediately after the bibliographic header. The report body follows it. A post-generation Abstract may be added to the Markdown source, but it is kept separate from the original report body and its provenance is recorded.
-- **Catalogue-metadata layer:** the Catalogue record follows the paper opening and is explicitly marked with `data-document-layer="catalogue-metadata"`. It describes the report and its production context; it is not a section of the paper. Where an Abstract was generated in a follow-up, the record also identifies its prompt and provenance.
+- **Catalogue-metadata layer:** the Catalogue record follows the paper opening and is explicitly marked with `data-document-layer="catalogue-metadata"`. It describes the report and its production context; it is not a section of the paper. Where an Abstract was generated in a follow-up, the record identifies its authoring model, prompt, date, and provenance.
 - **Publication-metadata note:** the publication note is explicitly marked with `data-document-layer="publication-metadata"` and `data-metadata-kind="source-rendering-note"`. It sits outside the paper body and uses the same dark surface treatment as the Catalogue record.
-- **Abstract naming:** `Abstract` is the standard heading. A concise, unstructured source `Executive Summary` that functions as the paper's abstract may be presented as `Abstract` in HTML. A structurally distinct Executive Summary remains labelled as such; Gemini Deep Research is the current exception because its summary has its own internal structure and diagram.
-- **Model authorship:** an abstract requested after report completion is written by the same model in its original report conversation. Another model does not author or rewrite it. The original report body is not rewritten to accommodate the abstract.
-- **PDF integrity:** the eleven original PDFs are preserved unchanged. The website build copies them; it does not generate PDFs from Markdown. A later Abstract added to Markdown therefore appears in the generated HTML but not in the original PDF. Any future PDF edition containing a later Abstract would need to be separately identified rather than replacing the original.
+- **Abstract extraction:** the new follow-up Abstracts are single paragraphs. HTML extraction is configured to isolate that paragraph so adjacent material such as a research question or scope statement stays in the report body.
+- **Model authorship:** an Abstract follow-up ordinarily uses the model that produced the original report. Where that model is replaced by a substitute, the authoring model is named explicitly and is not conflated with the original producing system. Gemini Pro Latest is the documented exception: its follow-up Abstract was generated by Gemini 4 Hydrogen at the xhigh thinking level in Google AI Studio.
+- **PDF integrity and editions:** original PDF files are preserved unchanged. The project creates separate supplementary PDF editions with visible publication notes, distinct filenames, separate DCAT distributions, and SHA-256 checksums. The edition generator works from a temporary Markdown copy and never overwrites the original PDF. Its source is `scripts/build_abstract_pdf_editions.py`.
 
 ### Standard follow-up prompt
 
-Prompt ID `ABSTRACT-FU-01`. The same instruction is used for each eligible originating model:
+Prompt ID `ABSTRACT-FU-01`. The same instruction is used for each eligible report:
 
 > Using the full paper you produced in this conversation, write a single-paragraph scholarly abstract of approximately 150–200 words.
 >
@@ -107,7 +107,8 @@ Prompt ID `ABSTRACT-FU-01`. The same instruction is used for each eligible origi
 
 ### Abstract provenance register
 
-- **Mistral — completed:** the abstract was supplied as a follow-up response in the original report conversation and added to the Markdown source. Recorded date: 16 December 2026. Prompt: `ABSTRACT-FU-01`. Length: 197 words. The supplied text is reproduced verbatim. The exact Mistral model/deployment version was not supplied with the response. The original report body is unchanged; the original PDF remains unchanged and does not contain this later Abstract.
-- **Gemini Pro Latest — pending:** request the model-authored abstract in the original report conversation using `ABSTRACT-FU-01`; record the response, model/version as available, and generation date before adding it to the Markdown source.
+- **Mistral — completed:** supplied by Mistral in a follow-up to the original report conversation on 16 December 2026. Prompt: `ABSTRACT-FU-01`. Length: 198 words. Reproduced verbatim. Exact model/deployment version was not supplied. Original report body and original PDF remain unchanged; a separate PDF edition with Abstract is published.
+- **Gemini Pro Latest report — completed using a substitute model:** the original report was produced by Gemini Pro Latest. Its follow-up Abstract was supplied by **Gemini 4 Hydrogen** in **Google AI Studio**, with the **xhigh** thinking level, on 16 December 2026. Prompt: `ABSTRACT-FU-01`. Length: 197 words. Reproduced verbatim. Gemini 4 Hydrogen did not produce the original report; the substitution is explicitly identified in the Catalogue record and publication note. The original PDF is preserved alongside a separate PDF edition with Abstract.
+  - Official model identity: [Gemini 4 Hydrogen in Google AI Studio](https://aistudio.google.com/models/hydrogen); [Google DeepMind model card](https://deepmind.google/models/model-cards/gemini-4-hydrogen/). Google identifies the model as Gemini 4 Hydrogen and exposes `xhigh` as a separate thinking-level setting.
 
-The experiment evaluates whether visible abstracts, stable scholarly citation metadata, and explicit separation of paper content from catalogue metadata improve machine parsing, semantic layer recognition, and reconstruction across discovery systems. These are research objectives, not claims of guaranteed indexing or record merging.
+The experiment evaluates whether visible abstracts, stable scholarly citation metadata, explicit separation of paper content from catalogue metadata, and transparently versioned PDF editions improve machine parsing, semantic layer recognition, and reconstruction across discovery systems. These are research objectives, not claims of guaranteed indexing or record merging.
