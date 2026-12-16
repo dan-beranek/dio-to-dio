@@ -181,7 +181,8 @@
       "meta_description": "Grok's snapshot analysis examines DIO/ODI reconstruction across multilingual, machine-readable, archival and website representations.",
       "legacy_html": "analyses/grok.html",
       "html_source": "reports/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.html",
-      "citation_publication_date": "2026/11"
+      "citation_publication_date": "2026",
+      "citation_publication_date_display": "November 2026"
     },
     {
       "id": "claude",
