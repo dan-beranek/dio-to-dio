@@ -30,11 +30,11 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Install Pandoc
+      - name: Install Pandoc and PDF text tools
         run: |
           sudo apt-get update
-          sudo apt-get install --yes pandoc
-      - name: Build static website
+          sudo apt-get install --yes pandoc poppler-utils
+      - name: Build and validate the static website
         run: python3 scripts/build.py
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -51,7 +51,8 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Verify published report pages and metadata
+
+      - name: Verify published report pages, paired PDFs, and legacy redirects
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
@@ -69,13 +70,87 @@ jobs:
             "analyses/qwen.html"
             "analyses/grok.html"
             "analyses/claude.html"
+            "sources/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.html"
+            "sources/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.html"
+            "sources/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.html"
+            "sources/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.html"
+            "sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.html"
+            "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html"
+            "sources/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.html"
+            "sources/pdf/Mistral-DIO-ODI-Applied-to-Itself.html"
+            "sources/pdf/Qwen-Implementation-Distribution-Reconstructability.html"
+            "sources/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.html"
+            "sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html"
+            "sources/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.pdf"
+            "sources/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.pdf"
+            "sources/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.pdf"
+            "sources/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.pdf"
+            "sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.pdf"
+            "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf"
+            "sources/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.pdf"
+            "sources/pdf/Mistral-DIO-ODI-Applied-to-Itself.pdf"
+            "sources/pdf/Qwen-Implementation-Distribution-Reconstructability.pdf"
+            "sources/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.pdf"
+            "sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.pdf"
             "resolved-artifact-metadata.json"
             "keyword-registry.resolved.json"
             "llms.txt"
+            "sitemap.xml"
           )
           for path in "${paths[@]}"; do
             curl --fail --location --silent --show-error --retry 5 --retry-delay 3 --retry-all-errors --output /dev/null "${SITE_URL}${path}"
           done
+
+          # Check the canonical report pages' Google Scholar tags and sibling-PDF links.
+          for report in \
+            BraveAI-Distributed-Identity-of-DIO-ODI-Analysis \
+            ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem \
+            DeepSeek-DIO-ODI-Multidimensional-Analysis \
+            Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI \
+            Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI \
+            LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI \
+            Lumo-DIO-ODI-Analysis-Reconstruction \
+            Mistral-DIO-ODI-Applied-to-Itself \
+            Qwen-Implementation-Distribution-Reconstructability \
+            Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis \
+            Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience; do
+            page_file="$(mktemp)"
+            curl --fail --location --silent --show-error "${SITE_URL}sources/pdf/${report}.html" --output "${page_file}"
+            python3 - "${page_file}" "${SITE_URL}sources/pdf/${report}.pdf" <<'PY'
+          import html
+          import re
+          import sys
+          from pathlib import Path
+
+          page = Path(sys.argv[1]).read_text(encoding="utf-8")
+          expected_pdf = sys.argv[2]
+          def meta(name):
+              found = []
+              for tag in re.findall(r"<meta\\b[^>]*>", page, re.I):
+                  n = re.search(r"""\\bname=["']([^"']+)["']""", tag, re.I)
+                  c = re.search(r"""\\bcontent=["']([^"']+)["']""", tag, re.I)
+                  if n and c and n.group(1).casefold() == name.casefold():
+                      found.append(html.unescape(c.group(1)))
+              return found
+          assert len(meta("citation_title")) == 1, "citation_title missing or duplicated"
+          assert len(meta("citation_author")) == 1, "citation_author missing or duplicated"
+          assert len(meta("citation_publication_date")) == 1, "citation_publication_date missing or duplicated"
+          assert meta("citation_pdf_url") == [expected_pdf], "citation_pdf_url does not point to the sibling PDF"
+          assert len(re.findall(r"<h1\\b", page, re.I)) == 1, "HTML must contain exactly one H1"
+          assert re.search(r"""<h1\\b[^>]*class=["'][^"']*\\bcitation_title\\b""", page, re.I), "H1 lacks citation_title class"
+          PY
+            rm -f "${page_file}"
+          done
+
+          # The old URLs remain available as noindex, canonicalized redirect pages.
+          for id in "brave-ai" "chatgpt" "deepseek" "gemini-deep-research" "gemini-pro-latest" "leo-ai" "lumo" "mistral" "qwen" "grok" "claude"; do
+            redirect_file="$(mktemp)"
+            curl --fail --silent --show-error "${SITE_URL}analyses/${id}.html" --output "${redirect_file}"
+            grep -q 'name="robots" content="noindex,follow"' "${redirect_file}"
+            grep -q 'http-equiv="refresh"' "${redirect_file}"
+            rm -f "${redirect_file}"
+          done
+
           curl --fail --location --silent --show-error "${SITE_URL}resolved-artifact-metadata.json" | python3 -c '
           import json, sys
           manifest = json.load(sys.stdin)
@@ -83,6 +158,8 @@ jobs:
           version = tuple(int(part) for part in registry.get("registry_version", "").split("."))
           assert registry.get("status") == "canonical-approved", "Keyword registry is not canonical-approved."
           assert len(version) == 3 and version[0] == 2 and version >= (2, 10, 0), "Unsupported keyword registry version: " + str(registry.get("registry_version"))
-          assert any(item.get("page_key") == "claude" for item in manifest.get("artifacts", [])), "Claude report is missing from the resolved manifest."
-          print("Verified canonical keyword registry " + str(registry.get("registry_version", "")) + " and Claude report.")
+          report_pages = [item for item in manifest.get("artifacts", []) if item.get("page_key") != "dio-to-dio-home"]
+          assert len(report_pages) == 11, "Expected eleven canonical report pages."
+          assert all(item.get("path", "").startswith("sources/pdf/") and item.get("url", "").endswith(".html") for item in report_pages), "A report page is not co-located with its PDF."
+          print("Verified canonical keyword registry " + str(registry.get("registry_version", "")) + ", all eleven scholarly report pages and their PDF companions.")
           '
