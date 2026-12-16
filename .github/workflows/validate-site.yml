@@ -41,7 +41,8 @@ jobs:
       - name: Install Pandoc
         run: |
           sudo apt-get update
-          sudo apt-get install --yes pandoc poppler-utils
+          sudo apt-get install --yes pandoc poppler-utils fonts-dejavu-core
+          python3 -m pip install --user pypdf reportlab
       - name: Compile the Python builder
         run: python3 -m py_compile scripts/build.py
       - name: Generate and validate the Leo AI scholarly HTML pilot
