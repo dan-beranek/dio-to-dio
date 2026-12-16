@@ -6,7 +6,11 @@
     "author": "Daniel Beránek",
     "research_question": "How do large language models reconstruct and examine Digital Identity Optimization (DIO) when the framework is applied to itself, and what do their independently developed interpretations and graph-theoretical analyses reveal about the DIO/ODI ecosystem?",
     "publication_principle": "The portfolio provides a common publication format but does not harmonize, rank, or synthesize the individual model interpretations.",
-    "site_url": "https://dan-beranek.github.io/dio-to-dio/"
+    "site_url": "https://dan-beranek.github.io/dio-to-dio/",
+    "publication_author": "Daniel Beránek",
+    "publication_affiliation": "Independent Researcher, Brno, Czech Republic",
+    "publication_author_email": "dan@danielberanek.cz",
+    "publication_language": "en"
   },
   "analyses": [
     {
@@ -89,9 +93,12 @@
       "prompt_arrangement": "One integrated prompt consolidating the substantive content of the common three-phase research design. It was delivered as a single prompt rather than sequential phases and did not include a separately specified second-phase model-specific clarification.",
       "markdown": "reports/markdown/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.md",
       "pdf": "reports/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf",
-      "html": "analyses/leo-ai.html",
+      "html": "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html",
       "meta_title": "Leo AI Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Leo AI's integrated analysis covers DIO/ODI conceptual continuity, implementation, provenance, AI-oriented representations and reconstruction resilience."
+      "meta_description": "Leo AI's integrated analysis covers DIO/ODI conceptual continuity, implementation, provenance, AI-oriented representations and reconstruction resilience.",
+      "legacy_html": "analyses/leo-ai.html",
+      "html_source": "reports/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html",
+      "citation_publication_date": "2026/10/30"
     },
     {
       "id": "lumo",
