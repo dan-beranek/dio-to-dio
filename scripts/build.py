@@ -1008,7 +1008,7 @@ def extract_opening_paper_material(
         summary_content = html_fragment[candidate.end():end]
         has_structured_content = bool(
             re.search(
-                r"<(?:figure|img|svg|table|ul|ol|pre)\b",
+                r"<(?:figure|img|svg|table|pre)\b",
                 summary_content,
                 re.IGNORECASE,
             )
