@@ -39,7 +39,7 @@ CHUNK_ORDER = [
     "C1_reconstruction_environments",
     "C2_work_positioning",
     "C3_reconstruction_mechanics",
-    "C4_k6",
+    "C4_semantic_connectome",
     "C5_failures_robustness",
     "C6_machine_readable_representation",
 ]
@@ -112,8 +112,8 @@ def resolve_surface_profile(registry: dict, profile_id: str, profile: dict) -> d
         fail(f"{profile_id}: C0 must be exported in full.")
     if not isinstance(selectors.get("C1_reconstruction_environments"), list):
         fail(f"{profile_id}: C1 must be an explicit ordered selection.")
-    if selectors.get("C4_k6") not in ("all", "none"):
-        fail(f"{profile_id}: K6 must be complete or absent.")
+    if selectors.get("C4_semantic_connectome") not in ("all", "none"):
+        fail(f"{profile_id}: Semantic Connectome must be complete or absent.")
 
     resolved = []
     resolved_chunks = {}
