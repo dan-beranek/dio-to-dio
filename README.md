@@ -97,7 +97,7 @@ The publication layer is part of an ongoing DIO optimization experiment. The cur
 
 ### Abstract audit and naming
 
-The initial source audit identified three reports without a standalone opening `Abstract` heading: Gemini Deep Research, Gemini Pro Latest, and Mistral. Gemini Deep Research already had a structured `Executive Summary` with a diagram, so it remains under that label. Gemini Pro Latest and Mistral had no opening Abstract or Executive Summary; their later model-generated Abstracts are documented additions. After these additions, all reports have an opening summary, while Gemini Deep Research remains the deliberate naming exception.
+The initial source audit identified three reports without a standalone opening `Abstract` heading: Gemini Deep Research, Gemini Pro Latest, and Mistral. Only Gemini Pro Latest and Mistral lacked any opening summary. Gemini Deep Research already had a structured `Executive Summary` with a diagram; it now also has a separately generated single-paragraph `Abstract` before that retained Executive Summary. All three follow-up Abstracts are documented additions.
 
 ### Standard follow-up prompt
 
@@ -112,6 +112,7 @@ Prompt ID `ABSTRACT-FU-01`. The same instruction is used for each eligible repor
 ### Abstract provenance register
 
 - **Mistral — completed:** supplied by Mistral in a follow-up to the original report conversation on 16 December 2026. Prompt: `ABSTRACT-FU-01`. Length: 197 words. Reproduced verbatim. Exact model/deployment version was not supplied. Original report body and original PDF remain unchanged; a separate PDF edition with Abstract is published.
+- **Gemini Deep Research — completed:** a single-paragraph Abstract was supplied as Gemini Deep Research model output and recorded on 16 December 2026 using prompt `ABSTRACT-FU-01`. Length: 175 words. Reproduced verbatim. The original structured Executive Summary and its diagram remain immediately after the new Abstract. Exact model build and execution platform were not separately recorded. The original PDF is preserved alongside a separate PDF edition with Abstract.
 - **Gemini Pro Latest report — completed using a substitute model:** the original report was produced by Gemini Pro Latest. Its follow-up Abstract was supplied by **Gemini 4 Hydrogen** (model ID `gemini-4-hydrogen`) in **Google AI Studio**, with the **xhigh** thinking level, on 16 December 2026. Prompt: `ABSTRACT-FU-01`. Length: 197 words. Reproduced verbatim. Gemini 4 Hydrogen did not produce the original report; the substitution is explicitly identified in the Catalogue record and publication note. The original PDF is preserved alongside a separate PDF edition with Abstract.
   - Official references: [Gemini 4 Hydrogen in Google AI Studio](https://aistudio.google.com/models/hydrogen); [Google Cloud Gemini 4 Hydrogen developer guide](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-hydrogen). These identify the model and document `xhigh` as a supported thinking level.
 
