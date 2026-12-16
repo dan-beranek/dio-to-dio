@@ -1447,66 +1447,56 @@ It is the maintenance of sufficient referential continuity and semantic coherenc
 
 # References
 
-## Foundational manifesto and website
-
-1. **[1]** Beránek, D. (2026). *Manifest of Digital Identity Optimization (DIO) and Ontology of Digital Identity (ODI): Canonical Multilingual Edition* (Version 1.0.0). Zenodo. Published 26 July 2026; archival metadata records creation on 27 July 2026.
+1. **Foundational manifesto and website.** **[1]** Beránek, D. (2026). *Manifest of Digital Identity Optimization (DIO) and Ontology of Digital Identity (ODI): Canonical Multilingual Edition* (Version 1.0.0). Zenodo. Published 26 July 2026; archival metadata records creation on 27 July 2026.
    https://doi.org/10.5281/zenodo.21610934
 
-1. **[2]** Beránek, D. (2026). *Manifest DIO a ODI: nodální bod jazykových projekcí*. Central website hub.
+2. **[2]** Beránek, D. (2026). *Manifest DIO a ODI: nodální bod jazykových projekcí*. Central website hub.
    https://danielberanek.cz/manifest-dio/
 
-1. **[3]** Beránek, D. (2026). *Manifesto of Digital Identity Optimization (DIO) and the Ontology of Digital Identity (ODI)*. Living web edition.
+3. **[3]** Beránek, D. (2026). *Manifesto of Digital Identity Optimization (DIO) and the Ontology of Digital Identity (ODI)*. Living web edition.
    https://danielberanek.cz/manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/
 
-1. **[12]** Beránek, D. (2026). *Od pultu přes ZUR a PSY až k SEO a copy s ostrými hroty! AI a dál… profesní etnografie*.
+4. **[12]** Beránek, D. (2026). *Od pultu přes ZUR a PSY až k SEO a copy s ostrými hroty! AI a dál… profesní etnografie*.
    https://danielberanek.cz/od-pultu-az-k-seo-a-copy-s-ostrymi-hroty-profesni-bio/
 
-## Conceptual and analytical publications
-
-1. **[5]** Beránek, D. (2026). *Digital Identity Optimization (DIO): A Conceptual Framework for Entity-Based Visibility in the Age of AI-Mediated Search*. Version 1.1.0. Zenodo.
+5. **Conceptual and analytical publications.** **[5]** Beránek, D. (2026). *Digital Identity Optimization (DIO): A Conceptual Framework for Entity-Based Visibility in the Age of AI-Mediated Search*. Version 1.1.0. Zenodo.
    https://doi.org/10.5281/zenodo.23305929
 
-1. **[6]** Beránek, D. (2026). *The Crisis of Entity Resolution in Heterogeneous AI Environments: Data, Financial, and Semantic Dimensions*. Current version 1.1.0. Zenodo.
+6. **[6]** Beránek, D. (2026). *The Crisis of Entity Resolution in Heterogeneous AI Environments: Data, Financial, and Semantic Dimensions*. Current version 1.1.0. Zenodo.
    https://doi.org/10.5281/zenodo.22416026
 
-1. **[7]** Beránek, D. (2026). *Minimum Viable Digital Identity Optimization (DIO): From Adversarial Reduction to the Semantic Field Dynamics of Digital Identity*. Version 1.0.0. Zenodo. Published 8 October 2026.
+7. **[7]** Beránek, D. (2026). *Minimum Viable Digital Identity Optimization (DIO): From Adversarial Reduction to the Semantic Field Dynamics of Digital Identity*. Version 1.0.0. Zenodo. Published 8 October 2026.
    https://doi.org/10.5281/zenodo.23226205
 
-1. **[8]** Beránek, D. (2026). *From Entity Resolution Anomalies to Reconstruction Failure Modes: A Taxonomic Note Following Minimum Viable Digital Identity Optimization (DIO)*. Zenodo.
+8. **[8]** Beránek, D. (2026). *From Entity Resolution Anomalies to Reconstruction Failure Modes: A Taxonomic Note Following Minimum Viable Digital Identity Optimization (DIO)*. Zenodo.
    https://doi.org/10.5281/zenodo.23269323
 
-1. **[16]** Beránek, D. (2026). *Constraining the Commit Boundary: A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution*. Version 1.0.0. Zenodo. Published 22 October 2026.
+9. **[16]** Beránek, D. (2026). *Constraining the Commit Boundary: A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution*. Version 1.0.0. Zenodo. Published 22 October 2026.
    https://doi.org/10.5281/zenodo.23580733
 
-## Reference Vocabulary and repository
-
-1. **[4]** Beránek, D. (2026). *DIO/ODI Reference Vocabulary*. Live vocabulary v0.2.0.
+10. **Reference Vocabulary and repository.** **[4]** Beránek, D. (2026). *DIO/ODI Reference Vocabulary*. Live vocabulary v0.2.0.
    https://vocab.danielberanek.cz/dio-odi/
 
-1. **[9]** Beránek, D. (2026). *DIO/ODI Reference Model: Source Map*.
+11. **[9]** Beránek, D. (2026). *DIO/ODI Reference Model: Source Map*.
    https://github.com/dan-beranek/dio-odi-reference-model/blob/main/docs/source-map.md
 
-1. **[10]** Beránek, D. (2026). *DIO/ODI Reference Model*. GitHub source repository and documentation. Current archived release v0.5.0.
+12. **[10]** Beránek, D. (2026). *DIO/ODI Reference Model*. GitHub source repository and documentation. Current archived release v0.5.0.
    https://github.com/dan-beranek/dio-odi-reference-model
 
-1. **[11]** Beránek, D. (2026). *DIO/ODI Reference Model v0.5.0*. Zenodo. Published 25 October 2026.
+13. **[11]** Beránek, D. (2026). *DIO/ODI Reference Model v0.5.0*. Zenodo. Published 25 October 2026.
    https://doi.org/10.5281/zenodo.23643845
 
-1. **[13]** Beránek, D. (2026). *DIO/ODI corpus works registry*. `metadata/works.json`, repository version 1.8.2.
+14. **[13]** Beránek, D. (2026). *DIO/ODI corpus works registry*. `metadata/works.json`, repository version 1.8.2.
    https://github.com/dan-beranek/dio-odi-reference-model/blob/main/metadata/works.json
 
-1. **[14]** Beránek, D. (2026). *DIO/ODI inter-work relation registry*. `metadata/relations.json`, repository version 1.5.0.
+15. **[14]** Beránek, D. (2026). *DIO/ODI inter-work relation registry*. `metadata/relations.json`, repository version 1.5.0.
    https://github.com/dan-beranek/dio-odi-reference-model/blob/main/metadata/relations.json
 
-1. **[15]** Beránek, D. (2026). *DIO/ODI distribution representations registry*. `metadata/distributions.json`, repository version 1.3.1.
+16. **[15]** Beránek, D. (2026). *DIO/ODI distribution representations registry*. `metadata/distributions.json`, repository version 1.3.1.
    https://github.com/dan-beranek/dio-odi-reference-model/blob/main/metadata/distributions.json
 
-## Secondary distribution
-
-1. **[17]** Beránek, D. (2026). *Manifest of Digital Identity Optimization (DIO) & Ontology of Digital Identity (ODI) — Hugging Face Distribution Layer*. Dataset version 1.0.3.
+17. **Secondary distribution.** **[17]** Beránek, D. (2026). *Manifest of Digital Identity Optimization (DIO) & Ontology of Digital Identity (ODI) — Hugging Face Distribution Layer*. Dataset version 1.0.3.
    https://huggingface.co/datasets/danielberanek/manifest-digital-identity-optimization
-
-## External conceptual reference
 
 Moslemi, M. H., Mousavi, A., Behkamal, B., & Milani, M. (2026). *Heterogeneity in entity matching: A survey and experimental analysis*. Data & Knowledge Engineering, 164, 102575.
    https://doi.org/10.1016/j.datak.2026.102575
