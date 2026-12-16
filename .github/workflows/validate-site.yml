@@ -41,7 +41,7 @@ jobs:
       - name: Install Pandoc and PDF typesetting toolchain
         run: |
           sudo apt-get update
-          sudo apt-get install --yes pandoc poppler-utils texlive-xetex texlive-latex-extra texlive-lang-cjk fonts-noto-cjk
+          sudo apt-get install --yes --no-install-recommends pandoc poppler-utils texlive-xetex texlive-latex-extra texlive-pictures
       - name: Generate and verify supplementary PDF editions
         run: python3 scripts/build_abstract_pdf_editions.py
       - name: Compile the Python builder
