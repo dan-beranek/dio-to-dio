@@ -486,7 +486,7 @@ def normalize_report_heading_levels(html_fragment: str) -> str:
     H2; numbered subsections become H3/H4/etc. Unnumbered headings retain their
     depth relative to the source document's main-section level.
     """
-    pattern = re.compile(r"<h([1-6])\\b([^>]*)>(.*?)</h\\1\\s*>", re.IGNORECASE | re.DOTALL)
+    pattern = re.compile(r"<h([1-6])\b([^>]*)>(.*?)</h\1\s*>", re.IGNORECASE | re.DOTALL)
     matches = list(pattern.finditer(html_fragment))
     if not matches:
         return html_fragment
@@ -502,7 +502,7 @@ def normalize_report_heading_levels(html_fragment: str) -> str:
     ]
     major_source_levels = []
     for item in headings:
-        numbered = re.match(r"^(\\d+)[.)]?\\s+", item["title"])
+        numbered = re.match(r"^(\d+)[.)]?\s+", item["title"])
         if numbered:
             major_source_levels.append(item["level"])
 
@@ -534,7 +534,7 @@ def normalize_report_heading_levels(html_fragment: str) -> str:
         folded = title.casefold()
         if folded in top_level_labels or folded.startswith("appendix:"):
             return 2
-        numbered = re.match(r"^(\\d+(?:\\.\\d+)*)(?:[.)])?\\s+", title)
+        numbered = re.match(r"^(\d+(?:\.\d+)*)(?:[.)]?\s+", title)
         if numbered:
             depth = numbered.group(1).count(".") + 1
             return min(6, 1 + depth)
@@ -1015,7 +1015,7 @@ def report_page(
     meta_description = html.escape(meta_description)
 
     citation_date = record.get("citation_publication_date", "").strip()
-    date_match = re.fullmatch(r"(\\d{4})/(\\d{1,2})(?:/(\\d{1,2}))?", citation_date)
+    date_match = re.fullmatch(r"(\d{4})/(\d{1,2})(?:/(\d{1,2}))?", citation_date)
     if not date_match:
         fail(f"{record['id']}: citation_publication_date must be YYYY/M or YYYY/M/D.")
     year, month, day = date_match.groups()
@@ -1047,6 +1047,7 @@ def report_page(
     prompt = html.escape(record["prompt_arrangement"])
     snapshot = html.escape(record["observation_snapshot"])
 
+    html_fragment = normalize_report_heading_levels(html_fragment)
     page_url = urljoin(site_url, record["html"])
     pdf_filename = Path(record["pdf"]).name
     pdf_url = urljoin(site_url, "sources/pdf/" + pdf_filename)
