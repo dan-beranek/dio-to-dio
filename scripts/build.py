@@ -1522,7 +1522,7 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
     )
     html_path = safe_relative(record["html"])
     pdf_path = safe_relative(record["pdf"])
-    expected_html_path = pdf_path.with_suffix(".html")
+    expected_html_path = Path("sources/pdf") / pdf_path.with_suffix(".html").name
     if html_path != expected_html_path:
         fail(f"{record['id']}: canonical HTML must sit beside its original PDF ({expected_html_path}).")
     root_prefix = "../" * len(html_path.parent.parts)
@@ -2092,7 +2092,8 @@ def main() -> None:
         md_rel, pdf_rel = safe_relative(record["markdown"]), safe_relative(record["pdf"])
         html_rel = safe_relative(record["html"])
         legacy_rel = safe_relative(record.get("legacy_html", ""))
-        if html_rel != pdf_rel.with_suffix(".html"):
+        expected_html_rel = Path("sources/pdf") / pdf_rel.with_suffix(".html").name
+        if html_rel != expected_html_rel:
             fail(f"{record['id']}: HTML target must be generated beside its original PDF.")
         if not record.get("legacy_html") or legacy_rel.parent != Path("analyses") or legacy_rel.suffix.lower() != ".html":
             fail(f"{record['id']}: the previous /analyses URL must be retained as legacy_html.")
