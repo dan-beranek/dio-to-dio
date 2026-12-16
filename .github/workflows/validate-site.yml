@@ -29,12 +29,15 @@ jobs:
   build-and-validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out the source branch
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+          fetch-depth: 0
       - name: Install Pandoc
         run: |
           sudo apt-get update
-          sudo apt-get install --yes pandoc
+          sudo apt-get install --yes pandoc poppler-utils
       - name: Compile the Python builder
         run: python3 -m py_compile scripts/build.py
       - name: Generate and validate the Leo AI scholarly HTML pilot
