@@ -29,8 +29,8 @@ For the framework's canonical terminology and current machine-readable reference
 
 - The original Markdown files in `reports/markdown/` are the authoritative text sources.
 - Individual HTML report pages are generated from those Markdown files using Pandoc. The conversion is a presentation transformation; it does not rewrite, shorten, or editorially normalize report prose.
-- Original PDFs in `reports/pdf/` are copied to the published site unchanged.
-- Each catalogue record exposes three browser-accessible representations: Markdown, PDF, and generated HTML. Links do not force file downloads.
+- Original PDFs in `reports/pdf/` are copied to the published site unchanged. The directory currently includes one full-text HTML pilot (Leo AI) beside its matching PDF; the other report pages retain their existing routes pending pilot evaluation.
+- Each catalogue record exposes three browser-accessible representations: Markdown, PDF, and generated HTML. The Leo AI HTML page is the first scholarly publication pilot and is co-located with its unchanged PDF; the other ten HTML pages remain under `/analyses/` for now. Links do not force file downloads.
 - Factual descriptions and report metadata are maintained separately in `metadata/analyses.json`.
 - Shared Schema.org JSON-LD identity and Dataset metadata are maintained in `metadata/structured-data.json` and rendered consistently into the landing page and all report pages.
 - The build emits a DCAT 3 dataset catalogue as `dataset.jsonld` and `dataset.ttl`, with explicit distributions, media types, canonical DIO/ODI SKOS subject URIs, and SHA-256 checksums for the original Markdown/PDF sources.
@@ -52,7 +52,7 @@ For the framework's canonical terminology and current machine-readable reference
 │   └── structured-data.json   # Person, project, website, Dataset and DIO/ODI subjects
 ├── reports/
 │   ├── markdown/              # Original author-led research reports
-│   └── pdf/                   # Original PDFs
+│   └── pdf/                   # Original PDFs + one Leo AI scholarly HTML pilot
 ├── scripts/
 │   ├── build.py               # Static site generator
 │   └── filters/preserve-title.lua
