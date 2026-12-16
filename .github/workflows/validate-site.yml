@@ -30,7 +30,6 @@ jobs:
   build-and-validate:
     runs-on: ubuntu-latest
     env:
-      GH_TOKEN: ${{ github.token }}
       TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
     steps:
       - name: Check out the source branch
@@ -69,11 +68,3 @@ jobs:
           fi
           git commit -m "Generate Scholar-ready HTML report sources"
           git push origin "HEAD:${TARGET_BRANCH}"
-          if [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
-            # A GITHUB_TOKEN push does not trigger a pull_request workflow.
-            # Dispatch a fresh validation run against the updated PR head.
-            gh workflow run validate-site.yml --ref "${TARGET_BRANCH}"
-          elif [[ "${GITHUB_EVENT_NAME}" == "push" && "${TARGET_BRANCH}" == "main" ]]; then
-            # Ensure Pages deploys the just-generated HTML source files.
-            gh workflow run pages.yml --ref main
-          fi
