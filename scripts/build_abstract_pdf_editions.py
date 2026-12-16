@@ -81,8 +81,14 @@ def create_edition(record: dict, edition: dict, force: bool) -> None:
         + notice
         + source_text[abstract_heading.start():]
     )
-    # The source Markdown preserves the original font declaration. Ubuntu's
-    # fonts-noto-cjk package exposes the family under this explicit CJK name.
+    # Use portable TeX Live defaults for the supplementary edition instead
+    # of relying on the Libertinus family being installed on every runner.
+    derived_text = re.sub(
+        r"(?m)^(?:mainfont|mathfont):[^\\n]*\\n",
+        "",
+        derived_text,
+    )
+    # Ubuntu's fonts-noto-cjk package exposes the family under this CJK name.
     derived_text = derived_text.replace(
         r"\setCJKmainfont{Noto Sans SC}",
         r"\setCJKmainfont{Noto Sans CJK SC}",
