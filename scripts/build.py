@@ -1180,7 +1180,105 @@ def redirect_page(target_url: str, title: str) -> str:
 </html>
 '''
 
+def validate_scholarly_report_page(
+    page_html: str,
+    record: dict,
+    site_url: str,
+    project_metadata: dict,
+    pdf_path: Path,
+) -> None:
+    def meta_values(name: str) -> list[str]:
+        values = []
+        for match in re.finditer(r"<meta\\b[^>]*>", page_html, re.IGNORECASE):
+            tag = match.group(0)
+            name_match = re.search(r"\\bname\\s*=\\s*(['\\"])(.*?)\\1", tag, re.IGNORECASE)
+            content_match = re.search(r"\\bcontent\\s*=\\s*(['\\"])(.*?)\\1", tag, re.IGNORECASE)
+            if name_match and content_match and name_match.group(2).casefold() == name.casefold():
+                values.append(html.unescape(content_match.group(2)))
+        return values
+
+    expected_pdf_url = urljoin(site_url, "sources/pdf/" + Path(record["pdf"]).name)
+    expected = {
+        "citation_title": record["title"],
+        "citation_author": project_metadata.get("publication_author", "Daniel Beránek"),
+        "citation_author_institution": project_metadata.get(
+            "publication_affiliation", "Independent Researcher, Brno, Czech Republic"
+        ),
+        "citation_author_email": project_metadata.get("publication_author_email", "dan@danielberanek.cz"),
+        "citation_publication_date": record["citation_publication_date"],
+        "citation_language": project_metadata.get("publication_language", "en"),
+        "citation_pdf_url": expected_pdf_url,
+    }
+    for name, value in expected.items():
+        if meta_values(name) != [value]:
+            fail(f"{record['id']}: missing, duplicate, or incorrect {name} metadata.")
+
+    if len(re.findall(r"<h1\\b", page_html, re.IGNORECASE)) != 1:
+        fail(f"{record['id']}: scholarly HTML must contain exactly one H1.")
+    if not re.search(r'<h1\\b[^>]*class=["\\'][^"\\']*\\bcitation_title\\b', page_html, re.IGNORECASE):
+        fail(f"{record['id']}: H1 must carry the citation_title class.")
+    if not re.search(r'<h2\\b[^>]*class=["\\'][^"\\']*\\bcitation_subtitle\\b', page_html, re.IGNORECASE):
+        fail(f"{record['id']}: author-led research subtitle must be an H2.")
+    for class_name in ("citation_author", "citation_affiliation", "citation_email", "citation_publication_date"):
+        if not re.search(
+            rf'<h3\\b[^>]*class=["\\'][^"\\']*\\b{re.escape(class_name)}\\b',
+            page_html,
+            re.IGNORECASE,
+        ):
+            fail(f"{record['id']}: expected H3 bibliographic element with class {class_name}.")
+
+    headings = ReportHeadingCollector()
+    headings.feed(page_html)
+    headings.close()
+    if not headings.headings or headings.headings[0]["level"] != 1 or headings.headings[0]["title"] != record["title"]:
+        fail(f"{record['id']}: paper title is not the first semantic heading.")
+    if headings.headings[1]["level"] != 2 or headings.headings[1]["title"] != f"Author-Led Research Using {record['model']}":
+        fail(f"{record['id']}: author-led research subtitle is not the second semantic heading.")
+    if any(item["level"] == 1 for item in headings.headings[1:]):
+        fail(f"{record['id']}: body heading hierarchy contains a second H1.")
+
+    article_start = page_html.find('<article class="report-body"')
+    article_end = page_html.find("</article>", article_start)
+    if article_start < 0 or article_end < 0:
+        fail(f"{record['id']}: the full report body is missing.")
+    article_html = page_html[article_start:article_end]
+    article_headings = ReportHeadingCollector()
+    article_headings.feed(article_html)
+    article_headings.close()
+    reference_labels = {
+        "references", "bibliography", "works cited", "source citations", "sources",
+    }
+    has_references = any(item["title"].strip().casefold() in reference_labels for item in article_headings.headings)
+    if has_references and not re.search(r"<ol\\b", article_html, re.IGNORECASE):
+        fail(f"{record['id']}: a bibliography/reference section must use an ordered list.")
+
+    if not pdf_path.is_file():
+        fail(f"{record['id']}: linked PDF is missing.")
+    if pdf_path.stat().st_size >= 5 * 1024 * 1024:
+        fail(f"{record['id']}: PDF exceeds Google Scholar's 5 MB recommendation.")
+    pdftotext = shutil.which("pdftotext")
+    if pdftotext:
+        result = subprocess.run(
+            [pdftotext, str(pdf_path), "-"],
+            cwd=ROOT,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            capture_output=True,
+        )
+        if result.returncode != 0 or not result.stdout.strip():
+            fail(f"{record['id']}: PDF does not expose extractable text.")
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Build and validate the DIO to DIO static research portfolio.")
+    parser.add_argument(
+        "--sync-html-sources",
+        action="store_true",
+        help="Regenerate the eleven tracked HTML publication files in reports/pdf/ from their Markdown sources.",
+    )
+    args = parser.parse_args()
+
     metadata = json.loads((ROOT / "metadata" / "analyses.json").read_text(encoding="utf-8"))
     records = metadata.get("analyses", [])
     structured_data = json.loads((ROOT / "metadata" / "structured-data.json").read_text(encoding="utf-8"))
@@ -1193,18 +1291,32 @@ def main() -> None:
 
     source_md_dir = ROOT / "reports" / "markdown"
     source_pdf_dir = ROOT / "reports" / "pdf"
-    expected_md, expected_pdf, integrity_records = set(), set(), []
+    expected_md, expected_pdf, expected_html, integrity_records = set(), set(), set(), []
     for record in records:
-        md_rel, pdf_rel = safe_relative(record["markdown"]), safe_relative(record["pdf"])
+        md_rel = safe_relative(record["markdown"])
+        pdf_rel = safe_relative(record["pdf"])
+        html_rel = safe_relative(record["html"])
+        html_source_rel = safe_relative(record["html_source"])
         md_path, pdf_path = ROOT / md_rel, ROOT / pdf_rel
+        html_source_path = ROOT / html_source_rel
         if not md_path.is_file():
             fail(f"Missing Markdown source: {md_rel}")
         if not pdf_path.is_file():
             fail(f"Missing PDF source: {pdf_rel}")
-        if md_path.stem != pdf_path.stem:
-            fail(f"Markdown/PDF filename stems do not match: {md_rel} / {pdf_rel}")
+        if md_path.stem != pdf_path.stem or html_source_path.stem != pdf_path.stem:
+            fail(f"Markdown, PDF and HTML source filename stems must match: {md_rel} / {pdf_rel} / {html_source_rel}")
+        if html_rel.as_posix() != ("sources/pdf/" + pdf_path.stem + ".html"):
+            fail(f"{record['id']}: public HTML must be published beside its PDF under sources/pdf/.")
+        if html_source_rel.parent != Path("reports/pdf"):
+            fail(f"{record['id']}: tracked HTML source must be stored directly in reports/pdf/.")
+        if safe_relative(record["legacy_html"]).as_posix() != f"analyses/{record['id']}.html":
+            fail(f"{record['id']}: legacy HTML URL must retain its original analyses/{record['id']}.html path.")
+        if not record.get("citation_publication_date"):
+            fail(f"{record['id']}: missing citation_publication_date.")
+
         expected_md.add(md_path.name)
         expected_pdf.add(pdf_path.name)
+        expected_html.add(html_source_path.name)
         integrity_records.append({
             "id": record["id"], "markdown": record["markdown"],
             "markdown_sha256": sha256(md_path), "pdf": record["pdf"],
@@ -1213,10 +1325,15 @@ def main() -> None:
 
     actual_md = {p.name for p in source_md_dir.glob("*.md") if p.name != "README.md"}
     actual_pdf = {p.name for p in source_pdf_dir.glob("*.pdf")}
+    actual_html = {p.name for p in source_pdf_dir.glob("*.html")}
     if actual_md != expected_md:
         fail(f"Markdown inventory differs from catalogue. Unlisted: {sorted(actual_md - expected_md)}; missing: {sorted(expected_md - actual_md)}")
     if actual_pdf != expected_pdf:
         fail(f"PDF inventory differs from catalogue. Unlisted: {sorted(actual_pdf - expected_pdf)}; missing: {sorted(expected_pdf - actual_pdf)}")
+    if actual_html - expected_html:
+        fail(f"Unexpected HTML files in reports/pdf/: {sorted(actual_html - expected_html)}")
+    if not args.sync_html_sources and actual_html != expected_html:
+        fail(f"Scholar HTML inventory differs from catalogue. Missing: {sorted(expected_html - actual_html)}")
     if not shutil.which("pandoc"):
         fail("Pandoc is required. Install Pandoc before running the build.")
     filter_path = ROOT / "scripts" / "filters" / "preserve-title.lua"
@@ -1237,6 +1354,7 @@ def main() -> None:
         load_page_surface_profiles(site_url, records)
     )
     manifest_url = urljoin(site_url, MANIFEST_FILENAME)
+    report_output_paths = []
     for index, record in enumerate(records, start=1):
         source = ROOT / safe_relative(record["markdown"])
         fragment = render_markdown(source, filter_path)
@@ -1245,14 +1363,39 @@ def main() -> None:
             fail(f"Rendered page path must end in .html: {output_rel}")
         output_path = OUT / output_rel
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(
-            report_page(
-                record, index, len(records), fragment, site_url, structured_data,
-                integrity_records, records, keyword_profiles,
-                registry_info["registry_version"], manifest_url
-            ),
-            encoding="utf-8"
+        page_html = report_page(
+            record, index, len(records), fragment, site_url, structured_data,
+            integrity_records, records, keyword_profiles,
+            registry_info["registry_version"], manifest_url, metadata.get("project", {})
         )
+        output_path.write_text(page_html, encoding="utf-8")
+        report_output_paths.append(output_path)
+
+        html_source_rel = safe_relative(record["html_source"])
+        html_source_path = ROOT / html_source_rel
+        if args.sync_html_sources:
+            html_source_path.write_text(page_html, encoding="utf-8", newline="\n")
+        else:
+            if not html_source_path.is_file():
+                fail(f"Missing tracked Scholar HTML source: {html_source_rel}; run scripts/build.py --sync-html-sources.")
+            source_html = html_source_path.read_text(encoding="utf-8")
+            if source_html != page_html:
+                fail(f"Tracked Scholar HTML is stale: {html_source_rel}; run scripts/build.py --sync-html-sources.")
+
+        legacy_rel = safe_relative(record["legacy_html"])
+        legacy_path = OUT / legacy_rel
+        legacy_path.parent.mkdir(parents=True, exist_ok=True)
+        legacy_url = urljoin(site_url, record["html"])
+        legacy_path.write_text(redirect_page(legacy_url, record["title"]), encoding="utf-8")
+
+    # The source tree stores one generated HTML publication beside each unchanged PDF.
+    # The published site exposes the same pair under /sources/pdf/; old /analyses/
+    # URLs remain lightweight, noindex redirects and are intentionally excluded from
+    # the sitemap and canonical page-surface registry.
+    if args.sync_html_sources:
+        synced_html = {p.name for p in source_pdf_dir.glob("*.html")}
+        if synced_html != expected_html:
+            fail("HTML source synchronization did not produce the exact expected inventory.")
 
     index_html = (ROOT / "index.html").read_text(encoding="utf-8")
     if CATALOGUE_START not in index_html or CATALOGUE_END not in index_html:
@@ -1278,8 +1421,10 @@ def main() -> None:
     index_html = index_html.replace("</head>", home_schema + "</head>", 1)
     (OUT / "index.html").write_text(index_html, encoding="utf-8")
 
-    # Keep the shared navigation present and complete on the landing page and every report.
-    published_pages = [OUT / "index.html", *sorted((OUT / "analyses").glob("*.html"))]
+    # Keep the shared navigation present and complete on the landing page and every
+    # canonical scholarly HTML report. Legacy paths are redirects and do not carry
+    # the full navigation component.
+    published_pages = [OUT / "index.html", *report_output_paths]
     css_text = (OUT / "assets" / "css" / "site.css").read_text(encoding="utf-8")
     if "position: sticky;" not in css_text or "top: 0;" not in css_text:
         fail("The shared site header must be sticky at the top of the viewport.")
@@ -1304,6 +1449,14 @@ def main() -> None:
             if repository_link not in page_html:
                 fail(f"Missing website repository link in {page_path.relative_to(OUT)}")
 
+    # Validate bibliographic metadata, structural heading hierarchy, PDF availability,
+    # PDF size and text extraction before publishing the scholarly HTML representations.
+    for record, page_path in zip(records, report_output_paths):
+        page_html = page_path.read_text(encoding="utf-8")
+        validate_scholarly_report_page(
+            page_html, record, site_url, metadata.get("project", {}),
+            ROOT / safe_relative(record["pdf"])
+        )
 
     (OUT / "source-integrity.json").write_text(json.dumps({
         "algorithm": "SHA-256",
@@ -1367,7 +1520,11 @@ def main() -> None:
         ])
     (OUT / "llms.txt").write_text("\n".join(llms_lines), encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"Built {len(records)} report pages and copied {len(expected_md)} Markdown / {len(expected_pdf)} PDF source pairs into {OUT.relative_to(ROOT)}")
+    print(
+        f"Built {len(records)} scholarly HTML report pages, "
+        f"{len(expected_md)} Markdown sources and {len(expected_pdf)} unchanged PDFs into {OUT.relative_to(ROOT)}"
+    )
+
 
 if __name__ == "__main__":
     main()
