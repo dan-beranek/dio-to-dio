@@ -693,17 +693,27 @@ def report_schema_nodes(record: dict, site_url: str, config: dict, keyword_profi
         if page_profile is None:
             fail(f"Missing page keyword profile for report: {record['id']}")
         page["keywords"] = page_profile["keywords"]
+
+    publication_date = record.get("citation_publication_date", "").replace("/", "-")
     work = {
-        "@type": "CreativeWork",
+        "@type": "ScholarlyArticle",
         "@id": work_id,
         "name": record["title"],
+        "headline": record["title"],
         "description": record["description"],
+        "genre": "Author-led research report",
         "url": page_url,
         "inLanguage": config["website"]["inLanguage"],
+        "datePublished": publication_date,
+        "author": person_ref,
+        "publisher": person_ref,
+        "isAccessibleForFree": True,
         "isPartOf": [{"@id": website_id}, {"@id": dataset_id}],
         "about": [{"@id": uri} for uri in config["dataset"]["about"]],
-        "publisher": person_ref,
-        "mainEntityOfPage": {"@id": page_id}
+        "mainEntityOfPage": {"@id": page_id},
+        "associatedMedia": {
+            "@id": dataset_id + "-distribution-" + record["id"] + "-pdf"
+        }
     }
     return page, work
 
