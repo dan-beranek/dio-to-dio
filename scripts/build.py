@@ -1256,7 +1256,27 @@ def validate_scholarly_report_page(
     if any(item["level"] == 1 for item in headings.headings[1:]):
         fail(f"{record['id']}: body heading hierarchy contains a second H1.")
 
+    catalogue_start = page_html.find('<section class="report-description shell"')
     article_start = page_html.find('<article class="report-body"')
+    if catalogue_start < 0 or article_start < 0 or catalogue_start > article_start:
+        fail(f"{record['id']}: the complete catalogue record must appear before the full report text.")
+    catalogue_html = page_html[catalogue_start:article_start]
+    catalogue_text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", catalogue_html)).split())
+    expected_catalogue_values = (
+        "Catalogue record",
+        "Report description",
+        record["description"],
+        record["model"],
+        record["observation_snapshot"],
+        record["prompt_arrangement"],
+        record["graph_approach"],
+    )
+    for value in expected_catalogue_values:
+        if " ".join(str(value).split()) not in catalogue_text:
+            fail(f"{record['id']}: the catalogue record is missing or truncates: {value[:100]!r}.")
+    if 'class="report-rendered-heading"' not in page_html or "The report below is rendered from the unchanged Markdown source." not in page_html:
+        fail(f"{record['id']}: the original-report introduction text is missing.")
+
     article_end = page_html.find("</article>", article_start)
     if article_start < 0 or article_end < 0:
         fail(f"{record['id']}: the full report body is missing.")
