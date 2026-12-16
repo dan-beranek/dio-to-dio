@@ -1305,7 +1305,7 @@ def extract_opening_paper_material(
     abstract_report_body_start = candidate_end
     if candidate_title == "abstract":
         marker = re.search(
-            r"<!--\\s*abstract:end\\s*-->",
+            r"<!--\s*abstract:end\s*-->",
             html_fragment[candidate.end():candidate_end],
             re.IGNORECASE
         )
