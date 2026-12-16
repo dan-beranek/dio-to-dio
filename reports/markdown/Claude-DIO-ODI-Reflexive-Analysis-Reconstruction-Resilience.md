@@ -403,7 +403,7 @@ The mechanisms of section 4 and the strains of section 8 act at different levels
 
 Pages opened (accessed 6–7 November 2026; content reached me as summaries produced by the fetch tool).
 
-Sources not opened or not reachable in the research session:ORCID, ResearchGate, website `llms.txt` and `llms-full.txt`, vocabulary JSON-LD and DCAT files, Kaggle, arXiv, repository directory listings (robots.txt). Graph data (edge list, metrics, figure) were computed from the pages above in the working session.
+Sources not opened or not reachable in the research session: ORCID, ResearchGate, website `llms.txt` and `llms-full.txt`, vocabulary JSON-LD and DCAT files, Kaggle, arXiv, repository directory listings (robots.txt). Graph data (edge list, metrics, figure) were computed from the pages above in the working session.
 
 
 ## Authorship and AI use
