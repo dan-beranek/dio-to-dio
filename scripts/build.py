@@ -1476,17 +1476,18 @@ def validate_scholar_citation_metadata(page_html: str, record: dict, site_url: s
         "citation_publication_date": citation_date,
         "citation_pdf_url": urljoin(site_url, "sources/pdf/" + pdf_name)
     }
+    meta_tags = re.findall(r"<meta\b[^>]*>", page_html, re.IGNORECASE)
     for name, value in expected.items():
-        matches = re.findall(
-            r'<meta\\b(?=[^>]*\\bname=["\\\']' + re.escape(name)
-            + r'["\\\'])(?=[^>]*\\bcontent=["\\\']([^"\\\']+)["\\\'])[^>]*>',
-            page_html,
-            re.IGNORECASE
-        )
-        if len(matches) != 1 or html.unescape(matches[0]) != value:
+        found = []
+        for tag in meta_tags:
+            name_match = re.search(r"""\bname=["']([^"']+)["']""", tag, re.IGNORECASE)
+            content_match = re.search(r"""\bcontent=["']([^"']+)["']""", tag, re.IGNORECASE)
+            if name_match and content_match and name_match.group(1).casefold() == name.casefold():
+                found.append(html.unescape(content_match.group(1)))
+        if found != [value]:
             fail(
                 f"{record['id']}: expected exactly one {name} meta tag with "
-                f"value {value!r}; found {matches!r}."
+                f"value {value!r}; found {found!r}."
             )
 
 
