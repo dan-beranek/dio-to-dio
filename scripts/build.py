@@ -1490,6 +1490,20 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
         )
     )
     page_url = urljoin(site_url, record["html"])
+    citation_date = record.get("citation_publication_date", "").strip()
+    if not re.fullmatch(r"\\d{4}/\\d{2}(?:/\\d{2})?", citation_date):
+        fail(f"{record['id']}: citation_publication_date must be YYYY/MM or YYYY/MM/DD.")
+    citation_pdf_name = (
+        Path(record["pdf"]).stem + "-abstract-edition.pdf"
+        if record.get("generate_abstract_pdf_edition")
+        else Path(record["pdf"]).name
+    )
+    citation_pdf_url = html.escape(
+        urljoin(site_url, "sources/pdf/" + citation_pdf_name), quote=True
+    )
+    citation_author = html.escape(
+        structured_data.get("person", {}).get("name", "Daniel Beránek")
+    )
     preamble_html, summary_html, report_body_html, summary_kind = (
         extract_opening_paper_material(
             html_fragment, record.get("html_abstract_override"), record["id"]
@@ -1533,6 +1547,10 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="description" content="{meta_description}">
+  <meta name="citation_title" content="{title}">
+  <meta name="citation_author" content="{citation_author}">
+  <meta name="citation_publication_date" content="{citation_date}">
+  <meta name="citation_pdf_url" content="{citation_pdf_url}">
   <meta name="keywords" content="{html.escape(", ".join(page_profile["keywords"]), quote=True)}">
   <meta name="dio-odi:keyword-profile" content="{html.escape(page_profile["keyword_profile_id"], quote=True)}">
   <meta name="dio-odi:keyword-registry-version" content="{html.escape(registry_version, quote=True)}">
