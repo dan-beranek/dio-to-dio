@@ -1491,7 +1491,7 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
     )
     page_url = urljoin(site_url, record["html"])
     citation_date = record.get("citation_publication_date", "").strip()
-    if not re.fullmatch(r"\\d{4}/\\d{2}(?:/\\d{2})?", citation_date):
+    if not re.fullmatch(r"\d{4}/\d{2}(?:/\d{2})?", citation_date):
         fail(f"{record['id']}: citation_publication_date must be YYYY/MM or YYYY/MM/DD.")
     citation_pdf_name = (
         Path(record["pdf"]).stem + "-abstract-edition.pdf"
