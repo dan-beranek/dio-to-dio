@@ -49,132 +49,132 @@
       "page_key": "brave-ai",
       "keyword_profile_id": "dio-to-dio-brave-ai",
       "paths": [
-        "analyses/brave-ai.html"
+        "sources/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.html"
       ],
       "urls": [
-        "https://dan-beranek.github.io/dio-to-dio/analyses/brave-ai.html"
+        "https://dan-beranek.github.io/dio-to-dio/sources/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.html"
       ],
-      "artifact_role": "Individual Brave AI report page; its keyword profile reflects this report's own analysis, observation boundary and graph approach."
+      "artifact_role": "Full-text HTML representation of the Brave AI research report, published alongside its unchanged PDF and identified as a derived report-page surface."
     },
     {
       "id": "dio-to-dio-chatgpt",
       "page_key": "chatgpt",
       "keyword_profile_id": "dio-to-dio-chatgpt",
       "paths": [
-        "analyses/chatgpt.html"
+        "sources/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.html"
       ],
       "urls": [
-        "https://dan-beranek.github.io/dio-to-dio/analyses/chatgpt.html"
+        "https://dan-beranek.github.io/dio-to-dio/sources/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.html"
       ],
-      "artifact_role": "Individual ChatGPT report page; its keyword profile reflects this report's own analysis, observation boundary and graph approach."
+      "artifact_role": "Full-text HTML representation of the ChatGPT research report, published alongside its unchanged PDF and identified as a derived report-page surface."
     },
     {
       "id": "dio-to-dio-deepseek",
       "page_key": "deepseek",
       "keyword_profile_id": "dio-to-dio-deepseek",
       "paths": [
-        "analyses/deepseek.html"
+        "sources/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.html"
       ],
       "urls": [
-        "https://dan-beranek.github.io/dio-to-dio/analyses/deepseek.html"
+        "https://dan-beranek.github.io/dio-to-dio/sources/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.html"
       ],
-      "artifact_role": "Individual DeepSeek report page; its keyword profile reflects this report's own analysis, observation boundary and graph approach."
+      "artifact_role": "Full-text HTML representation of the DeepSeek research report, published alongside its unchanged PDF and identified as a derived report-page surface."
     },
     {
       "id": "dio-to-dio-gemini-deep-research",
       "page_key": "gemini-deep-research",
       "keyword_profile_id": "dio-to-dio-gemini-deep-research",
       "paths": [
-        "analyses/gemini-deep-research.html"
+        "sources/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.html"
       ],
       "urls": [
-        "https://dan-beranek.github.io/dio-to-dio/analyses/gemini-deep-research.html"
+        "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.html"
       ],
-      "artifact_role": "Individual Gemini Deep Research report page; its keyword profile reflects this report's own analysis, observation boundary and graph approach."
+      "artifact_role": "Full-text HTML representation of the Gemini Deep Research research report, published alongside its unchanged PDF and identified as a derived report-page surface."
     },
     {
       "id": "dio-to-dio-gemini-pro-latest",
       "page_key": "gemini-pro-latest",
       "keyword_profile_id": "dio-to-dio-gemini-pro-latest",
       "paths": [
-        "analyses/gemini-pro-latest.html"
+        "sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.html"
       ],
       "urls": [
-        "https://dan-beranek.github.io/dio-to-dio/analyses/gemini-pro-latest.html"
+        "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.html"
       ],
-      "artifact_role": "Individual Gemini Pro Latest report page; its keyword profile reflects this report's own analysis, observation boundary and graph approach."
+      "artifact_role": "Full-text HTML representation of the Gemini Pro Latest research report, published alongside its unchanged PDF and identified as a derived report-page surface."
     },
     {
       "id": "dio-to-dio-leo-ai",
       "page_key": "leo-ai",
       "keyword_profile_id": "dio-to-dio-leo-ai",
       "paths": [
-        "analyses/leo-ai.html"
+        "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html"
       ],
       "urls": [
-        "https://dan-beranek.github.io/dio-to-dio/analyses/leo-ai.html"
+        "https://dan-beranek.github.io/dio-to-dio/sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html"
       ],
-      "artifact_role": "Individual Leo AI report page; its keyword profile reflects this report's own analysis, observation boundary and graph approach."
+      "artifact_role": "Full-text HTML representation of the Leo AI research report, published alongside its unchanged PDF and identified as a derived report-page surface."
     },
     {
       "id": "dio-to-dio-lumo",
       "page_key": "lumo",
       "keyword_profile_id": "dio-to-dio-lumo",
       "paths": [
-        "analyses/lumo.html"
+        "sources/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.html"
       ],
       "urls": [
-        "https://dan-beranek.github.io/dio-to-dio/analyses/lumo.html"
+        "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.html"
       ],
-      "artifact_role": "Individual Lumo report page; its keyword profile reflects this report's own analysis, observation boundary and graph approach."
+      "artifact_role": "Full-text HTML representation of the Lumo research report, published alongside its unchanged PDF and identified as a derived report-page surface."
     },
     {
       "id": "dio-to-dio-mistral",
       "page_key": "mistral",
       "keyword_profile_id": "dio-to-dio-mistral",
       "paths": [
-        "analyses/mistral.html"
+        "sources/pdf/Mistral-DIO-ODI-Applied-to-Itself.html"
       ],
       "urls": [
-        "https://dan-beranek.github.io/dio-to-dio/analyses/mistral.html"
+        "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Mistral-DIO-ODI-Applied-to-Itself.html"
       ],
-      "artifact_role": "Individual Mistral report page; its keyword profile reflects this report's own analysis, observation boundary and graph approach."
+      "artifact_role": "Full-text HTML representation of the Mistral research report, published alongside its unchanged PDF and identified as a derived report-page surface."
     },
     {
       "id": "dio-to-dio-qwen",
       "page_key": "qwen",
       "keyword_profile_id": "dio-to-dio-qwen",
       "paths": [
-        "analyses/qwen.html"
+        "sources/pdf/Qwen-Implementation-Distribution-Reconstructability.html"
       ],
       "urls": [
-        "https://dan-beranek.github.io/dio-to-dio/analyses/qwen.html"
+        "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Qwen-Implementation-Distribution-Reconstructability.html"
       ],
-      "artifact_role": "Individual Qwen report page; its keyword profile reflects this report's own analysis, observation boundary and graph approach."
+      "artifact_role": "Full-text HTML representation of the Qwen research report, published alongside its unchanged PDF and identified as a derived report-page surface."
     },
     {
       "id": "dio-to-dio-grok",
       "page_key": "grok",
       "keyword_profile_id": "dio-to-dio-grok",
       "paths": [
-        "analyses/grok.html"
+        "sources/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.html"
       ],
       "urls": [
-        "https://dan-beranek.github.io/dio-to-dio/analyses/grok.html"
+        "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.html"
       ],
-      "artifact_role": "Individual Grok report page; its keyword profile reflects this report's own analysis, observation boundary and graph approach."
+      "artifact_role": "Full-text HTML representation of the Grok research report, published alongside its unchanged PDF and identified as a derived report-page surface."
     },
     {
       "id": "dio-to-dio-claude",
       "page_key": "claude",
       "keyword_profile_id": "dio-to-dio-claude",
       "paths": [
-        "analyses/claude.html"
+        "sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html"
       ],
       "urls": [
-        "https://dan-beranek.github.io/dio-to-dio/analyses/claude.html"
+        "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html"
       ],
-      "artifact_role": "Individual Claude Sonnet 5.5 (Extra Effort) report page; its keyword profile reflects this report's own analysis, observation boundary and graph approach."
+      "artifact_role": "Full-text HTML representation of the Claude Sonnet 5.5 (Extra Effort) research report, published alongside its unchanged PDF and identified as a derived report-page surface."
     }
   ]
 }
