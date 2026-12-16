@@ -107,7 +107,7 @@ Prompt ID `ABSTRACT-FU-01`. The same instruction is used for each eligible repor
 
 ### Abstract provenance register
 
-- **Mistral — completed:** supplied by Mistral in a follow-up to the original report conversation on 16 December 2026. Prompt: `ABSTRACT-FU-01`. Length: 198 words. Reproduced verbatim. Exact model/deployment version was not supplied. Original report body and original PDF remain unchanged; a separate PDF edition with Abstract is published.
+- **Mistral — completed:** supplied by Mistral in a follow-up to the original report conversation on 16 December 2026. Prompt: `ABSTRACT-FU-01`. Length: 197 words. Reproduced verbatim. Exact model/deployment version was not supplied. Original report body and original PDF remain unchanged; a separate PDF edition with Abstract is published.
 - **Gemini Pro Latest report — completed using a substitute model:** the original report was produced by Gemini Pro Latest. Its follow-up Abstract was supplied by **Gemini 4 Hydrogen** in **Google AI Studio**, with the **xhigh** thinking level, on 16 December 2026. Prompt: `ABSTRACT-FU-01`. Length: 197 words. Reproduced verbatim. Gemini 4 Hydrogen did not produce the original report; the substitution is explicitly identified in the Catalogue record and publication note. The original PDF is preserved alongside a separate PDF edition with Abstract.
   - Official model identity: [Gemini 4 Hydrogen in Google AI Studio](https://aistudio.google.com/models/hydrogen); [Google DeepMind model card](https://deepmind.google/models/model-cards/gemini-4-hydrogen/). Google identifies the model as Gemini 4 Hydrogen and exposes `xhigh` as a separate thinking-level setting.
 
