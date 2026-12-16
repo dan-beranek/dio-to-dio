@@ -129,8 +129,8 @@ jobs:
             "analyses/gemini-pro-latest.html"
             "analyses/leo-ai.html"
             "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html"
-            "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf",
-            "pdf-editions.json",
+            "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf"
+            "pdf-editions.json"
             "sources/pdf/Mistral-DIO-ODI-Applied-to-Itself-abstract-edition.pdf"
             "analyses/lumo.html"
             "analyses/mistral.html"
