@@ -67,19 +67,25 @@ def create_edition(record: dict, edition: dict, force: bool) -> None:
         fail(f"{record['id']}: edition notice and Abstract verification phrase are required.")
 
     source_text = source.read_text(encoding="utf-8")
-    abstract_heading = re.search(r"(?m)^## Abstract\\s*$", source_text)
+    abstract_heading = re.search(r"(?m)^## Abstract\s*$", source_text)
     if abstract_heading is None:
         fail(f"{record['id']}: source Markdown has no level-two Abstract heading.")
 
     notice = (
-        f"> **Publication note — supplementary PDF edition "
+        f"> **Publication note — Supplementary PDF edition "
         f"({edition['generated_on']}).**\\n"
-        f"> {edition['notice']}\\n\\n"
+        f"> {edition['notice']}\n\n"
     )
     derived_text = (
         source_text[:abstract_heading.start()]
         + notice
         + source_text[abstract_heading.start():]
+    )
+    # The source Markdown preserves the original font declaration. Ubuntu's
+    # fonts-noto-cjk package exposes the family under this explicit CJK name.
+    derived_text = derived_text.replace(
+        r"\\setCJKmainfont{Noto Sans SC}",
+        r"\\setCJKmainfont{Noto Sans CJK SC}",
     )
 
     if output.exists() and not force:
@@ -94,7 +100,7 @@ def create_edition(record: dict, edition: dict, force: bool) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="dio-abstract-pdf-") as temp_dir:
         temp_source = Path(temp_dir) / source.name
-        temp_source.write_text(derived_text, encoding="utf-8", newline="\\n")
+        temp_source.write_text(derived_text, encoding="utf-8", newline="\n")
         env = os.environ.copy()
         env["SOURCE_DATE_EPOCH"] = str(1_797_408_000)  # 2026-12-16 UTC
         command = [
@@ -115,7 +121,7 @@ def create_edition(record: dict, edition: dict, force: bool) -> None:
         )
         if result.returncode:
             fail(
-                f"Pandoc failed for {edition['path']} (exit {result.returncode}):\\n"
+                f"Pandoc failed for {edition['path']} (exit {result.returncode}):\n"
                 + result.stdout[-8000:]
                 + result.stderr[-16000:]
             )
