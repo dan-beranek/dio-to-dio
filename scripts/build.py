@@ -1102,6 +1102,20 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
     graph = html.escape(record["graph_approach"])
     prompt = html.escape(record["prompt_arrangement"])
     snapshot = html.escape(record["observation_snapshot"])
+    abstract_provenance = record.get("abstract_provenance", "").strip()
+    abstract_provenance_markup = (
+        f'<div><dt>Abstract provenance</dt><dd>{html.escape(abstract_provenance)}</dd></div>'
+        if abstract_provenance else ""
+    )
+    publication_note_label = html.escape(
+        record.get("publication_note_label", "Original report")
+    )
+    publication_note = html.escape(
+        record.get(
+            "publication_note",
+            "The report is rendered from the unchanged Markdown source. The original PDF and Markdown files are available above.",
+        )
+    )
     page_url = urljoin(site_url, record["html"])
     preamble_html, summary_html, report_body_html, summary_kind = (
         extract_opening_paper_material(
@@ -1181,12 +1195,13 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
         <div><dt>Observation snapshot</dt><dd>{snapshot}</dd></div>
         <div><dt>Prompt arrangement</dt><dd>{prompt}</dd></div>
         <div><dt>Graph approach in this report</dt><dd>{graph}</dd></div>
+        {abstract_provenance_markup}
       </dl>
     </section>
     <section class="report-rendered shell">
       <div class="report-rendered-heading" data-document-layer="publication-metadata" data-metadata-kind="source-rendering-note" role="note">
-        <p class="eyebrow">Original report</p>
-        <p>The report is rendered from the unchanged Markdown source. The original PDF and Markdown files are available above.</p>
+        <p class="eyebrow">{publication_note_label}</p>
+        <p>{publication_note}</p>
       </div>
       <article class="report-body">{report_body_html}</article>
     </section>

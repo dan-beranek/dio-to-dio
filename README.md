@@ -86,13 +86,28 @@ The logo assets in `assets/brand/` are exact copies of the canonical DIO/ODI SVG
 
 ## Scholarly HTML and DIO optimization experiment
 
-The publication layer is also part of an ongoing DIO optimization experiment. The current iteration makes the paper's own opening material and the catalogue's descriptive metadata separately identifiable and easy to reconstruct.
+The publication layer is part of an ongoing DIO optimization experiment. The current iteration makes the paper's opening material, catalogue metadata, and publication-stage additions separately identifiable.
 
-- **Paper-content layer:** an Abstract (or a structurally distinct Executive Summary) appears immediately after the bibliographic header. The original report body remains in this layer.
-- **Catalogue-metadata layer:** the Catalogue record follows the paper opening and is explicitly marked with `data-document-layer="catalogue-metadata"`. It describes the report and its production context; it is not a section of the paper. Its dark surface uses the shared DIO Web Design System ink and inverse-text palette.
-- **Publication-metadata note:** the `Original report` label and the note explaining HTML rendering and source-file availability are explicitly marked with `data-document-layer="publication-metadata"` and `data-metadata-kind="source-rendering-note"`. This note is outside the paper body and uses the same dark surface treatment as the Catalogue record.
-- **Abstract naming:** `Abstract` is the standard HTML heading. A concise, unstructured source `Executive Summary` that functions as the paper's abstract is presented as `Abstract` in HTML only. The original Markdown heading and PDF remain unchanged. A structurally distinct Executive Summary remains labelled as such; Gemini Deep Research is the current exception because its summary has its own internal structure and diagram.
-- **Missing abstracts:** Gemini Pro Latest and Mistral have no source Abstract or Executive Summary. The next step is to request an abstract from the same model that produced each report, using the original research assignment and relevant original prompt context. Another model will not author or rewrite these abstracts. The exact follow-up instruction, model identity/version, generation date, and returned text will be recorded as provenance. After author review, the model's text will be stored in `html_abstract_override` in `metadata/analyses.json` and rendered in the HTML paper-content layer only.
-- **Source integrity:** this presentation optimization does not rewrite, regenerate, or replace the original Markdown or PDF files. Until the original task prompts and model responses are available, Gemini Pro Latest and Mistral remain without synthetic abstracts.
+- **Paper-content layer:** an Abstract (or a structurally distinct Executive Summary) appears immediately after the bibliographic header. The report body follows it. A post-generation Abstract may be added to the Markdown source, but it is kept separate from the original report body and its provenance is recorded.
+- **Catalogue-metadata layer:** the Catalogue record follows the paper opening and is explicitly marked with `data-document-layer="catalogue-metadata"`. It describes the report and its production context; it is not a section of the paper. Where an Abstract was generated in a follow-up, the record also identifies its prompt and provenance.
+- **Publication-metadata note:** the publication note is explicitly marked with `data-document-layer="publication-metadata"` and `data-metadata-kind="source-rendering-note"`. It sits outside the paper body and uses the same dark surface treatment as the Catalogue record.
+- **Abstract naming:** `Abstract` is the standard heading. A concise, unstructured source `Executive Summary` that functions as the paper's abstract may be presented as `Abstract` in HTML. A structurally distinct Executive Summary remains labelled as such; Gemini Deep Research is the current exception because its summary has its own internal structure and diagram.
+- **Model authorship:** an abstract requested after report completion is written by the same model in its original report conversation. Another model does not author or rewrite it. The original report body is not rewritten to accommodate the abstract.
+- **PDF integrity:** the eleven original PDFs are preserved unchanged. The website build copies them; it does not generate PDFs from Markdown. A later Abstract added to Markdown therefore appears in the generated HTML but not in the original PDF. Any future PDF edition containing a later Abstract would need to be separately identified rather than replacing the original.
+
+### Standard follow-up prompt
+
+Prompt ID `ABSTRACT-FU-01`. The same instruction is used for each eligible originating model:
+
+> Using the full paper you produced in this conversation, write a single-paragraph scholarly abstract of approximately 150–200 words.
+>
+> Faithfully summarize the paper’s research aim, scope, approach, principal findings, and conclusions. Include material limitations where relevant. Base every statement solely on the paper, preserve its terminology and degree of certainty, and do not introduce unsupported information, claims, interpretations, or recommendations.
+>
+> Return only the abstract text, without a heading, keywords, citations, or commentary.
+
+### Abstract provenance register
+
+- **Mistral — completed:** the abstract was supplied as a follow-up response in the original report conversation and added to the Markdown source. Recorded date: 16 December 2026. Prompt: `ABSTRACT-FU-01`. Length: 197 words. The supplied text is reproduced verbatim. The exact Mistral model/deployment version was not supplied with the response. The original report body is unchanged; the original PDF remains unchanged and does not contain this later Abstract.
+- **Gemini Pro Latest — pending:** request the model-authored abstract in the original report conversation using `ABSTRACT-FU-01`; record the response, model/version as available, and generation date before adding it to the Markdown source.
 
 The experiment evaluates whether visible abstracts, stable scholarly citation metadata, and explicit separation of paper content from catalogue metadata improve machine parsing, semantic layer recognition, and reconstruction across discovery systems. These are research objectives, not claims of guaranteed indexing or record merging.
