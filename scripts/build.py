@@ -1443,7 +1443,7 @@ def main() -> None:
             source_html_path = ROOT / source_html_rel
             if args.sync_leo_html:
                 source_html_path.parent.mkdir(parents=True, exist_ok=True)
-                source_html_path.write_text(page_html, encoding="utf-8", newline="\\n")
+                source_html_path.write_text(page_html, encoding="utf-8", newline="\n")
             else:
                 if not source_html_path.is_file():
                     fail("Missing tracked Leo AI scholarly HTML source; run scripts/build.py --sync-leo-html.")
