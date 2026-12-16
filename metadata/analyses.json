@@ -67,7 +67,23 @@
       "pdf": "reports/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.pdf",
       "html": "analyses/gemini-deep-research.html",
       "meta_title": "Gemini Deep Research Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Gemini Deep Research examines DIO/ODI identity continuity, graph topology, archival records, language projections and uninspected execution boundaries."
+      "meta_description": "Gemini Deep Research examines DIO/ODI identity continuity, graph topology, archival records, language projections and uninspected execution boundaries.",
+      "abstract_provenance": "Follow-up Abstract supplied as Gemini Deep Research model output and recorded on 16 December 2026 using the project prompt ABSTRACT-FU-01. Reproduced verbatim (175 words). The original structured Executive Summary, including its diagram, is retained below the new Abstract. The exact model build and execution platform were not separately recorded.",
+      "html_abstract_single_paragraph": true,
+      "publication_note_label": "Publication note",
+      "publication_note": "A single-paragraph Abstract was added after the original report was completed. The original structured Executive Summary, including its diagram, remains intact immediately after the Abstract. The original PDF is preserved unchanged; a separate, clearly identified PDF edition with the later Abstract is also available.",
+      "pdf_editions": [
+        {
+          "id": "with-abstract-2026-12-16",
+          "label": "PDF with Abstract",
+          "path": "reports/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI-with-abstract-2026-12-16.pdf",
+          "generated_on": "2026-12-16",
+          "abstract_author": "Gemini Deep Research",
+          "abstract_prompt_id": "ABSTRACT-FU-01",
+          "abstract_verification_phrase": "This paper examines the extent to which Daniel Beránek’s Digital Identity Optimization",
+          "notice": "This supplementary PDF edition includes a single-paragraph Abstract supplied as Gemini Deep Research model output on 16 December 2026 using prompt ABSTRACT-FU-01. The original structured Executive Summary, including its diagram, is preserved immediately after the Abstract. The original report body remains unchanged. The original PDF is preserved separately."
+        }
+      ]
     },
     {
       "id": "gemini-pro-latest",
