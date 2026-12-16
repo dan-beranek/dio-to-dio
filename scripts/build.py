@@ -1153,12 +1153,10 @@ def report_page(
         <a href="{md_link}" type="text/markdown">Markdown source</a>
       </div>
     </header>
-    <section class="report-rendered shell" aria-label="Full-text research report">
-      <article class="report-body" itemscope itemtype="https://schema.org/ScholarlyArticle">{html_fragment}</article>
-    </section>
-    <aside class="report-description shell" aria-label="Portfolio catalogue record">
+    <section class="report-description shell" aria-labelledby="description-heading">
       <div class="report-description-main">
-        <p class="eyebrow">Portfolio catalogue record</p>
+        <p class="eyebrow">Catalogue record</p>
+        <h2 id="description-heading">Report description</h2>
         <p>{description}</p>
       </div>
       <dl class="report-facts">
@@ -1167,7 +1165,14 @@ def report_page(
         <div><dt>Prompt arrangement</dt><dd>{prompt}</dd></div>
         <div><dt>Graph approach in this report</dt><dd>{graph}</dd></div>
       </dl>
-    </aside>
+    </section>
+    <section class="report-rendered shell" aria-label="Full-text research report">
+      <div class="report-rendered-heading">
+        <p class="eyebrow">Original report</p>
+        <p>The report below is rendered from the unchanged Markdown source. The original PDF and Markdown files are available above.</p>
+      </div>
+      <article class="report-body" itemscope itemtype="https://schema.org/ScholarlyArticle">{html_fragment}</article>
+    </section>
   </main>
   <footer class="site-footer"><div class="shell footer-inner"><a href="https://danielberanek.cz/" class="footer-author">Daniel Beránek</a><span>DIO to DIO · {index:02d} / {total:02d}</span><a href="{root_prefix}#analyses">Back to all analyses</a></div></footer>
 </body>
