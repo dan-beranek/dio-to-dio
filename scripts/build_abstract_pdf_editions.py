@@ -91,12 +91,12 @@ def create_edition(record: dict, edition: dict, force: bool) -> None:
     # The reports contain no CJK characters; remove their optional CJK
     # font declarations so the supplementary build needs only standard TeX Live.
     derived_text = re.sub(
-        r"(?m)^[ \\t]*\\\\usepackage\\{xeCJK\\}[ \\t]*\\r?\\n",
+        r"(?m)^[ \t]*\\usepackage\{xeCJK\}[ \t]*\r?\n",
         "",
         derived_text,
     )
     derived_text = re.sub(
-        r"(?m)^[ \\t]*\\\\setCJKmainfont\\{Noto Sans SC\\}[ \\t]*\\r?\\n",
+        r"(?m)^[ \t]*\\setCJKmainfont\{Noto Sans SC\}[ \t]*\r?\n",
         "",
         derived_text,
     )
