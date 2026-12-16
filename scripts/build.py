@@ -1025,7 +1025,7 @@ def report_page(
     meta_description = html.escape(meta_description)
 
     citation_date = record.get("citation_publication_date", "").strip()
-    date_match = re.fullmatch(r"(\\d{4})(?:/(\\d{1,2})(?:/(\\d{1,2}))?)?", citation_date)
+    date_match = re.fullmatch(r"(\d{4})(?:/(\d{1,2})(?:/(\d{1,2}))?)?", citation_date)
     if not date_match:
         fail(f"{record['id']}: citation_publication_date must be YYYY, YYYY/M, or YYYY/M/D.")
     year, month, day = date_match.groups()
