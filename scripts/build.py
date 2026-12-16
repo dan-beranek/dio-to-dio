@@ -1252,7 +1252,10 @@ def validate_scholarly_report_page(
     reference_labels = {
         "references", "bibliography", "works cited", "source citations", "sources",
     }
-    has_references = any(item["title"].strip().casefold() in reference_labels for item in article_headings.headings)
+    has_references = any(
+        re.sub(r"^\\d+(?:\\.\\d+)*[.)]?\\s*", "", item["title"].strip()).casefold() in reference_labels
+        for item in article_headings.headings
+    )
     if has_references and not re.search(r"<ol\b", article_html, re.IGNORECASE):
         fail(f"{record['id']}: a bibliography/reference section must use an ordered list.")
 
