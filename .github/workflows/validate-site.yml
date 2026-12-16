@@ -68,7 +68,8 @@ jobs:
               target_path = Path(record["html"])
               original_pdf = Path(record["pdf"])
               legacy_path = Path(record["legacy_html"])
-              assert target_path == original_pdf.with_suffix(".html"), (
+              expected_html = Path("sources/pdf") / original_pdf.with_suffix(".html").name
+              assert target_path == expected_html, (
                   f"{record['id']}: canonical HTML is not beside its original PDF"
               )
               assert target_path.is_file(), f"{record['id']}: canonical HTML missing: {target_path}"
