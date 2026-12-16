@@ -1227,8 +1227,11 @@ def validate_scholarly_report_page(
         if meta_values(name) != [value]:
             fail(f"{record['id']}: missing, duplicate, or incorrect {name} metadata.")
 
-    if len(re.findall(r"<h1\b", page_html, re.IGNORECASE)) != 1:
-        fail(f"{record['id']}: scholarly HTML must contain exactly one H1.")
+    headings = ReportHeadingCollector()
+    headings.feed(page_html)
+    headings.close()
+    if sum(1 for item in headings.headings if item["level"] == 1) != 1:
+        fail(f"{record['id']}: scholarly HTML must contain exactly one semantic H1.")
     if not re.search(r'<h1\b[^>]*class=["\'][^"\']*\bcitation_title\b', page_html, re.IGNORECASE):
         fail(f"{record['id']}: H1 must carry the citation_title class.")
     if not re.search(r'<h2\b[^>]*class=["\'][^"\']*\bcitation_subtitle\b', page_html, re.IGNORECASE):
@@ -1241,9 +1244,6 @@ def validate_scholarly_report_page(
         ):
             fail(f"{record['id']}: expected H3 bibliographic element with class {class_name}.")
 
-    headings = ReportHeadingCollector()
-    headings.feed(page_html)
-    headings.close()
     if not headings.headings or headings.headings[0]["level"] != 1 or headings.headings[0]["title"] != record["title"]:
         fail(f"{record['id']}: paper title is not the first semantic heading.")
     if headings.headings[1]["level"] != 2 or headings.headings[1]["title"] != f"Author-Led Research Using {record['model']}":
@@ -1263,7 +1263,7 @@ def validate_scholarly_report_page(
         "references", "bibliography", "works cited", "source citations", "sources",
     }
     has_references = any(
-        re.sub(r"^\\d+(?:\\.\\d+)*[.)]?\\s*", "", item["title"].strip()).casefold() in reference_labels
+        re.sub(r"^\d+(?:\.\d+)*[.)]?\s*", "", item["title"].strip()).casefold() in reference_labels
         for item in article_headings.headings
     )
     if has_references and not re.search(r"<ol\b", article_html, re.IGNORECASE):
