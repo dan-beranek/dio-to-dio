@@ -6,7 +6,11 @@
     "author": "Daniel Beránek",
     "research_question": "How do large language models reconstruct and examine Digital Identity Optimization (DIO) when the framework is applied to itself, and what do their independently developed interpretations and graph-theoretical analyses reveal about the DIO/ODI ecosystem?",
     "publication_principle": "The portfolio provides a common publication format but does not harmonize, rank, or synthesize the individual model interpretations.",
-    "site_url": "https://dan-beranek.github.io/dio-to-dio/"
+    "site_url": "https://dan-beranek.github.io/dio-to-dio/",
+    "publication_author": "Daniel Beránek",
+    "publication_affiliation": "Independent Researcher, Brno, Czech Republic",
+    "publication_author_email": "dan@danielberanek.cz",
+    "publication_language": "en"
   },
   "analyses": [
     {
@@ -19,9 +23,12 @@
       "prompt_arrangement": "Three-phase prompt sequence: initial research assignment; follow-up methodological clarification with a model-specific clarification/addendum/correction in the second phase (the local label varies by report); and final integration instruction. The same prompt design and phase structure apply across the ten reports; model-specific wording does not constitute a different research design.",
       "markdown": "reports/markdown/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.md",
       "pdf": "reports/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.pdf",
-      "html": "analyses/brave-ai.html",
+      "html": "sources/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.html",
       "meta_title": "Brave AI Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Brave AI's DIO/ODI analysis examines referential continuity, identity-preserving variation, multilingual representations and provenance."
+      "meta_description": "Brave AI's DIO/ODI analysis examines referential continuity, identity-preserving variation, multilingual representations and provenance.",
+      "legacy_html": "analyses/brave-ai.html",
+      "html_source": "reports/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.html",
+      "citation_publication_date": "2026/10/30"
     },
     {
       "id": "chatgpt",
@@ -33,9 +40,12 @@
       "prompt_arrangement": "Three-phase prompt sequence: initial research assignment; follow-up methodological clarification with a model-specific clarification/addendum/correction in the second phase (the local label varies by report); and final integration instruction. The same prompt design and phase structure apply across the ten reports; model-specific wording does not constitute a different research design.",
       "markdown": "reports/markdown/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.md",
       "pdf": "reports/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.pdf",
-      "html": "analyses/chatgpt.html",
+      "html": "sources/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.html",
       "meta_title": "ChatGPT Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "ChatGPT's analysis traces DIO/ODI across the Reference Vocabulary, archival and multilingual layers, secondary distribution and application mappings."
+      "meta_description": "ChatGPT's analysis traces DIO/ODI across the Reference Vocabulary, archival and multilingual layers, secondary distribution and application mappings.",
+      "legacy_html": "analyses/chatgpt.html",
+      "html_source": "reports/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.html",
+      "citation_publication_date": "2026/10/30"
     },
     {
       "id": "deepseek",
@@ -47,9 +57,12 @@
       "prompt_arrangement": "Three-phase prompt sequence: initial research assignment; follow-up methodological clarification with a model-specific clarification/addendum/correction in the second phase (the local label varies by report); and final integration instruction. The same prompt design and phase structure apply across the ten reports; model-specific wording does not constitute a different research design.",
       "markdown": "reports/markdown/DeepSeek-DIO-ODI-Multidimensional-Analysis.md",
       "pdf": "reports/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.pdf",
-      "html": "analyses/deepseek.html",
+      "html": "sources/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.html",
       "meta_title": "DeepSeek Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "DeepSeek's SKOS-first analysis examines DIO/ODI conceptual continuity, machine-readable representations, multilingual context and application mappings."
+      "meta_description": "DeepSeek's SKOS-first analysis examines DIO/ODI conceptual continuity, machine-readable representations, multilingual context and application mappings.",
+      "legacy_html": "analyses/deepseek.html",
+      "html_source": "reports/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.html",
+      "citation_publication_date": "2026/10/30"
     },
     {
       "id": "gemini-deep-research",
@@ -61,9 +74,12 @@
       "prompt_arrangement": "Three-phase prompt sequence: initial research assignment; follow-up methodological clarification with a model-specific clarification/addendum/correction in the second phase (the local label varies by report); and final integration instruction. The same prompt design and phase structure apply across the ten reports; model-specific wording does not constitute a different research design.",
       "markdown": "reports/markdown/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.md",
       "pdf": "reports/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.pdf",
-      "html": "analyses/gemini-deep-research.html",
+      "html": "sources/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.html",
       "meta_title": "Gemini Deep Research Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Gemini Deep Research examines DIO/ODI identity continuity, graph topology, archival records, language projections and uninspected execution boundaries."
+      "meta_description": "Gemini Deep Research examines DIO/ODI identity continuity, graph topology, archival records, language projections and uninspected execution boundaries.",
+      "legacy_html": "analyses/gemini-deep-research.html",
+      "html_source": "reports/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.html",
+      "citation_publication_date": "2026/10/30"
     },
     {
       "id": "gemini-pro-latest",
@@ -75,9 +91,12 @@
       "prompt_arrangement": "Three-phase prompt sequence: initial research assignment; follow-up methodological clarification with a model-specific clarification/addendum/correction in the second phase (the local label varies by report); and final integration instruction. The same prompt design and phase structure apply across the ten reports; model-specific wording does not constitute a different research design.",
       "markdown": "reports/markdown/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.md",
       "pdf": "reports/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.pdf",
-      "html": "analyses/gemini-pro-latest.html",
+      "html": "sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.html",
       "meta_title": "Gemini Pro Latest Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Gemini Pro analyzes DIO/ODI through machine-readable, archival and multilingual layers, including translation variance and acquisition friction."
+      "meta_description": "Gemini Pro analyzes DIO/ODI through machine-readable, archival and multilingual layers, including translation variance and acquisition friction.",
+      "legacy_html": "analyses/gemini-pro-latest.html",
+      "html_source": "reports/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.html",
+      "citation_publication_date": "2026/10/30"
     },
     {
       "id": "leo-ai",
@@ -89,9 +108,12 @@
       "prompt_arrangement": "One integrated prompt consolidating the substantive content of the common three-phase research design. It was delivered as a single prompt rather than sequential phases and did not include a separately specified second-phase model-specific clarification.",
       "markdown": "reports/markdown/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.md",
       "pdf": "reports/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf",
-      "html": "analyses/leo-ai.html",
+      "html": "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html",
       "meta_title": "Leo AI Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Leo AI's integrated analysis covers DIO/ODI conceptual continuity, implementation, provenance, AI-oriented representations and reconstruction resilience."
+      "meta_description": "Leo AI's integrated analysis covers DIO/ODI conceptual continuity, implementation, provenance, AI-oriented representations and reconstruction resilience.",
+      "legacy_html": "analyses/leo-ai.html",
+      "html_source": "reports/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html",
+      "citation_publication_date": "2026/10/30"
     },
     {
       "id": "lumo",
@@ -103,9 +125,12 @@
       "prompt_arrangement": "Three-phase prompt sequence: initial research assignment; follow-up methodological clarification with a model-specific clarification/addendum/correction in the second phase (the local label varies by report); and final integration instruction. The same prompt design and phase structure apply across the ten reports; model-specific wording does not constitute a different research design.",
       "markdown": "reports/markdown/Lumo-DIO-ODI-Analysis-Reconstruction.md",
       "pdf": "reports/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.pdf",
-      "html": "analyses/lumo.html",
+      "html": "sources/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.html",
       "meta_title": "Lumo Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Lumo's meta-analysis examines DIO/ODI conceptual continuity, MVDIO, provenance, version history, multilingual representation and application mappings."
+      "meta_description": "Lumo's meta-analysis examines DIO/ODI conceptual continuity, MVDIO, provenance, version history, multilingual representation and application mappings.",
+      "legacy_html": "analyses/lumo.html",
+      "html_source": "reports/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.html",
+      "citation_publication_date": "2026/10/30"
     },
     {
       "id": "mistral",
@@ -117,9 +142,12 @@
       "prompt_arrangement": "Three-phase prompt sequence: initial research assignment; follow-up methodological clarification with a model-specific clarification/addendum/correction in the second phase (the local label varies by report); and final integration instruction. The same prompt design and phase structure apply across the ten reports; model-specific wording does not constitute a different research design.",
       "markdown": "reports/markdown/Mistral-DIO-ODI-Applied-to-Itself.md",
       "pdf": "reports/pdf/Mistral-DIO-ODI-Applied-to-Itself.pdf",
-      "html": "analyses/mistral.html",
+      "html": "sources/pdf/Mistral-DIO-ODI-Applied-to-Itself.html",
       "meta_title": "Mistral Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Mistral's analysis assesses DIO/ODI reconstructability, provenance, versioning and the resilience of its distributed scholarly identity."
+      "meta_description": "Mistral's analysis assesses DIO/ODI reconstructability, provenance, versioning and the resilience of its distributed scholarly identity.",
+      "legacy_html": "analyses/mistral.html",
+      "html_source": "reports/pdf/Mistral-DIO-ODI-Applied-to-Itself.html",
+      "citation_publication_date": "2026/10/30"
     },
     {
       "id": "qwen",
@@ -131,9 +159,12 @@
       "prompt_arrangement": "Three-phase prompt sequence: initial research assignment; follow-up methodological clarification with a model-specific clarification/addendum/correction in the second phase (the local label varies by report); and final integration instruction. The same prompt design and phase structure apply across the ten reports; model-specific wording does not constitute a different research design.",
       "markdown": "reports/markdown/Qwen-Implementation-Distribution-Reconstructability.md",
       "pdf": "reports/pdf/Qwen-Implementation-Distribution-Reconstructability.pdf",
-      "html": "analyses/qwen.html",
+      "html": "sources/pdf/Qwen-Implementation-Distribution-Reconstructability.html",
       "meta_title": "Qwen Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Qwen's reflexive analysis covers DIO/ODI implementation, distribution, reconstruction failures and continuity across representations."
+      "meta_description": "Qwen's reflexive analysis covers DIO/ODI implementation, distribution, reconstruction failures and continuity across representations.",
+      "legacy_html": "analyses/qwen.html",
+      "html_source": "reports/pdf/Qwen-Implementation-Distribution-Reconstructability.html",
+      "citation_publication_date": "2026/10/30"
     },
     {
       "id": "grok",
@@ -145,9 +176,12 @@
       "prompt_arrangement": "Three-phase prompt sequence: initial research assignment; follow-up methodological clarification with a model-specific clarification/addendum/correction in the second phase (the local label varies by report); and final integration instruction. The same prompt design and phase structure apply across the ten reports; model-specific wording does not constitute a different research design.",
       "markdown": "reports/markdown/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.md",
       "pdf": "reports/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.pdf",
-      "html": "analyses/grok.html",
+      "html": "sources/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.html",
       "meta_title": "Grok Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Grok's snapshot analysis examines DIO/ODI reconstruction across multilingual, machine-readable, archival and website representations."
+      "meta_description": "Grok's snapshot analysis examines DIO/ODI reconstruction across multilingual, machine-readable, archival and website representations.",
+      "legacy_html": "analyses/grok.html",
+      "html_source": "reports/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.html",
+      "citation_publication_date": "2026/11"
     },
     {
       "id": "claude",
@@ -159,9 +193,12 @@
       "prompt_arrangement": "Three-phase prompt sequence: initial research assignment; a second-phase revision prompt clarifying the reconstruction-resilience question and requiring interpretive symmetry; and a final integration instruction. The second phase is labelled “Revision prompt” in the report and is a model-specific clarification within the common three-phase design.",
       "markdown": "reports/markdown/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.md",
       "pdf": "reports/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.pdf",
-      "html": "analyses/claude.html",
+      "html": "sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html",
       "meta_title": "Claude Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Claude examines DIO/ODI reconstructability, identity continuity, versioning, local structural risks and alternative paths across distributed sources."
+      "meta_description": "Claude examines DIO/ODI reconstructability, identity continuity, versioning, local structural risks and alternative paths across distributed sources.",
+      "legacy_html": "analyses/claude.html",
+      "html_source": "reports/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html",
+      "citation_publication_date": "2026/11/07"
     }
   ]
 }
