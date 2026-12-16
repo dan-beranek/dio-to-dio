@@ -1017,7 +1017,7 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
 
 
 def normalize_scholarly_report_headings(html_fragment: str, paper_title: str) -> str:
-    """Remove the embedded source title block and map the report to one H1 hierarchy."""
+    """Remove the embedded source title and normalize headings by their actual parent."""
     html_fragment = re.sub(
         r'<header class="source-title-block">[\s\S]*?</header>',
         "",
@@ -1033,7 +1033,7 @@ def normalize_scholarly_report_headings(html_fragment: str, paper_title: str) ->
         value = re.sub(r"<[^>]+>", " ", value)
         return " ".join(html.unescape(value).split())
 
-    # If the title also appears as a Markdown heading, suppress that duplicate.
+    # Remove only the duplicated paper-title heading; the bibliographic H1 is supplied by the page.
     if heading_text(matches[0].group(3)).casefold() == paper_title.strip().casefold():
         first = matches[0]
         html_fragment = html_fragment[:first.start()] + html_fragment[first.end():]
@@ -1068,6 +1068,9 @@ def normalize_scholarly_report_headings(html_fragment: str, paper_title: str) ->
         "acknowledgments",
     }
 
+    # Stack entries retain source and normalized levels. Skipped source levels
+    # (e.g. H2 -> H5) become one semantic level below their actual parent.
+    stack = []
     replacements = []
     for match, item in zip(matches, heading_records):
         label = item["title"].strip()
@@ -1075,10 +1078,21 @@ def normalize_scholarly_report_headings(html_fragment: str, paper_title: str) ->
         if numbered:
             depth = numbered.group(1).count(".") + 1
             target_level = min(6, depth + 1)
+            stack = [(item["level"], target_level)]
         elif label.casefold() in top_level_labels or label.casefold().startswith("appendix:"):
             target_level = 2
+            stack = [(item["level"], target_level)]
         else:
-            target_level = min(6, max(3, 2 + item["level"] - source_main_level))
+            while stack and stack[-1][0] >= item["level"]:
+                stack.pop()
+            if stack:
+                target_level = min(6, stack[-1][1] + 1)
+            elif item["level"] <= source_main_level:
+                target_level = 2
+            else:
+                target_level = 3
+            stack.append((item["level"], target_level))
+
         replacements.append((
             match.start(),
             match.end(),
@@ -1173,6 +1187,7 @@ def scholarly_report_page(
     html_fragment = normalize_scholarly_report_headings(html_fragment, record["title"])
     page_url = urljoin(site_url, record["html"])
     pdf_filename = Path(record["pdf"]).name
+    html_filename = Path(record["pdf"]).with_suffix(".html").name
     pdf_url = urljoin(site_url, "sources/pdf/" + pdf_filename)
     canonical = html.escape(page_url, quote=True)
     pdf_url_escaped = html.escape(pdf_url, quote=True)
@@ -1246,13 +1261,16 @@ def scholarly_report_page(
       <h1 class="citation_title" id="paper-title">{title}</h1>
       <h2 class="citation_subtitle">Author-Led Research Using {model}</h2>
       <h3 class="citation_author">{author}</h3>
-      <h3 class="citation_affiliation">{affiliation}</h3>
-      <h3 class="citation_email"><a href="mailto:{author_email}">{author_email}</a></h3>
+      <h3 class="citation_affiliation">
+        {affiliation}
+        <span class="author-identifiers">· ORCID: <a href="https://orcid.org/0009-0004-0050-0264" rel="me" target="_blank">0009-0004-0050-0264</a> · Email: <span class="author-email">{author_email}</span></span>
+      </h3>
       <h3 class="citation_publication_date"><time datetime="{publication_iso}">{publication_display}</time></h3>
       <p class="eyebrow report-kind">Author-led research report · {index:02d} / {total:02d}</p>
       <div class="report-source-links">
-        <a href="{pdf_link}" type="application/pdf">PDF</a>
+        <a class="citation_pdf_url" href="{pdf_link}" type="application/pdf">PDF</a>
         <a href="{md_link}" type="text/markdown">Markdown source</a>
+        <a href="{html_filename}" type="text/html">HTML</a>
       </div>
     </header>
     <section class="report-description shell" aria-labelledby="description-heading">
@@ -1317,6 +1335,18 @@ def validate_scholarly_pilot_page(page_html: str, record: dict, site_url: str, p
         fail("leo-ai: paper title must be the first semantic heading.")
     if headings.headings[1]["level"] != 2 or headings.headings[1]["title"] != "Author-Led Research Using Leo AI":
         fail("leo-ai: research subtitle must be the second semantic heading.")
+    if headings.headings[2]["level"] != 3 or headings.headings[2]["title"] != project_metadata.get("publication_author", "Daniel Beránek"):
+        fail("leo-ai: author must be the first H3 immediately after the title block.")
+    if headings.headings[3]["level"] != 3 or "Independent Researcher, Brno, Czech Republic" not in headings.headings[3]["title"]:
+        fail("leo-ai: affiliation and secondary identifiers must share one H3 line.")
+    if headings.headings[4]["level"] != 3 or not headings.headings[4]["title"].startswith("October 30, 2026"):
+        fail("leo-ai: publication date must remain in the bibliographic H3 block.")
+    if 'class="citation_pdf_url"' not in page_html or 'type="text/html">HTML</a>' not in page_html:
+        fail("leo-ai: PDF and HTML links must be present in the source-link row.")
+    if 'href="mailto:' in page_html:
+        fail("leo-ai: the visible author email must not be a mailto link.")
+    if 'href="https://orcid.org/0009-0004-0050-0264"' not in page_html:
+        fail("leo-ai: visible author ORCID link is missing.")
 
     catalogue_start = page_html.find('<section class="report-description shell"')
     article_start = page_html.find('<article class="report-body"')
@@ -1334,6 +1364,20 @@ def validate_scholarly_pilot_page(page_html: str, record: dict, site_url: str, p
     article_headings.close()
     if any(item["title"].strip().casefold() == record["title"].casefold() for item in article_headings.headings):
         fail("leo-ai: the source title must not be duplicated as a report-body heading.")
+    dimension_ids = {
+        "conceptual-continuity-and-development",
+        "multilingual-representation",
+        "archival-identity-and-distribution-infrastructure",
+        "machine-readable-and-ai-oriented-representations",
+        "genesis-and-professional-context",
+        "external-reconstruction-and-reception",
+    }
+    dimension_levels = {
+        item["id"]: item["level"] for item in article_headings.headings
+        if item.get("id") in dimension_ids
+    }
+    if set(dimension_levels) != dimension_ids or any(level != 3 for level in dimension_levels.values()):
+        fail("leo-ai: all six required research dimensions must be H3 children of the H2 section.")
     if any(item["title"].strip().casefold() == "references" for item in article_headings.headings) and not re.search(r"<ol\b", article_html, re.IGNORECASE):
         fail("leo-ai: the references section must use an ordered list.")
     if not pdf_path.is_file():
