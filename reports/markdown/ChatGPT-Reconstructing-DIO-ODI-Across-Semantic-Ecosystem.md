@@ -1498,7 +1498,7 @@ It is the maintenance of sufficient referential continuity and semantic coherenc
 17. **Secondary distribution.** **[17]** Beránek, D. (2026). *Manifest of Digital Identity Optimization (DIO) & Ontology of Digital Identity (ODI) — Hugging Face Distribution Layer*. Dataset version 1.0.3.
    https://huggingface.co/datasets/danielberanek/manifest-digital-identity-optimization
 
-18. Moslemi, M. H., Mousavi, A., Behkamal, B., & Milani, M. (2026). *Heterogeneity in entity matching: A survey and experimental analysis*. Data & Knowledge Engineering, 164, 102575.
+18. **External conceptual reference.** Moslemi, M. H., Mousavi, A., Behkamal, B., & Milani, M. (2026). *Heterogeneity in entity matching: A survey and experimental analysis*. Data & Knowledge Engineering, 164, 102575.
    https://doi.org/10.1016/j.datak.2026.102575
 
 ---
