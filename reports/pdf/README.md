@@ -11,10 +11,13 @@ The other ten HTML report pages are generated under `analyses/`. All eleven HTML
 
 ## Document layers
 
-Each generated page distinguishes two layers:
+Each generated page distinguishes three layers:
 
-- **Paper content** (`data-document-layer="paper-content"`): opening material from the paper itself, including an Abstract where the source contains one. It appears immediately after the paper header.
-- **Catalogue metadata** (`data-document-layer="catalogue-metadata"`): the separate Catalogue record, including report description, producing system, observation snapshot, prompt arrangement, and graph approach. It is rendered as a visually distinct metadata panel.
+- **Paper content** (`data-document-layer="paper-content"`): opening material from the paper itself, including an Abstract where the source contains one, followed by the remaining report body.
+- **Catalogue metadata** (`data-document-layer="catalogue-metadata"`): the separate Catalogue record, including report description, producing system, observation snapshot, prompt arrangement, and graph approach.
+- **Publication metadata** (`data-document-layer="publication-metadata"`, `data-metadata-kind="source-rendering-note"`): the `Original report` label and the explanatory note about HTML rendering and the availability of the original PDF and Markdown files. This is a publishing/provenance note, not part of the author's paper.
+
+Both metadata blocks use the shared DIO Web Design System dark-surface palette. The report body itself remains a separate paper-content element and retains its reading surface.
 
 The opening section is promoted from the existing Markdown source where available. A concise, unstructured `Executive Summary` that functions as the report's scholarly abstract is rendered under the standard heading **Abstract** in HTML only. The original Markdown heading and PDF remain unchanged. A structured Executive Summary with its own subordinate sections or figures retains its distinct label.
 
