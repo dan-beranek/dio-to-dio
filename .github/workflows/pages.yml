@@ -70,9 +70,9 @@ jobs:
 
           def meta(name):
               values = []
-              for tag in re.findall(r"<meta\\b[^>]*>", page, re.I):
-                  n = re.search(r"""\\bname=["']([^"']+)["']""", tag, re.I)
-                  c = re.search(r"""\\bcontent=["']([^"']+)["']""", tag, re.I)
+              for tag in re.findall(r"<meta\b[^>]*>", page, re.I):
+                  n = re.search(r"""\bname=["']([^"']+)["']""", tag, re.I)
+                  c = re.search(r"""\bcontent=["']([^"']+)["']""", tag, re.I)
                   if n and c and n.group(1).casefold() == name.casefold():
                       values.append(html.unescape(c.group(1)))
               return values
