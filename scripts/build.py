@@ -1975,10 +1975,17 @@ def validate_scholarly_pilot_page(page_html: str, record: dict, site_url: str, p
         fail("leo-ai: the model-context subtitle must be the semantic H2 immediately after the paper-title H1.")
     if headings.headings[2]["level"] != 3 or headings.headings[2]["title"] != project_metadata.get("publication_author", "Daniel Beránek"):
         fail("leo-ai: the author must be represented by an H3 following the H2 subtitle.")
-    if headings.headings[3]["level"] != 3 or "Independent Researcher, Brno, Czech Republic" not in headings.headings[3]["title"]:
-        fail("leo-ai: affiliation and secondary identifiers must share one H3 line.")
-    if headings.headings[4]["level"] != 3 or not headings.headings[4]["title"].startswith("October 30, 2026"):
-        fail("leo-ai: publication date must remain in the bibliographic H3 block.")
+    if '<p class="citation_affiliation">Independent Researcher, Brno, Czech Republic</p>' not in page_html:
+        fail("leo-ai: affiliation must be a separate paragraph below the author heading.")
+    if '<p class="author-identifiers">' not in page_html or "0009-0004-0050-0264" not in page_html:
+        fail("leo-ai: ORCID and secondary identifiers must be a separate paragraph, not a peer heading.")
+    if '<p class="citation_publication_date"><time datetime="2026-10-30">October 30, 2026</time></p>' not in page_html:
+        fail("leo-ai: publication date must be a separate bibliographic paragraph.")
+    if (
+        '<h3 class="citation_affiliation">' in page_html
+        or '<h3 class="citation_publication_date">' in page_html
+    ):
+        fail("leo-ai: affiliation and publication date must not be represented as peer H3 headings.")
     if 'class="citation_pdf_url"' not in page_html or 'type="text/html">HTML</a>' not in page_html:
         fail("leo-ai: PDF and HTML links must be present in the source-link row.")
     if 'href="mailto:' in page_html:
