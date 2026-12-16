@@ -129,7 +129,9 @@ jobs:
             "analyses/gemini-pro-latest.html"
             "analyses/leo-ai.html"
             "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html"
-            "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf"
+            "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf",
+            "pdf-editions.json",
+            "sources/pdf/Mistral-DIO-ODI-Applied-to-Itself-abstract-edition.pdf"
             "analyses/lumo.html"
             "analyses/mistral.html"
             "analyses/qwen.html"
@@ -140,6 +142,16 @@ jobs:
             "llms.txt"
           )
           for path in "${paths[@]}"; do
+            curl --fail --location --silent --show-error --retry 5 --retry-delay 3 --retry-all-errors --output /dev/null "${SITE_URL}${path}"
+          done
+          curl --fail --location --silent --show-error "${SITE_URL}pdf-editions.json" | python3 -c '
+          import json, sys
+          manifest = json.load(sys.stdin)
+          editions = manifest.get("editions", [])
+          assert len(editions) == 9, "Expected nine published Abstract PDF editions."
+          for edition in editions:
+              print(edition["abstract_edition_pdf"])
+          ' | while IFS= read -r path; do
             curl --fail --location --silent --show-error --retry 5 --retry-delay 3 --retry-all-errors --output /dev/null "${SITE_URL}${path}"
           done
           curl --fail --location --silent --show-error "${SITE_URL}resolved-artifact-metadata.json" | python3 -c '
