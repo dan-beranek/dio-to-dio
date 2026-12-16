@@ -33,7 +33,8 @@ jobs:
       - name: Install Pandoc
         run: |
           sudo apt-get update
-          sudo apt-get install --yes pandoc poppler-utils
+          sudo apt-get install --yes pandoc poppler-utils fonts-dejavu-core
+          python3 -m pip install --user pypdf reportlab
       - name: Build static website
         run: python3 scripts/build.py
       - name: Upload Pages artifact
