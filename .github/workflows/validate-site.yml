@@ -23,7 +23,7 @@ on:
       - ".github/workflows/**"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-and-validate:
@@ -37,7 +37,22 @@ jobs:
           sudo apt-get install --yes pandoc
       - name: Compile the Python builder
         run: python3 -m py_compile scripts/build.py
-      - name: Generate and validate the static website
+      - name: Generate and validate the Leo AI scholarly HTML pilot
+        run: python3 scripts/build.py --sync-leo-html
+      - name: Rebuild and verify tracked HTML reproducibility
         run: python3 scripts/build.py
       - name: Check patch whitespace
         run: git diff --check
+      - name: Commit generated Leo AI HTML source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html
+          if git diff --cached --quiet; then
+            echo "Tracked Leo AI HTML source is already current."
+            exit 0
+          fi
+          git commit -m "Add generated Leo AI scholarly HTML pilot"
+          git push origin "HEAD:${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
