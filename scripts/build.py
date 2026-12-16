@@ -1469,7 +1469,7 @@ def scholarly_report_page(
     <section class="report-rendered shell">
       <div class="report-rendered-heading">
         <p class="eyebrow">Original report</p>
-        <p>The report below is rendered from the unchanged Markdown source. The original PDF and Markdown files are available above.</p>
+        <p>The report is rendered from the unchanged Markdown source. The original PDF and Markdown files are available above.</p>
       </div>
       <article class="report-body">{report_body_html}</article>
     </section>
