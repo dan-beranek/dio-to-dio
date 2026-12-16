@@ -76,7 +76,7 @@
       "generate_abstract_pdf_edition": true,
       "abstract_provenance": "The abstract was supplied by the project author on 16 December 2026 and attributed to Gemini Deep Research. The text is reproduced verbatim (177 words). The exact generation date, prompt, and model/deployment version were not included with the supplied response.",
       "publication_note_label": "Publication note",
-      "publication_note": "A Gemini Deep Research-authored Abstract supplied by the project author was added to this Markdown source after the original report was completed. The original structured Executive Summary, including its subordinate sections and diagram, is retained in full. The report body remains unchanged. The original PDF is preserved unchanged; the Abstract appears in the separately identified PDF edition.",
+      "publication_note": "A Gemini Deep Research-authored Abstract supplied by the project author was added to this Markdown source after the original report was completed. The original structured Executive Summary, including its subordinate sections and diagram, is retained in full. The report body remains unchanged. The original PDF is preserved unchanged and does not contain this later Abstract; the Abstract is included in the separately identified PDF edition.",
       "citation_publication_date": "2026/10/30"
     },
     {
