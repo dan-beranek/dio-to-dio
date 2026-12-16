@@ -1302,6 +1302,18 @@ def extract_opening_paper_material(
     candidate = matches[candidate_index]
     preamble = html_fragment[:candidate.start()]
     candidate_end, nested_headings = section_end(candidate_index)
+    abstract_report_body_start = candidate_end
+    if candidate_title == "abstract":
+        marker = re.search(
+            r"<!--\\s*abstract:end\\s*-->",
+            html_fragment[candidate.end():candidate_end],
+            re.IGNORECASE
+        )
+        if marker:
+            marker_start = candidate.end() + marker.start()
+            marker_end = candidate.end() + marker.end()
+            candidate_end = marker_start
+            abstract_report_body_start = marker_end
 
     if candidate_title == "abstract":
         abstract_content = html_fragment[candidate.start():candidate_end]
@@ -1344,7 +1356,7 @@ def extract_opening_paper_material(
                 )
                 return preamble, combined, html_fragment[executive_end:], "combined"
 
-        return preamble, abstract_content, html_fragment[candidate_end:], "abstract"
+        return preamble, abstract_content, html_fragment[abstract_report_body_start:], "abstract"
 
     if candidate_title == "executive summary" and nested_headings:
         summary = html_fragment[candidate.start():candidate_end]
