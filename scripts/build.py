@@ -34,6 +34,292 @@ def sha256(path: Path) -> str:
 
 
 
+def extract_abstract_source(markdown_path: Path) -> tuple[str, str]:
+    """Return a verbatim Abstract or flat Executive Summary section from Markdown."""
+    source = markdown_path.read_text(encoding="utf-8")
+    source = re.sub(r"\A---\r?\n[\s\S]*?\r?\n---\s*", "", source, count=1)
+    lines = source.splitlines()
+    heading_pattern = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
+    matches = []
+    for index, line in enumerate(lines):
+        match = heading_pattern.match(line)
+        if match:
+            title = re.sub(r"^\d+(?:\.\d+)*(?:[.)])?\s+", "", match.group(2)).strip().casefold()
+            if title in {"abstract", "executive summary"}:
+                matches.append((index, len(match.group(1)), title, match.group(2)))
+
+    if not matches:
+        fail(f"{markdown_path.name}: no Abstract or Executive Summary heading is available for the PDF edition.")
+    start_index, level, title, source_heading = matches[0]
+    end_index = len(lines)
+    marker_index = next(
+        (
+            index for index in range(start_index + 1, len(lines))
+            if "<!-- abstract:end -->" in lines[index]
+        ),
+        None
+    )
+    nested = False
+    if marker_index is not None:
+        end_index = marker_index
+    else:
+        for index in range(start_index + 1, len(lines)):
+            match = heading_pattern.match(lines[index])
+            if not match:
+                continue
+            heading_level = len(match.group(1))
+            if heading_level <= level:
+                end_index = index
+                break
+            nested = True
+
+    if nested:
+        fail(
+            f"{markdown_path.name}: the source summary is structurally nested; "
+            "a separate model-authored Abstract is required before generating a PDF edition."
+        )
+
+    body = "\n".join(lines[start_index + 1:end_index]).strip()
+    if not body:
+        fail(f"{markdown_path.name}: the Abstract/Executive Summary section is empty.")
+    if any(
+        line.lstrip().startswith(("|", "![", chr(96) * 3, "~~~"))
+        for line in body.splitlines()
+    ):
+        fail(
+            f"{markdown_path.name}: the summary contains a table, image, or code block "
+            "that requires a dedicated PDF abstraction."
+        )
+    return body, title
+
+
+def markdown_inline_to_reportlab(value: str) -> str:
+    """Convert the small inline-Markdown subset used by report abstracts to ReportLab markup."""
+    value = html.escape(value.strip(), quote=False)
+    value = re.sub(
+        r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
+        r'<link href="\2" color="#355da8">\1</link>',
+        value
+    )
+    value = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", value)
+    value = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<i>\1</i>", value)
+    return value
+
+
+def create_abstract_pdf_edition(record: dict, markdown_path: Path, original_pdf_path: Path, output_dir: Path) -> dict:
+    """Prepend a clearly identified Abstract sheet and retain the original PDF as the report body."""
+    try:
+        from io import BytesIO
+        from pypdf import PdfReader, PdfWriter
+        from reportlab.lib import colors
+        from reportlab.lib.enums import TA_LEFT
+        from reportlab.lib.pagesizes import A4
+        from reportlab.lib.styles import ParagraphStyle
+        from reportlab.lib.units import mm
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.ttfonts import TTFont
+        from reportlab.platypus import Paragraph, SimpleDocTemplate
+    except ImportError as exc:
+        fail(f"PDF abstract editions require pypdf and reportlab: {exc}")
+
+    from reportlab.platypus import Spacer
+
+    abstract_text, source_heading = extract_abstract_source(markdown_path)
+    original_sha256 = sha256(original_pdf_path)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    target_path = output_dir / f"{Path(record['pdf']).stem}-abstract-edition.pdf"
+
+    font_root = Path("/usr/share/fonts/truetype/dejavu")
+    regular_font = font_root / "DejaVuSans.ttf"
+    bold_font = font_root / "DejaVuSans-Bold.ttf"
+    mono_font = font_root / "DejaVuSansMono.ttf"
+    if not regular_font.is_file() or not bold_font.is_file() or not mono_font.is_file():
+        fail("PDF abstract editions require DejaVu Sans fonts (install fonts-dejavu-core).")
+    if "DIOBody" not in pdfmetrics.getRegisteredFontNames():
+        pdfmetrics.registerFont(TTFont("DIOBody", str(regular_font)))
+        pdfmetrics.registerFont(TTFont("DIOBodyBold", str(bold_font)))
+        pdfmetrics.registerFont(TTFont("DIOCode", str(mono_font)))
+        pdfmetrics.registerFontFamily(
+            "DIOBody",
+            normal="DIOBody",
+            bold="DIOBodyBold",
+            italic="DIOBody",
+            boldItalic="DIOBodyBold"
+        )
+
+    styles = {
+        "eyebrow": ParagraphStyle(
+            "DIOEyebrow", fontName="DIOBodyBold", fontSize=8, leading=11,
+            textColor=colors.HexColor("#53617a"), spaceAfter=8
+        ),
+        "title": ParagraphStyle(
+            "DIOTitle", fontName="DIOBodyBold", fontSize=21, leading=27,
+            textColor=colors.HexColor("#080b12"), spaceAfter=10
+        ),
+        "author": ParagraphStyle(
+            "DIOAuthor", fontName="DIOBody", fontSize=10, leading=14,
+            textColor=colors.HexColor("#4e5868"), spaceAfter=20
+        ),
+        "heading": ParagraphStyle(
+            "DIOAbstractHeading", fontName="DIOBodyBold", fontSize=15,
+            leading=20, textColor=colors.HexColor("#080b12"), spaceBefore=2,
+            spaceAfter=12, keepWithNext=True
+        ),
+        "body": ParagraphStyle(
+            "DIOAbstractBody", fontName="DIOBody", fontSize=10.4,
+            leading=15.4, textColor=colors.HexColor("#151a24"),
+            alignment=TA_LEFT, spaceAfter=9, allowWidows=0, allowOrphans=0
+        ),
+        "bullet": ParagraphStyle(
+            "DIOAbstractBullet", fontName="DIOBody", fontSize=10.4,
+            leading=15.4, textColor=colors.HexColor("#151a24"),
+            leftIndent=16, firstLineIndent=-10, spaceAfter=6
+        ),
+        "note_heading": ParagraphStyle(
+            "DIONoteHeading", fontName="DIOBodyBold", fontSize=8,
+            leading=11, textColor=colors.HexColor("#53617a"),
+            spaceBefore=14, spaceAfter=4
+        ),
+        "note": ParagraphStyle(
+            "DIONote", fontName="DIOBody", fontSize=8, leading=11.5,
+            textColor=colors.HexColor("#596273"), spaceAfter=5
+        )
+    }
+
+    story = [
+        Paragraph(html.escape(record["model"].upper()) + " · RESEARCH REPORT", styles["eyebrow"]),
+        Paragraph(html.escape(record["title"]), styles["title"]),
+        Paragraph("Daniel Beránek", styles["author"]),
+        Paragraph("Abstract", styles["heading"])
+    ]
+
+    paragraph_lines = []
+
+    def flush_paragraph() -> None:
+        if paragraph_lines:
+            joined = " ".join(line.strip() for line in paragraph_lines)
+            if joined:
+                story.append(Paragraph(markdown_inline_to_reportlab(joined), styles["body"]))
+            paragraph_lines.clear()
+
+    for line in abstract_text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped in {"---", "***", "___"}:
+            flush_paragraph()
+            continue
+        if stripped.startswith(("~~~", "|", "![", "<")) or stripped.startswith(chr(96) * 3):
+            fail(f"{markdown_path.name}: unsupported block in Abstract PDF edition: {stripped[:60]!r}")
+        bullet = re.match(r"^[-*+]\s+(.*)$", stripped)
+        numbered = re.match(r"^(\d+[.)])\s+(.*)$", stripped)
+        if bullet or numbered:
+            flush_paragraph()
+            content = bullet.group(1) if bullet else numbered.group(2)
+            bullet_text = "•" if bullet else numbered.group(1)
+            story.append(Paragraph(markdown_inline_to_reportlab(content), styles["bullet"], bulletText=bullet_text))
+            continue
+        paragraph_lines.append(stripped)
+    flush_paragraph()
+
+    if len(story) <= 4:
+        fail(f"{markdown_path.name}: no readable abstract paragraphs could be rendered.")
+
+    if source_heading == "executive summary":
+        provenance_note = (
+            "Source: the report's original Executive Summary, reused verbatim and presented "
+            "as Abstract for this publication edition. The original Executive Summary remains "
+            "in the separately preserved original report PDF."
+        )
+    else:
+        provenance = record.get("abstract_provenance", "").strip()
+        provenance_note = (
+            "Source: a separate post-generation Abstract added to the Markdown source. "
+            + (provenance if provenance else "The Abstract is part of the report's original source.")
+        )
+    publication_note = (
+        "This PDF edition adds the Abstract as front matter. The original report PDF follows "
+        "after the Abstract page(s) and is also available as a separate download. The original "
+        "source PDF file is not modified."
+    )
+    story.extend([
+        Paragraph("Abstract provenance", styles["note_heading"]),
+        Paragraph(markdown_inline_to_reportlab(provenance_note), styles["note"]),
+        Paragraph(markdown_inline_to_reportlab(publication_note), styles["note"])
+    ])
+
+    abstract_buffer = BytesIO()
+    doc = SimpleDocTemplate(
+        abstract_buffer, pagesize=A4,
+        rightMargin=25 * mm, leftMargin=25 * mm,
+        topMargin=25 * mm, bottomMargin=27 * mm,
+        title=record["title"] + " — Abstract edition",
+        author="Daniel Beránek",
+        subject="Abstract front matter followed by the original report PDF"
+    )
+
+    def draw_page(canvas, document) -> None:
+        width, height = A4
+        canvas.saveState()
+        canvas.setFillColor(colors.HexColor("#080b12"))
+        canvas.rect(0, height - 14 * mm, width, 14 * mm, stroke=0, fill=1)
+        canvas.setFillColor(colors.white)
+        canvas.setFont("DIOBodyBold", 8)
+        canvas.drawString(25 * mm, height - 9 * mm, "DIO TO DIO")
+        canvas.setFont("DIOBody", 7)
+        canvas.drawRightString(width - 25 * mm, height - 9 * mm, "ABSTRACT EDITION")
+        canvas.setStrokeColor(colors.HexColor("#8eabff"))
+        canvas.setLineWidth(0.7)
+        canvas.line(25 * mm, 18 * mm, width - 25 * mm, 18 * mm)
+        canvas.setFillColor(colors.HexColor("#697386"))
+        canvas.setFont("DIOBody", 7)
+        canvas.drawString(25 * mm, 10 * mm, "16 December 2026 · Original report PDF follows")
+        canvas.drawRightString(width - 25 * mm, 10 * mm, f"Page {document.page}")
+        canvas.restoreState()
+
+    doc.build(story, onFirstPage=draw_page, onLaterPages=draw_page)
+    abstract_buffer.seek(0)
+    abstract_reader = PdfReader(abstract_buffer, strict=False)
+    original_reader = PdfReader(str(original_pdf_path), strict=False)
+    if not abstract_reader.pages or not original_reader.pages:
+        fail(f"{record['id']}: cannot create an Abstract edition from an empty PDF.")
+    abstract_page_count = len(abstract_reader.pages)
+    original_page_count = len(original_reader.pages)
+
+    writer = PdfWriter()
+    writer.append(abstract_reader)
+    writer.append(str(original_pdf_path))
+    writer.add_metadata({
+        "/Title": record["title"] + " — Abstract edition",
+        "/Author": "Daniel Beránek",
+        "/Subject": "Adds a separately identified Abstract before the original report PDF.",
+        "/Keywords": "DIO; ODI; Abstract edition; original report preserved"
+    })
+    with target_path.open("wb") as handle:
+        writer.write(handle)
+
+    edition_reader = PdfReader(str(target_path), strict=False)
+    if len(edition_reader.pages) != abstract_page_count + original_page_count:
+        fail(f"{record['id']}: Abstract edition page count does not match the inserted front matter plus original PDF.")
+    first_page_text = edition_reader.pages[0].extract_text() or ""
+    if "Abstract" not in first_page_text or "DIO TO DIO" not in first_page_text:
+        fail(f"{record['id']}: generated Abstract edition has missing first-page text.")
+    if sha256(original_pdf_path) != original_sha256:
+        fail(f"{record['id']}: original PDF changed while generating its Abstract edition.")
+
+    return {
+        "record_id": record["id"],
+        "model": record["model"],
+        "original_pdf": "sources/pdf/" + Path(record["pdf"]).name,
+        "abstract_edition_pdf": "sources/pdf/" + target_path.name,
+        "original_pdf_sha256": original_sha256,
+        "abstract_edition_pdf_sha256": sha256(target_path),
+        "abstract_source_heading": source_heading,
+        "abstract_page_count": abstract_page_count,
+        "original_page_count": original_page_count,
+        "edition_page_count": len(edition_reader.pages),
+        "note": "The original PDF file remains separately available and is not modified."
+    }
+
+
 CHUNK_ORDER = [
     "C0_identity_invariant",
     "C1_reconstruction_environments",
@@ -558,9 +844,21 @@ def distribution_records(records: list, site_url: str, integrity_records: list) 
         integrity = hashes[record["id"]]
         items = [
             ("markdown", "Markdown", "sources/markdown/" + Path(record["markdown"]).name, "text/markdown", "https://www.iana.org/assignments/media-types/text/markdown", integrity["markdown_sha256"]),
-            ("pdf", "PDF", "sources/pdf/" + Path(record["pdf"]).name, "application/pdf", "https://www.iana.org/assignments/media-types/application/pdf", integrity["pdf_sha256"]),
+            ("pdf", "Original PDF", "sources/pdf/" + Path(record["pdf"]).name, "application/pdf", "https://www.iana.org/assignments/media-types/application/pdf", integrity["pdf_sha256"]),
             ("html", "HTML", record["html"], "text/html", "https://www.iana.org/assignments/media-types/text/html", None)
         ]
+        if record.get("generate_abstract_pdf_edition"):
+            items.insert(
+                2,
+                (
+                    "pdf-abstract-edition",
+                    "PDF edition with Abstract",
+                    "sources/pdf/" + Path(record["pdf"]).stem + "-abstract-edition.pdf",
+                    "application/pdf",
+                    "https://www.iana.org/assignments/media-types/application/pdf",
+                    None
+                )
+            )
         for key, label, path, media_type, media_type_uri, digest in items:
             distributions.append({
                 "id": f"{record['id']}-{key}",
@@ -852,12 +1150,19 @@ def card(record: dict, index: int, total: int) -> str:
     snapshot = html.escape(record["observation_snapshot"])
     href = html.escape(record["html"], quote=True)
     md_href = html.escape(f"sources/markdown/{Path(record['markdown']).name}", quote=True)
-    pdf_href = html.escape(f"sources/pdf/{Path(record['pdf']).name}", quote=True)
+    if record.get("generate_abstract_pdf_edition"):
+        pdf_href = html.escape(
+            f"sources/pdf/{Path(record['pdf']).stem}-abstract-edition.pdf", quote=True
+        )
+        pdf_label = "PDF edition · Abstract"
+    else:
+        pdf_href = html.escape(f"sources/pdf/{Path(record['pdf']).name}", quote=True)
+        pdf_label = "PDF"
     return f'''<article class="analysis-card">
   <div class="analysis-card-meta"><span>{index:02d} / {total:02d}</span><span>{model}</span><time>{snapshot}</time></div>
   <h3><a href="{href}">{title}</a></h3>
   <p>{description}</p>
-  <div class="analysis-card-links"><a href="{md_href}">Markdown</a><a href="{pdf_href}">PDF</a><a href="{href}">HTML</a></div>
+  <div class="analysis-card-links"><a href="{md_href}">Markdown</a><a href="{pdf_href}">{pdf_label}</a><a href="{href}">HTML</a></div>
 </article>'''
 
 EXTERNAL_RESOURCES = [
@@ -923,12 +1228,12 @@ def extract_opening_paper_material(
     abstract_override: list[str] | None = None,
     report_id: str = "report",
 ) -> tuple[str, str, str, str]:
-    """Promote source summary material or an explicit page-level abstract override.
+    """Promote an Abstract and, when present immediately after it, a structured Executive Summary.
 
-    A plain, single-level Executive Summary is presented as Abstract. A structured
-    Executive Summary with its own subheadings retains its original label. When no
-    source summary exists, an optional metadata override may supply the web-only
-    abstract without modifying the source Markdown or original PDF.
+    A plain, single-level Executive Summary is presented as Abstract without rewriting
+    its prose. A structured Executive Summary retains its label. If an explicit Abstract
+    precedes a structured Executive Summary, both are kept together in the paper-content
+    opening, before catalogue metadata.
     """
     heading_pattern = re.compile(
         r"<h([1-6])\b([^>]*)>(.*?)</h\1\s*>", re.IGNORECASE | re.DOTALL
@@ -938,6 +1243,21 @@ def extract_opening_paper_material(
     def heading_text(value: str) -> str:
         value = re.sub(r"<[^>]+>", " ", value)
         return " ".join(html.unescape(value).split())
+
+    def normalized_heading(match, title: str, heading_id: str) -> str:
+        return f'<h2 id="{heading_id}">{html.escape(title)}</h2>'
+
+    def section_end(index: int) -> tuple[int, bool]:
+        level = int(matches[index].group(1))
+        end = len(html_fragment)
+        nested = False
+        for later in matches[index + 1:]:
+            later_level = int(later.group(1))
+            if later_level <= level:
+                end = later.start()
+                break
+            nested = True
+        return end, nested
 
     candidate_index = None
     candidate_title = ""
@@ -980,41 +1300,84 @@ def extract_opening_paper_material(
         fail(f"{report_id}: do not combine html_abstract_override with a source Abstract/Executive Summary.")
 
     candidate = matches[candidate_index]
-    level = int(candidate.group(1))
-    end = len(html_fragment)
-    nested_headings = False
-    for later in matches[candidate_index + 1:]:
-        later_level = int(later.group(1))
-        if later_level <= level:
-            end = later.start()
-            break
-        nested_headings = True
-
-    summary_kind = (
-        "executive-summary"
-        if candidate_title == "executive summary" and nested_headings
-        else "abstract"
-    )
     preamble = html_fragment[:candidate.start()]
-    summary = html_fragment[candidate.start():end]
-    report_body = html_fragment[end:]
+    candidate_end, nested_headings = section_end(candidate_index)
+    abstract_report_body_start = candidate_end
+    if candidate_title == "abstract":
+        marker = re.search(
+            r"<!--\s*abstract:end\s*-->",
+            html_fragment[candidate.end():candidate_end],
+            re.IGNORECASE
+        )
+        if marker:
+            marker_start = candidate.end() + marker.start()
+            marker_end = candidate.end() + marker.end()
+            candidate_end = marker_start
+            abstract_report_body_start = marker_end
 
-    attrs = candidate.group(2)
-    if summary_kind == "abstract":
-        attrs = re.sub(r"\s+id\s*=\s*(['\"]).*?\1", "", attrs, flags=re.IGNORECASE)
-        attrs = re.sub(r"\s+class\s*=\s*(['\"]).*?\1", "", attrs, flags=re.IGNORECASE)
-        new_heading = '<h2 id="abstract-heading">Abstract</h2>'
-    else:
-        attrs = re.sub(r"\s+id\s*=\s*(['\"]).*?\1", "", attrs, flags=re.IGNORECASE)
-        attrs += ' id="executive-summary-heading"'
-        new_heading = f'<h{level}{attrs}>{candidate.group(3)}</h{level}>'
+    if candidate_title == "abstract":
+        abstract_content = html_fragment[candidate.start():candidate_end]
+        abstract_content = abstract_content.replace(
+            candidate.group(0),
+            normalized_heading(candidate, "Abstract", "abstract-heading"),
+            1
+        )
+        next_index = candidate_index + 1
+        while next_index < len(matches) and matches[next_index].start() < candidate_end:
+            next_index += 1
 
-    summary = summary.replace(candidate.group(0), new_heading, 1)
-    return preamble, summary, report_body, summary_kind
+        if next_index < len(matches):
+            next_title = re.sub(
+                r"^\d+(?:\.\d+)*(?:[.)])?\s+",
+                "",
+                heading_text(matches[next_index].group(3))
+            ).strip().casefold()
+            if next_title == "executive summary":
+                executive = matches[next_index]
+                executive_end, executive_nested = section_end(next_index)
+                executive_content = html_fragment[executive.start():executive_end]
+                executive_content = executive_content.replace(
+                    executive.group(0),
+                    normalized_heading(
+                        executive, "Executive Summary", "executive-summary-heading"
+                    ),
+                    1
+                )
+                combined = (
+                    '<section class="report-abstract" aria-labelledby="abstract-heading" '
+                    'data-summary-kind="abstract">'
+                    + abstract_content
+                    + '</section>'
+                    + '<section class="report-executive-summary" '
+                    'aria-labelledby="executive-summary-heading" '
+                    'data-summary-kind="executive-summary">'
+                    + executive_content
+                    + '</section>'
+                )
+                return preamble, combined, html_fragment[executive_end:], "combined"
+
+        return preamble, abstract_content, html_fragment[abstract_report_body_start:], "abstract"
+
+    if candidate_title == "executive summary" and nested_headings:
+        summary = html_fragment[candidate.start():candidate_end]
+        summary = summary.replace(
+            candidate.group(0),
+            normalized_heading(candidate, "Executive Summary", "executive-summary-heading"),
+            1
+        )
+        return preamble, summary, html_fragment[candidate_end:], "executive-summary"
+
+    summary = html_fragment[candidate.start():candidate_end]
+    summary = summary.replace(
+        candidate.group(0),
+        normalized_heading(candidate, "Abstract", "abstract-heading"),
+        1
+    )
+    return preamble, summary, html_fragment[candidate_end:], "abstract"
 
 
 def report_opening_markup(preamble: str, summary: str, summary_kind: str) -> str:
-    """Render source front matter and its opening summary as paper-content layer."""
+    """Render source front matter and opening summary blocks as paper content."""
     if not preamble.strip() and not summary.strip():
         return ""
 
@@ -1025,16 +1388,19 @@ def report_opening_markup(preamble: str, summary: str, summary_kind: str) -> str
         )
 
     if summary.strip():
-        if summary_kind == "abstract":
-            summary_class = "report-abstract"
-            heading_id = "abstract-heading"
+        if summary_kind == "combined":
+            opening_parts.append(summary)
         else:
-            summary_class = "report-executive-summary"
-            heading_id = "executive-summary-heading"
-        opening_parts.append(
-            f'<section class="{summary_class}" aria-labelledby="{heading_id}" '
-            f'data-summary-kind="{summary_kind}">{summary}</section>'
-        )
+            if summary_kind == "abstract":
+                summary_class = "report-abstract"
+                heading_id = "abstract-heading"
+            else:
+                summary_class = "report-executive-summary"
+                heading_id = "executive-summary-heading"
+            opening_parts.append(
+                f'<section class="{summary_class}" aria-labelledby="{heading_id}" '
+                f'data-summary-kind="{summary_kind}">{summary}</section>'
+            )
 
     return (
         '<section class="report-paper-opening shell" '
@@ -1045,7 +1411,7 @@ def report_opening_markup(preamble: str, summary: str, summary_kind: str) -> str
 
 
 def validate_report_layer_order(page_html: str, report_id: str) -> None:
-    """Verify that paper content and catalogue metadata remain separate layers."""
+    """Verify that Abstract/Executive Summary paper content precedes separate metadata."""
     opening_start = page_html.find('<section class="report-paper-opening shell"')
     abstract_start = page_html.find('<section class="report-abstract"')
     executive_summary_start = page_html.find('<section class="report-executive-summary"')
@@ -1072,19 +1438,57 @@ def validate_report_layer_order(page_html: str, report_id: str) -> None:
         fail(f"{report_id}: opening paper content must precede the catalogue record.")
     if opening_start >= 0 and 'data-document-layer="paper-content"' not in page_html[opening_start:catalogue_start]:
         fail(f"{report_id}: opening paper-content layer marker is missing.")
-    if abstract_start >= 0 and executive_summary_start >= 0:
-        fail(f"{report_id}: page cannot contain both Abstract and Executive Summary opening blocks.")
+    if abstract_start >= 0 and executive_summary_start >= 0 and abstract_start > executive_summary_start:
+        fail(f"{report_id}: Abstract must precede the Executive Summary.")
     for label, position in (
         ("Abstract", abstract_start),
         ("Executive Summary", executive_summary_start),
     ):
         if position >= 0 and position > catalogue_start:
             fail(f"{report_id}: {label} must precede the catalogue record.")
+        if position >= 0 and (opening_start < 0 or position < opening_start or position > catalogue_start):
+            fail(f"{report_id}: {label} must be inside the paper-content opening.")
     if abstract_start >= 0:
         abstract_end = page_html.find("</section>", abstract_start)
         abstract_markup = page_html[abstract_start:abstract_end]
         if '<h2 id="abstract-heading">Abstract</h2>' not in abstract_markup:
             fail(f"{report_id}: promoted abstract must have a semantic H2 named Abstract.")
+    if executive_summary_start >= 0:
+        executive_end = page_html.find("</section>", executive_summary_start)
+        executive_markup = page_html[executive_summary_start:executive_end]
+        if '<h2 id="executive-summary-heading">Executive Summary</h2>' not in executive_markup:
+            fail(f"{report_id}: retained Executive Summary must have a semantic H2.")
+
+
+def validate_scholar_citation_metadata(page_html: str, record: dict, site_url: str) -> None:
+    """Require the four core Google Scholar citation meta tags on every report page."""
+    citation_date = record.get("citation_publication_date", "").strip()
+    if not re.fullmatch(r"\d{4}/\d{2}(?:/\d{2})?", citation_date):
+        fail(f"{record['id']}: citation_publication_date must be YYYY/MM or YYYY/MM/DD.")
+    pdf_name = (
+        Path(record["pdf"]).stem + "-abstract-edition.pdf"
+        if record.get("generate_abstract_pdf_edition")
+        else Path(record["pdf"]).name
+    )
+    expected = {
+        "citation_title": record["title"],
+        "citation_author": "Daniel Beránek",
+        "citation_publication_date": citation_date,
+        "citation_pdf_url": urljoin(site_url, "sources/pdf/" + pdf_name)
+    }
+    meta_tags = re.findall(r"<meta\b[^>]*>", page_html, re.IGNORECASE)
+    for name, value in expected.items():
+        found = []
+        for tag in meta_tags:
+            name_match = re.search(r"""\bname=["']([^"']+)["']""", tag, re.IGNORECASE)
+            content_match = re.search(r"""\bcontent=["']([^"']+)["']""", tag, re.IGNORECASE)
+            if name_match and content_match and name_match.group(1).casefold() == name.casefold():
+                found.append(html.unescape(content_match.group(1)))
+        if found != [value]:
+            fail(
+                f"{record['id']}: expected exactly one {name} meta tag with "
+                f"value {value!r}; found {found!r}."
+            )
 
 
 def report_page(record: dict, index: int, total: int, html_fragment: str, site_url: str, structured_data: dict, integrity_records: list, all_records: list, keyword_profiles: dict, registry_version: str, manifest_url: str) -> str:
@@ -1117,6 +1521,20 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
         )
     )
     page_url = urljoin(site_url, record["html"])
+    citation_date = record.get("citation_publication_date", "").strip()
+    if not re.fullmatch(r"\d{4}/\d{2}(?:/\d{2})?", citation_date):
+        fail(f"{record['id']}: citation_publication_date must be YYYY/MM or YYYY/MM/DD.")
+    citation_pdf_name = (
+        Path(record["pdf"]).stem + "-abstract-edition.pdf"
+        if record.get("generate_abstract_pdf_edition")
+        else Path(record["pdf"]).name
+    )
+    citation_pdf_url = html.escape(
+        urljoin(site_url, "sources/pdf/" + citation_pdf_name), quote=True
+    )
+    citation_author = html.escape(
+        structured_data.get("person", {}).get("name", "Daniel Beránek")
+    )
     preamble_html, summary_html, report_body_html, summary_kind = (
         extract_opening_paper_material(
             html_fragment, record.get("html_abstract_override"), record["id"]
@@ -1138,7 +1556,20 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
             current_record=record, keyword_profiles=keyword_profiles
         )
     )
-    pdf_link = html.escape(f"../sources/pdf/{Path(record['pdf']).name}", quote=True)
+    if record.get("generate_abstract_pdf_edition"):
+        pdf_link = html.escape(
+            f"../sources/pdf/{Path(record['pdf']).stem}-abstract-edition.pdf", quote=True
+        )
+        original_pdf_link = html.escape(
+            f"../sources/pdf/{Path(record['pdf']).name}", quote=True
+        )
+        pdf_links_markup = (
+            f'<a href="{pdf_link}">PDF edition · Abstract</a>'
+            f'<a href="{original_pdf_link}">Original PDF</a>'
+        )
+    else:
+        pdf_link = html.escape(f"../sources/pdf/{Path(record['pdf']).name}", quote=True)
+        pdf_links_markup = f'<a href="{pdf_link}">PDF</a>'
     md_link = html.escape(f"../sources/markdown/{Path(record['markdown']).name}", quote=True)
     return f'''<!doctype html>
 <html lang="en">
@@ -1147,6 +1578,10 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="description" content="{meta_description}">
+  <meta name="citation_title" content="{title}">
+  <meta name="citation_author" content="{citation_author}">
+  <meta name="citation_publication_date" content="{citation_date}">
+  <meta name="citation_pdf_url" content="{citation_pdf_url}">
   <meta name="keywords" content="{html.escape(", ".join(page_profile["keywords"]), quote=True)}">
   <meta name="dio-odi:keyword-profile" content="{html.escape(page_profile["keyword_profile_id"], quote=True)}">
   <meta name="dio-odi:keyword-registry-version" content="{html.escape(registry_version, quote=True)}">
@@ -1181,7 +1616,7 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
       <p class="eyebrow">Author-led research report · {index:02d} / {total:02d}</p>
       <h1>{model}</h1>
       <p class="report-title-meta">{title}</p>
-      <div class="report-source-links"><a href="{md_link}">Markdown</a><a href="{pdf_link}">PDF</a><a href="../{html.escape(record["html"], quote=True)}">HTML</a></div>
+      <div class="report-source-links"><a href="{md_link}">Markdown</a>{pdf_links_markup}<a href="../{html.escape(record["html"], quote=True)}">HTML</a></div>
     </section>
     {opening_markup}
     <section class="report-description report-catalogue-record shell" aria-labelledby="catalogue-record-label" data-document-layer="catalogue-metadata">
@@ -1465,11 +1900,9 @@ def scholarly_report_page(
       <h1 class="citation_title" id="paper-title">{title}</h1>
       <h2 class="citation_subtitle">Author-Led Research Using {model}</h2>
       <h3 class="citation_author">{author}</h3>
-      <h3 class="citation_affiliation">
-        {affiliation}
-        <span class="author-identifiers">· ORCID: <a href="https://orcid.org/0009-0004-0050-0264" rel="me" target="_blank">0009-0004-0050-0264</a> · <span class="author-email">{author_email}</span></span>
-      </h3>
-      <h3 class="citation_publication_date"><time datetime="{publication_iso}">{publication_display}</time></h3>
+      <p class="citation_affiliation">{affiliation}</p>
+      <p class="author-identifiers">· ORCID: <a href="https://orcid.org/0009-0004-0050-0264" rel="me" target="_blank">0009-0004-0050-0264</a> · <span class="author-email">{author_email}</span></p>
+      <p class="citation_publication_date"><time datetime="{publication_iso}">{publication_display}</time></p>
       <p class="eyebrow report-kind">Author-led research report · {index:02d} / {total:02d}</p>
       <div class="report-source-links">
         <a class="citation_pdf_url" href="{pdf_link}" type="application/pdf">PDF</a>
@@ -1542,10 +1975,17 @@ def validate_scholarly_pilot_page(page_html: str, record: dict, site_url: str, p
         fail("leo-ai: the model-context subtitle must be the semantic H2 immediately after the paper-title H1.")
     if headings.headings[2]["level"] != 3 or headings.headings[2]["title"] != project_metadata.get("publication_author", "Daniel Beránek"):
         fail("leo-ai: the author must be represented by an H3 following the H2 subtitle.")
-    if headings.headings[3]["level"] != 3 or "Independent Researcher, Brno, Czech Republic" not in headings.headings[3]["title"]:
-        fail("leo-ai: affiliation and secondary identifiers must share one H3 line.")
-    if headings.headings[4]["level"] != 3 or not headings.headings[4]["title"].startswith("October 30, 2026"):
-        fail("leo-ai: publication date must remain in the bibliographic H3 block.")
+    if '<p class="citation_affiliation">Independent Researcher, Brno, Czech Republic</p>' not in page_html:
+        fail("leo-ai: affiliation must be a separate paragraph below the author heading.")
+    if '<p class="author-identifiers">' not in page_html or "0009-0004-0050-0264" not in page_html:
+        fail("leo-ai: ORCID and secondary identifiers must be a separate paragraph, not a peer heading.")
+    if '<p class="citation_publication_date"><time datetime="2026-10-30">October 30, 2026</time></p>' not in page_html:
+        fail("leo-ai: publication date must be a separate bibliographic paragraph.")
+    if (
+        '<h3 class="citation_affiliation">' in page_html
+        or '<h3 class="citation_publication_date">' in page_html
+    ):
+        fail("leo-ai: affiliation and publication date must not be represented as peer H3 headings.")
     if 'class="citation_pdf_url"' not in page_html or 'type="text/html">HTML</a>' not in page_html:
         fail("leo-ai: PDF and HTML links must be present in the source-link row.")
     if 'href="mailto:' in page_html:
@@ -1679,6 +2119,26 @@ def main() -> None:
     shutil.copytree(source_pdf_dir, OUT / "sources" / "pdf")
     (OUT / "analyses").mkdir(parents=True)
 
+    pdf_edition_records = []
+    for record in records:
+        if record.get("generate_abstract_pdf_edition"):
+            pdf_edition_records.append(
+                create_abstract_pdf_edition(
+                    record,
+                    ROOT / safe_relative(record["markdown"]),
+                    ROOT / safe_relative(record["pdf"]),
+                    OUT / "sources" / "pdf"
+                )
+            )
+    (OUT / "pdf-editions.json").write_text(
+        json.dumps({
+            "edition_date": "2026-12-16",
+            "policy": "Each Abstract edition prepends a separately typeset Abstract sheet to the original report PDF. The original source PDF remains available as a separate file and is never overwritten.",
+            "editions": pdf_edition_records
+        }, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8"
+    )
+
     site_url = metadata.get("project", {}).get("site_url", "https://dan-beranek.github.io/dio-to-dio/")
     keyword_profiles, surface_manifest, registry_text, registry_snapshot_filename, registry_info = (
         load_page_surface_profiles(site_url, records)
@@ -1722,6 +2182,7 @@ def main() -> None:
             )
 
         validate_report_layer_order(page_html, record["id"])
+        validate_scholar_citation_metadata(page_html, record, site_url)
         output_path.write_text(page_html, encoding="utf-8")
 
         legacy_html = record.get("legacy_html")
@@ -1842,7 +2303,14 @@ def main() -> None:
         llms_lines.extend([
             f"### {record['model']}: {record['title']}",
             f"- Markdown: {urljoin(site_url, 'sources/markdown/' + Path(record['markdown']).name)}",
-            f"- PDF: {urljoin(site_url, 'sources/pdf/' + Path(record['pdf']).name)}",
+            *(
+                [
+                    f"- PDF edition with Abstract: {urljoin(site_url, 'sources/pdf/' + Path(record['pdf']).stem + '-abstract-edition.pdf')}",
+                    f"- Original PDF: {urljoin(site_url, 'sources/pdf/' + Path(record['pdf']).name)}"
+                ]
+                if record.get("generate_abstract_pdf_edition")
+                else [f"- PDF: {urljoin(site_url, 'sources/pdf/' + Path(record['pdf']).name)}"]
+            ),
             f"- HTML: {urljoin(site_url, record['html'])}",
             f"- Description: {record['description']}", ""
         ])

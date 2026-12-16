@@ -112,6 +112,10 @@ October 30, 2026\par
 - Main Discursive Web Hub: `https://danielberanek.cz/manifest-dio/`  
 - Zenodo Archival Corpus: Concept DOI [`10.5281/zenodo.23272897`](https://doi.org/10.5281/zenodo.23272897)  
 
+## Abstract
+
+This paper examines the extent to which Daniel Beránek’s Digital Identity Optimization (DIO) and Ontology of Digital Identity (ODI) ecosystem sustains referential identity continuity across heterogeneous web, archival, code, and machine-readable representations at an observed temporal snapshot. Employing a reflexive, machine-layer-first analytical sequence complemented by graph-theoretical modeling, the study evaluates the corpus across a four-level statement hierarchy to distinguish physical artifacts, architectural functions, local reconstruction consequences, and systemic significance. The investigation reveals that the ecosystem’s structural resilience relies on persistent semantic anchors—specifically SKOS concept URIs, an ORCID identifier, and Zenodo Concept DOIs—reconciled through a high-betweenness GitHub repository that bridges its academic Directed Acyclic Graph and discursive web star topology. Epistemic guardrails within the SKOS vocabulary prevent theory drift by structurally separating latent vulnerability properties from realized reconstruction failure modes. Observed weaknesses, including condensed secondary language manifestos, temporal publication lags, and uninspected Policy-as-Code execution contexts, remain locally contained without materially compromising system-level framework or authorial reconstructability. The scope of findings remains bounded by the collected corpus, leaving global web in-degree and external runtime enforcement rates indeterminate.
+
 ---
 
 ## 1. EXECUTIVE SUMMARY

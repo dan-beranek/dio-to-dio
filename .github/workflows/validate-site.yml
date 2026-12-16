@@ -41,13 +41,36 @@ jobs:
       - name: Install Pandoc
         run: |
           sudo apt-get update
-          sudo apt-get install --yes pandoc poppler-utils
+          sudo apt-get install --yes pandoc poppler-utils fonts-dejavu-core python3-venv
+          python3 -m venv "$RUNNER_TEMP/dio-to-dio-venv"
+          "$RUNNER_TEMP/dio-to-dio-venv/bin/pip" install pypdf reportlab
+          echo "$RUNNER_TEMP/dio-to-dio-venv/bin" >> "$GITHUB_PATH"
       - name: Compile the Python builder
         run: python3 -m py_compile scripts/build.py
       - name: Generate and validate the Leo AI scholarly HTML pilot
         run: python3 scripts/build.py --sync-leo-html
       - name: Rebuild and verify tracked HTML reproducibility
         run: python3 scripts/build.py
+      - name: Verify generated Abstract PDF editions
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from pypdf import PdfReader
+          from scripts.build import sha256
+          root = Path("site")
+          manifest = json.loads((root / "pdf-editions.json").read_text(encoding="utf-8"))
+          editions = manifest["editions"]
+          assert len(editions) == 9, f"Expected 9 Abstract editions, found {len(editions)}"
+          for item in editions:
+              original = root / item["original_pdf"]
+              edition = root / item["abstract_edition_pdf"]
+              assert original.is_file() and edition.is_file(), item["record_id"]
+              assert sha256(original) == item["original_pdf_sha256"], item["record_id"]
+              assert sha256(edition) == item["abstract_edition_pdf_sha256"], item["record_id"]
+              assert len(PdfReader(str(edition)).pages) == item["edition_page_count"], item["record_id"]
+          print(f"Verified {len(editions)} generated PDF editions; all original PDFs remain intact.")
+          PY
       - name: Check patch whitespace
         run: git diff --check
       - name: Commit generated Leo AI HTML source
