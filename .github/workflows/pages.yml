@@ -33,7 +33,7 @@ jobs:
       - name: Install Pandoc
         run: |
           sudo apt-get update
-          sudo apt-get install --yes pandoc
+          sudo apt-get install --yes pandoc poppler-utils
       - name: Build static website
         run: python3 scripts/build.py
       - name: Upload Pages artifact
