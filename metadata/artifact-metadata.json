@@ -9,7 +9,7 @@
     "status_required": "canonical-approved",
     "snapshot_path": "metadata/keyword-registry.snapshot.json",
     "registry_discovery": "https://vocab.danielberanek.cz/metadata/README.md",
-    "policy": "Resolve approved page-specific surface profiles from the canonical DIO/ODI registry. Accept canonical-approved compatible 2.x releases at or above 2.10.0; fall back to the committed 2.10.0 snapshot when the canonical source cannot be fetched. Stop on malformed or incompatible registry versions."
+    "policy": "Resolve approved page-specific surface profiles from the canonical DIO/ODI registry. Accept canonical-approved compatible 2.x releases at or above 2.10.0; fall back to the committed 2.13.6 snapshot when the canonical source cannot be fetched. Stop on malformed or incompatible registry versions."
   },
   "site": {
     "id": "https://dan-beranek.github.io/dio-to-dio/#website",
