@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the DIO to DIO static portfolio from unchanged Markdown/PDF sources."""
 from __future__ import annotations
-import hashlib, html, json, re, shutil, subprocess, sys, urllib.request
+import argparse, hashlib, html, json, re, shutil, subprocess, sys, urllib.request
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import quote, urljoin
@@ -474,6 +474,90 @@ class ReportHeadingCollector(HTMLParser):
             self.current = None
 
 
+def normalized_heading_title(inner_html: str) -> str:
+    plain = re.sub(r"<[^>]+>", " ", inner_html)
+    return " ".join(html.unescape(plain).split())
+
+
+def normalize_report_heading_levels(html_fragment: str) -> str:
+    """Normalize source heading conventions to one paper-level hierarchy.
+
+    The semantic publication header supplies the only H1. Main sections become
+    H2; numbered subsections become H3/H4/etc. Unnumbered headings retain their
+    depth relative to the source document's main-section level.
+    """
+    pattern = re.compile(r"<h([1-6])\\b([^>]*)>(.*?)</h\\1\\s*>", re.IGNORECASE | re.DOTALL)
+    matches = list(pattern.finditer(html_fragment))
+    if not matches:
+        return html_fragment
+
+    headings = [
+        {
+            "level": int(match.group(1)),
+            "attrs": match.group(2),
+            "inner": match.group(3),
+            "title": normalized_heading_title(match.group(3)),
+        }
+        for match in matches
+    ]
+    major_source_levels = []
+    for item in headings:
+        numbered = re.match(r"^(\\d+)[.)]?\\s+", item["title"])
+        if numbered:
+            major_source_levels.append(item["level"])
+
+    if major_source_levels:
+        counts = {level: major_source_levels.count(level) for level in set(major_source_levels)}
+        source_main_level = sorted(counts, key=lambda level: (-counts[level], level))[0]
+    else:
+        source_main_level = min(item["level"] for item in headings)
+
+    top_level_labels = {
+        "abstract",
+        "executive summary",
+        "executive summary and findings",
+        "introduction",
+        "conclusion",
+        "synthetic conclusion",
+        "references",
+        "references and primary sources",
+        "bibliography",
+        "works cited",
+        "source citations",
+        "sources",
+        "authorship and ai use",
+        "appendix",
+    }
+
+    def target_level(item: dict) -> int:
+        title = item["title"].strip()
+        folded = title.casefold()
+        if folded in top_level_labels or folded.startswith("appendix:"):
+            return 2
+        numbered = re.match(r"^(\\d+(?:\\.\\d+)*)(?:[.)])?\\s+", title)
+        if numbered:
+            depth = numbered.group(1).count(".") + 1
+            return min(6, 1 + depth)
+        relative = 2 + max(0, item["level"] - source_main_level)
+        return min(6, relative)
+
+    replacements = []
+    for match, item in zip(matches, headings):
+        level = target_level(item)
+        replacements.append((match.start(), match.end(), f'<h{level}{item["attrs"]}>{item["inner"]}</h{level}>'))
+
+    result = []
+    cursor = 0
+    for start, end, replacement in replacements:
+        result.append(html_fragment[cursor:start])
+        result.append(replacement)
+        cursor = end
+    result.append(html_fragment[cursor:])
+    return "".join(result)
+
+
+
+
 def report_toc_markup(html_fragment: str, page_url: str) -> str:
     """Build a nested, absolute-URL table of contents for one report page."""
     parser = ReportHeadingCollector()
@@ -885,9 +969,9 @@ def resource_menu(mobile: bool = False) -> str:
         </div>'''
 
 
-def report_header_navigation() -> str:
+def report_header_navigation(root_prefix: str = "../") -> str:
     desktop = f'''<nav class="primary-nav" aria-label="Report navigation">
-        <a href="../">All analyses</a>
+        <a href="{root_prefix}#analyses">All analyses</a>
         <a href="https://github.com/dan-beranek/dio-to-dio" target="_blank" rel="noopener noreferrer">Website repository (GitHub)</a>
         {resource_menu()}
       </nav>'''
@@ -895,7 +979,7 @@ def report_header_navigation() -> str:
         <summary class="mobile-menu-toggle" aria-label="Toggle navigation"><span class="menu-icon" aria-hidden="true"></span></summary>
         <div class="mobile-menu-panel">
           <nav aria-label="Mobile navigation">
-            <a href="../">All analyses</a>
+            <a href="{root_prefix}#analyses">All analyses</a>
             <a href="https://github.com/dan-beranek/dio-to-dio">Source repository</a>
             {resource_menu(True)}
           </nav>
@@ -904,7 +988,20 @@ def report_header_navigation() -> str:
     return desktop + "\n      " + mobile
 
 
-def report_page(record: dict, index: int, total: int, html_fragment: str, site_url: str, structured_data: dict, integrity_records: list, all_records: list, keyword_profiles: dict, registry_version: str, manifest_url: str) -> str:
+def report_page(
+    record: dict,
+    index: int,
+    total: int,
+    html_fragment: str,
+    site_url: str,
+    structured_data: dict,
+    integrity_records: list,
+    all_records: list,
+    keyword_profiles: dict,
+    registry_version: str,
+    manifest_url: str,
+    project_metadata: dict,
+) -> str:
     model = html.escape(record["model"])
     title = html.escape(record["title"])
     description = html.escape(record["description"])
@@ -916,12 +1013,48 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
         fail(f"{record['id']}: missing or overlong SEO meta description.")
     meta_title = html.escape(meta_title)
     meta_description = html.escape(meta_description)
+
+    citation_date = record.get("citation_publication_date", "").strip()
+    date_match = re.fullmatch(r"(\\d{4})/(\\d{1,2})(?:/(\\d{1,2}))?", citation_date)
+    if not date_match:
+        fail(f"{record['id']}: citation_publication_date must be YYYY/M or YYYY/M/D.")
+    year, month, day = date_match.groups()
+    month_int = int(month)
+    if month_int < 1 or month_int > 12:
+        fail(f"{record['id']}: invalid citation publication month.")
+    month_names = (
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+    )
+    if day:
+        day_int = int(day)
+        if day_int < 1 or day_int > 31:
+            fail(f"{record['id']}: invalid citation publication day.")
+        publication_iso = f"{year}-{month_int:02d}-{day_int:02d}"
+        publication_display = f"{month_names[month_int - 1]} {day_int}, {year}"
+    else:
+        publication_iso = f"{year}-{month_int:02d}"
+        publication_display = f"{month_names[month_int - 1]} {year}"
+
+    author = html.escape(project_metadata.get("publication_author", "Daniel Beránek"))
+    affiliation = html.escape(project_metadata.get(
+        "publication_affiliation", "Independent Researcher, Brno, Czech Republic"
+    ))
+    author_email_raw = project_metadata.get("publication_author_email", "dan@danielberanek.cz")
+    author_email = html.escape(author_email_raw)
+    language = html.escape(project_metadata.get("publication_language", "en"))
     graph = html.escape(record["graph_approach"])
     prompt = html.escape(record["prompt_arrangement"])
     snapshot = html.escape(record["observation_snapshot"])
+
     page_url = urljoin(site_url, record["html"])
-    toc_markup = report_toc_markup(html_fragment, page_url)
+    pdf_filename = Path(record["pdf"]).name
+    pdf_url = urljoin(site_url, "sources/pdf/" + pdf_filename)
     canonical = html.escape(page_url, quote=True)
+    pdf_url_escaped = html.escape(pdf_url, quote=True)
+    root_prefix = "../" * len(Path(record["html"]).parent.parts)
+    toc_markup = report_toc_markup(html_fragment, page_url)
+
     page_profile = keyword_profiles.get(record["id"])
     if page_profile is None:
         fail(f"Missing keyword surface profile for report {record['id']}.")
@@ -931,10 +1064,11 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
             current_record=record, keyword_profiles=keyword_profiles
         )
     )
-    pdf_link = html.escape(f"../sources/pdf/{Path(record['pdf']).name}", quote=True)
-    md_link = html.escape(f"../sources/markdown/{Path(record['markdown']).name}", quote=True)
+    pdf_link = html.escape(pdf_filename, quote=True)
+    md_link = html.escape("../markdown/" + Path(record["markdown"]).name, quote=True)
+
     return f'''<!doctype html>
-<html lang="en">
+<html lang="{language}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -943,43 +1077,63 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
   <meta name="keywords" content="{html.escape(", ".join(page_profile["keywords"]), quote=True)}">
   <meta name="dio-odi:keyword-profile" content="{html.escape(page_profile["keyword_profile_id"], quote=True)}">
   <meta name="dio-odi:keyword-registry-version" content="{html.escape(registry_version, quote=True)}">
+  <meta name="citation_title" content="{title}">
+  <meta name="citation_author" content="{author}">
+  <meta name="citation_author_institution" content="{affiliation}">
+  <meta name="citation_author_email" content="{author_email}">
+  <meta name="citation_publication_date" content="{html.escape(citation_date, quote=True)}">
+  <meta name="citation_language" content="{language}">
+  <meta name="citation_pdf_url" content="{pdf_url_escaped}">
+  <meta name="DC.title" content="{title}">
+  <meta name="DC.creator" content="{author}">
+  <meta name="DC.date" content="{publication_iso}">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{canonical}">
   <meta property="og:site_name" content="DIO to DIO">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
   <link rel="canonical" href="{canonical}">
+  <link rel="alternate" type="application/pdf" href="{pdf_url_escaped}" title="Full-text PDF">
   <link rel="describedby" type="application/json" href="{html.escape(manifest_url, quote=True)}" title="Resolved page metadata and keyword profiles">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../assets/css/site.css">
-  <script src="../assets/js/site.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="{root_prefix}favicon.svg">
+  <link rel="stylesheet" href="{root_prefix}assets/css/site.css">
+  <script src="{root_prefix}assets/js/site.js" defer></script>
   <title>{meta_title}</title>
 {schema_markup}  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-<body class="report-page">
+<body class="report-page scholarly-report">
   <a class="skip-link" href="#report-content">Skip to report</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="../" aria-label="DIO to DIO home">
-        <img src="../assets/brand/logo-dio-odi.svg" alt="DIO/ODI" width="148" height="40">
+      <a class="brand" href="{root_prefix}" aria-label="DIO to DIO home">
+        <img src="{root_prefix}assets/brand/logo-dio-odi.svg" alt="DIO/ODI" width="148" height="40">
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-project">DIO to DIO</span>
       </a>
-      {report_header_navigation()}
+      {report_header_navigation(root_prefix)}
     </div>
   </header>
   {toc_markup}
   <main id="report-content">
-    <section class="report-intro shell">
-      <p class="eyebrow">Author-led research report · {index:02d} / {total:02d}</p>
-      <h1>{model}</h1>
-      <p class="report-title-meta">{title}</p>
-      <div class="report-source-links"><a href="{md_link}">Markdown</a><a href="{pdf_link}">PDF</a><a href="../{html.escape(record["html"], quote=True)}">HTML</a></div>
+    <header class="report-intro shell">
+      <h1 class="citation_title" id="paper-title">{title}</h1>
+      <h2 class="citation_subtitle">Author-Led Research Using {model}</h2>
+      <h3 class="citation_author">{author}</h3>
+      <h3 class="citation_affiliation">{affiliation}</h3>
+      <h3 class="citation_email"><a href="mailto:{author_email}">{author_email}</a></h3>
+      <h3 class="citation_publication_date"><time datetime="{publication_iso}">{publication_display}</time></h3>
+      <p class="eyebrow report-kind">Author-led research report · {index:02d} / {total:02d}</p>
+      <div class="report-source-links">
+        <a href="{pdf_link}" type="application/pdf">PDF</a>
+        <a href="{md_link}" type="text/markdown">Markdown source</a>
+      </div>
+    </header>
+    <section class="report-rendered shell" aria-label="Full-text research report">
+      <article class="report-body" itemscope itemtype="https://schema.org/ScholarlyArticle">{html_fragment}</article>
     </section>
-    <section class="report-description shell" aria-labelledby="description-heading">
+    <aside class="report-description shell" aria-label="Portfolio catalogue record">
       <div class="report-description-main">
-        <p class="eyebrow">Catalogue record</p>
-        <h2 id="description-heading">Report description</h2>
+        <p class="eyebrow">Portfolio catalogue record</p>
         <p>{description}</p>
       </div>
       <dl class="report-facts">
@@ -988,16 +1142,29 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
         <div><dt>Prompt arrangement</dt><dd>{prompt}</dd></div>
         <div><dt>Graph approach in this report</dt><dd>{graph}</dd></div>
       </dl>
-    </section>
-    <section class="report-rendered shell">
-      <div class="report-rendered-heading">
-        <p class="eyebrow">Original report</p>
-        <p>The report below is rendered from the unchanged Markdown source. The original PDF and Markdown files are available above.</p>
-      </div>
-      <article class="report-body">{html_fragment}</article>
-    </section>
+    </aside>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><a href="https://danielberanek.cz/" class="footer-author">Daniel Beránek</a><span>DIO to DIO · {index:02d} / {total:02d}</span><a href="../">Back to all analyses</a></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><a href="https://danielberanek.cz/" class="footer-author">Daniel Beránek</a><span>DIO to DIO · {index:02d} / {total:02d}</span><a href="{root_prefix}#analyses">Back to all analyses</a></div></footer>
+</body>
+</html>
+'''
+
+
+def redirect_page(target_url: str, title: str) -> str:
+    target = html.escape(target_url, quote=True)
+    safe_title = html.escape(title)
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,follow">
+  <meta http-equiv="refresh" content="0;url={target}">
+  <link rel="canonical" href="{target}">
+  <title>Moved: {safe_title}</title>
+  <script>window.location.replace("{target}");</script>
+</head>
+<body>
+  <p>This report has moved to its full-text publication page: <a href="{target}">{safe_title}</a>.</p>
 </body>
 </html>
 '''
