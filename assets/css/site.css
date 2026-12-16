@@ -872,3 +872,35 @@ body { color: var(--dio-color-text); }
 .report-toc-level-3 > a { font-size: 0.8125rem; }
 .footer-inner { font-size: 0.8125rem; }
 @media (max-width: 760px) { .report-body table { font-size: 0.8125rem; } }
+
+/* Catalogue metadata uses the shared DIO dark-surface palette. */
+.scholarly-report .report-description.report-catalogue-record {
+  border-color: var(--line-dark);
+  background: var(--ink);
+  color: var(--white);
+}
+.scholarly-report .report-catalogue-record .report-description-main > .eyebrow {
+  color: var(--blue-light);
+}
+.scholarly-report .report-catalogue-record h2 {
+  color: var(--white);
+}
+.scholarly-report .report-catalogue-record .report-description-main > p:last-child {
+  color: var(--muted-dark);
+}
+.scholarly-report .report-catalogue-record .report-facts div {
+  border-bottom-color: var(--line-dark);
+}
+.scholarly-report .report-catalogue-record .report-facts dt {
+  color: var(--muted-dark);
+}
+.scholarly-report .report-catalogue-record .report-facts dd {
+  color: var(--white);
+}
+.scholarly-report .report-catalogue-record a {
+  color: var(--blue-light);
+}
+.scholarly-report .report-catalogue-record a:hover,
+.scholarly-report .report-catalogue-record a:focus-visible {
+  color: var(--white);
+}
