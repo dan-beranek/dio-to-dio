@@ -115,7 +115,7 @@ def create_edition(record: dict, edition: dict, force: bool) -> None:
         temp_source = Path(temp_dir) / source.name
         temp_source.write_text(derived_text, encoding="utf-8", newline="\n")
         env = os.environ.copy()
-        env["SOURCE_DATE_EPOCH"] = str(1_797_408_000)  # 2026-12-16 UTC
+        env["SOURCE_DATE_EPOCH"] = str(1_797_379_200)  # 2026-12-16 00:00:00 UTC
         command = [
             "pandoc",
             "--pdf-engine=xelatex",
