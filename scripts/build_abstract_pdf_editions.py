@@ -88,10 +88,17 @@ def create_edition(record: dict, edition: dict, force: bool) -> None:
         "",
         derived_text,
     )
-    # Ubuntu's fonts-noto-cjk package exposes the family under this CJK name.
-    derived_text = derived_text.replace(
-        r"\setCJKmainfont{Noto Sans SC}",
-        r"\setCJKmainfont{Noto Sans CJK SC}",
+    # The reports contain no CJK characters; remove their optional CJK
+    # font declarations so the supplementary build needs only standard TeX Live.
+    derived_text = re.sub(
+        r"(?m)^[ \\t]*\\\\usepackage\\{xeCJK\\}[ \\t]*\\r?\\n",
+        "",
+        derived_text,
+    )
+    derived_text = re.sub(
+        r"(?m)^[ \\t]*\\\\setCJKmainfont\\{Noto Sans SC\\}[ \\t]*\\r?\\n",
+        "",
+        derived_text,
     )
 
     if output.exists() and not force:
