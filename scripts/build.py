@@ -479,17 +479,27 @@ def normalized_heading_title(inner_html: str) -> str:
     return " ".join(html.unescape(plain).split())
 
 
-def normalize_report_heading_levels(html_fragment: str) -> str:
+def normalize_report_heading_levels(html_fragment: str, paper_title: str | None = None) -> str:
     """Normalize source heading conventions to one paper-level hierarchy.
 
     The semantic publication header supplies the only H1. Main sections become
     H2; numbered subsections become H3/H4/etc. Unnumbered headings retain their
-    depth relative to the source document's main-section level.
+    depth relative to the source document's main-section level. If a source
+    repeats the paper title as its first body heading, that duplicate is removed.
     """
-    pattern = re.compile(r"<h([1-6])\b([^>]*)>(.*?)</h\1\s*>", re.IGNORECASE | re.DOTALL)
+    pattern = re.compile(r"<h([1-6])\\b([^>]*)>(.*?)</h\\1\\s*>", re.IGNORECASE | re.DOTALL)
     matches = list(pattern.finditer(html_fragment))
     if not matches:
         return html_fragment
+
+    if paper_title:
+        first_title = normalized_heading_title(matches[0].group(3))
+        if first_title.casefold() == html.unescape(paper_title).strip().casefold():
+            first = matches[0]
+            html_fragment = html_fragment[:first.start()] + html_fragment[first.end():]
+            matches = list(pattern.finditer(html_fragment))
+            if not matches:
+                return html_fragment
 
     headings = [
         {
@@ -1061,7 +1071,7 @@ def report_page(
     prompt = html.escape(record["prompt_arrangement"])
     snapshot = html.escape(record["observation_snapshot"])
 
-    html_fragment = normalize_report_heading_levels(html_fragment)
+    html_fragment = normalize_report_heading_levels(html_fragment, record.get("title"))
     page_url = urljoin(site_url, record["html"])
     pdf_filename = Path(record["pdf"]).name
     pdf_url = urljoin(site_url, "sources/pdf/" + pdf_filename)
