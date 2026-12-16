@@ -900,7 +900,7 @@ def resource_menu(mobile: bool = False) -> str:
 
 def report_header_navigation(root_prefix: str = "../") -> str:
     desktop = f'''<nav class="primary-nav" aria-label="Report navigation">
-        <a href="{root_prefix}#analyses">All analyses</a>
+        <a href="{root_prefix}">All analyses</a>
         <a href="https://github.com/dan-beranek/dio-to-dio" target="_blank" rel="noopener noreferrer">Website repository (GitHub)</a>
         {resource_menu()}
       </nav>'''
@@ -908,7 +908,7 @@ def report_header_navigation(root_prefix: str = "../") -> str:
         <summary class="mobile-menu-toggle" aria-label="Toggle navigation"><span class="menu-icon" aria-hidden="true"></span></summary>
         <div class="mobile-menu-panel">
           <nav aria-label="Mobile navigation">
-            <a href="{root_prefix}#analyses">All analyses</a>
+            <a href="{root_prefix}">All analyses</a>
             <a href="https://github.com/dan-beranek/dio-to-dio">Source repository</a>
             {resource_menu(True)}
           </nav>
@@ -1237,7 +1237,7 @@ def scholarly_report_page(
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-project">DIO to DIO</span>
       </a>
-      {report_header_navigation(root_prefix)}
+      {report_header_navigation(root_prefix + "#analyses")}
     </div>
   </header>
   {toc_markup}
