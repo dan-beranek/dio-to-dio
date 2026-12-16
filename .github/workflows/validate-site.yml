@@ -51,6 +51,50 @@ jobs:
         run: python3 scripts/build.py --sync-leo-html
       - name: Rebuild and verify tracked HTML reproducibility
         run: python3 scripts/build.py
+      - name: Verify canonical PDF-adjacent HTML pages and legacy redirects
+        run: |
+          python3 - <<'PY'
+          import html
+          import json
+          from pathlib import Path
+          from urllib.parse import urljoin
+
+          site = Path("site")
+          site_url = "https://dan-beranek.github.io/dio-to-dio/"
+          records = json.loads(Path("metadata/analyses.json").read_text(encoding="utf-8"))["analyses"]
+          assert len(records) == 11, f"Expected eleven reports, found {len(records)}"
+
+          for record in records:
+              target_path = Path(record["html"])
+              original_pdf = Path(record["pdf"])
+              legacy_path = Path(record["legacy_html"])
+              assert target_path == original_pdf.with_suffix(".html"), (
+                  f"{record['id']}: canonical HTML is not beside its original PDF"
+              )
+              assert target_path.is_file(), f"{record['id']}: canonical HTML missing: {target_path}"
+              assert legacy_path.as_posix().startswith("analyses/"), (
+                  f"{record['id']}: previous report URL is not preserved under /analyses/"
+              )
+              assert legacy_path != target_path, f"{record['id']}: legacy route overlaps canonical page"
+              assert legacy_path.is_file(), f"{record['id']}: legacy redirect missing: {legacy_path}"
+
+              target_url = urljoin(site_url, target_path.as_posix())
+              redirect = (site / legacy_path).read_text(encoding="utf-8")
+              assert '<meta name="robots" content="noindex,follow">' in redirect, (
+                  f"{record['id']}: legacy route must be noindex,follow"
+              )
+              assert f'<meta http-equiv="refresh" content="0;url={html.escape(target_url, quote=True)}">' in redirect, (
+                  f"{record['id']}: legacy refresh target is incorrect"
+              )
+              assert f'<link rel="canonical" href="{html.escape(target_url, quote=True)}">' in redirect, (
+                  f"{record['id']}: legacy canonical target is incorrect"
+              )
+              assert f'href="{html.escape(target_url, quote=True)}"' in redirect, (
+                  f"{record['id']}: legacy fallback link is missing"
+              )
+
+          print(f"Verified {len(records)} PDF-adjacent HTML pages and {len(records)} legacy redirects.")
+          PY
       - name: Verify generated Abstract PDF editions
         run: |
           python3 - <<'PY'
