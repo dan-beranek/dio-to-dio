@@ -92,11 +92,12 @@ jobs:
           headings.feed(page)
           assert headings.levels.count(1) == 1, "Expected exactly one H1"
 
+          opening = page.find('<section class="report-paper-opening shell"')
           abstract = page.find('<section class="report-abstract"')
           catalogue = page.find('<section class="report-description report-catalogue-record shell"')
           body = page.find('<article class="report-body"')
-          assert 0 <= abstract < catalogue < body, "Abstract must precede the separate Catalogue record and report body"
-          assert 'data-document-layer="paper-content"' in page[abstract:catalogue], "Paper-content layer marker is missing"
+          assert 0 <= opening < abstract < catalogue < body, "Paper opening and Abstract must precede the separate Catalogue record and report body"
+          assert 'data-document-layer="paper-content"' in page[opening:abstract], "Paper-content layer marker is missing"
           assert 'data-document-layer="catalogue-metadata"' in page[catalogue:body], "Catalogue metadata layer marker is missing"
           assert '<h2 id="abstract-heading">Abstract</h2>' in page[abstract:catalogue], "Visible Abstract heading is missing"
           assert all(text in page[catalogue:body] for text in (
