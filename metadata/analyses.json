@@ -25,7 +25,8 @@
       "pdf": "reports/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.pdf",
       "html": "analyses/brave-ai.html",
       "meta_title": "Brave AI Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Brave AI's DIO/ODI analysis examines referential continuity, identity-preserving variation, multilingual representations and provenance."
+      "meta_description": "Brave AI's DIO/ODI analysis examines referential continuity, identity-preserving variation, multilingual representations and provenance.",
+      "generate_abstract_pdf_edition": true
     },
     {
       "id": "chatgpt",
@@ -53,7 +54,8 @@
       "pdf": "reports/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.pdf",
       "html": "analyses/deepseek.html",
       "meta_title": "DeepSeek Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "DeepSeek's SKOS-first analysis examines DIO/ODI conceptual continuity, machine-readable representations, multilingual context and application mappings."
+      "meta_description": "DeepSeek's SKOS-first analysis examines DIO/ODI conceptual continuity, machine-readable representations, multilingual context and application mappings.",
+      "generate_abstract_pdf_edition": true
     },
     {
       "id": "gemini-deep-research",
@@ -67,7 +69,11 @@
       "pdf": "reports/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.pdf",
       "html": "analyses/gemini-deep-research.html",
       "meta_title": "Gemini Deep Research Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Gemini Deep Research examines DIO/ODI identity continuity, graph topology, archival records, language projections and uninspected execution boundaries."
+      "meta_description": "Gemini Deep Research examines DIO/ODI identity continuity, graph topology, archival records, language projections and uninspected execution boundaries.",
+      "generate_abstract_pdf_edition": true,
+      "abstract_provenance": "The abstract was supplied by the project author on 16 December 2026 and attributed to Gemini Deep Research. The text is reproduced verbatim (177 words). The exact generation date, prompt, and model/deployment version were not included with the supplied response.",
+      "publication_note_label": "Publication note",
+      "publication_note": "A Gemini Deep Research-authored Abstract supplied by the project author was added to this Markdown source after the original report was completed. The original structured Executive Summary, including its subordinate sections and diagram, is retained in full. The report body remains unchanged. The original PDF is preserved unchanged; the Abstract appears in the separately identified PDF edition."
     },
     {
       "id": "gemini-pro-latest",
@@ -81,7 +87,11 @@
       "pdf": "reports/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.pdf",
       "html": "analyses/gemini-pro-latest.html",
       "meta_title": "Gemini Pro Latest Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Gemini Pro analyzes DIO/ODI through machine-readable, archival and multilingual layers, including translation variance and acquisition friction."
+      "meta_description": "Gemini Pro analyzes DIO/ODI through machine-readable, archival and multilingual layers, including translation variance and acquisition friction.",
+      "generate_abstract_pdf_edition": true,
+      "abstract_provenance": "The abstract was supplied by the project author on 16 December 2026 and attributed to Gemini 4 Hydrogen Extra-High (Extra-High mode, Google AI Studio). The text is reproduced verbatim (197 words). This model was used as the available replacement after the original Gemini Pro service became paid; the original report remains attributed to Gemini Pro Latest. The exact generation date and follow-up prompt were not included with the supplied response.",
+      "publication_note_label": "Publication note",
+      "publication_note": "A Gemini 4 Hydrogen Extra-High Abstract supplied by the project author was added after the original report was completed. The original report remains attributed to Gemini Pro Latest; the replacement model used for the later Abstract is identified separately in the Catalogue record. The report body remains unchanged. The original PDF is preserved unchanged and does not contain this later Abstract."
     },
     {
       "id": "leo-ai",
@@ -112,7 +122,8 @@
       "pdf": "reports/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.pdf",
       "html": "analyses/lumo.html",
       "meta_title": "Lumo Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Lumo's meta-analysis examines DIO/ODI conceptual continuity, MVDIO, provenance, version history, multilingual representation and application mappings."
+      "meta_description": "Lumo's meta-analysis examines DIO/ODI conceptual continuity, MVDIO, provenance, version history, multilingual representation and application mappings.",
+      "generate_abstract_pdf_edition": true
     },
     {
       "id": "mistral",
@@ -127,9 +138,10 @@
       "html": "analyses/mistral.html",
       "meta_title": "Mistral Analysis of DIO/ODI | DIO to DIO",
       "meta_description": "Mistral's analysis assesses DIO/ODI reconstructability, provenance, versioning and the resilience of its distributed scholarly identity.",
-      "abstract_provenance": "Model-authored follow-up response in the original Mistral conversation; recorded 16 December 2026 using prompt ABSTRACT-FU-01. Reproduced verbatim (197 words). The exact model/deployment version was not supplied with the response.",
+      "abstract_provenance": "The abstract was supplied by the project author on 16 December 2026 and attributed to Mistral. The text is reproduced verbatim (197 words). The exact generation date, follow-up prompt, and model/deployment version were not included with the supplied response.",
       "publication_note_label": "Publication note",
-      "publication_note": "An Abstract generated by Mistral in a documented follow-up was added to this Markdown source after the original report was completed. The report body remains unchanged. The original PDF is preserved unchanged and does not contain this later Abstract; the follow-up prompt and provenance are recorded in the project README."
+      "publication_note": "A Mistral-authored Abstract supplied by the project author was added to this Markdown source after the original report was completed. The report body remains unchanged. The original PDF is preserved unchanged and does not contain this later Abstract. The available record does not establish the exact generation prompt, generation date, or model/deployment version.",
+      "generate_abstract_pdf_edition": true
     },
     {
       "id": "qwen",
@@ -143,7 +155,8 @@
       "pdf": "reports/pdf/Qwen-Implementation-Distribution-Reconstructability.pdf",
       "html": "analyses/qwen.html",
       "meta_title": "Qwen Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Qwen's reflexive analysis covers DIO/ODI implementation, distribution, reconstruction failures and continuity across representations."
+      "meta_description": "Qwen's reflexive analysis covers DIO/ODI implementation, distribution, reconstruction failures and continuity across representations.",
+      "generate_abstract_pdf_edition": true
     },
     {
       "id": "grok",
@@ -157,7 +170,8 @@
       "pdf": "reports/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.pdf",
       "html": "analyses/grok.html",
       "meta_title": "Grok Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Grok's snapshot analysis examines DIO/ODI reconstruction across multilingual, machine-readable, archival and website representations."
+      "meta_description": "Grok's snapshot analysis examines DIO/ODI reconstruction across multilingual, machine-readable, archival and website representations.",
+      "generate_abstract_pdf_edition": true
     },
     {
       "id": "claude",
@@ -171,7 +185,8 @@
       "pdf": "reports/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.pdf",
       "html": "analyses/claude.html",
       "meta_title": "Claude Analysis of DIO/ODI | DIO to DIO",
-      "meta_description": "Claude examines DIO/ODI reconstructability, identity continuity, versioning, local structural risks and alternative paths across distributed sources."
+      "meta_description": "Claude examines DIO/ODI reconstructability, identity continuity, versioning, local structural risks and alternative paths across distributed sources.",
+      "generate_abstract_pdf_edition": true
     }
   ]
 }
