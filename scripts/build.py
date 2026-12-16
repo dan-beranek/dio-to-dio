@@ -917,6 +917,166 @@ def report_header_navigation(root_prefix: str = "../") -> str:
     return desktop + "\n      " + mobile
 
 
+
+def extract_opening_paper_material(
+    html_fragment: str,
+    abstract_override: list[str] | None = None,
+    report_id: str = "report",
+) -> tuple[str, str, str, str]:
+    """Promote source summary material or an explicit page-level abstract override.
+
+    A plain, single-level Executive Summary is presented as Abstract. A structured
+    Executive Summary with its own subheadings retains its original label. When no
+    source summary exists, an optional metadata override may supply the web-only
+    abstract without modifying the source Markdown or original PDF.
+    """
+    heading_pattern = re.compile(
+        r"<h([1-6])\b([^>]*)>(.*?)</h\1\s*>", re.IGNORECASE | re.DOTALL
+    )
+    matches = list(heading_pattern.finditer(html_fragment))
+
+    def heading_text(value: str) -> str:
+        value = re.sub(r"<[^>]+>", " ", value)
+        return " ".join(html.unescape(value).split())
+
+    candidate_index = None
+    candidate_title = ""
+    for index, match in enumerate(matches):
+        title = heading_text(match.group(3))
+        unnumbered = re.sub(
+            r"^\d+(?:\.\d+)*(?:[.)])?\s+", "", title
+        ).strip().casefold()
+        if unnumbered in {"abstract", "executive summary"}:
+            preceding = matches[:index]
+            if len(preceding) > 2:
+                return "", "", html_fragment, ""
+            if any(
+                re.match(r"^\d+(?:\.\d+)*(?:[.)])?\s+", heading_text(item.group(3)))
+                for item in preceding
+            ):
+                return "", "", html_fragment, ""
+            candidate_index = index
+            candidate_title = unnumbered
+            break
+
+    if candidate_index is None:
+        if abstract_override is None:
+            return "", "", html_fragment, ""
+        if (
+            not isinstance(abstract_override, list)
+            or not abstract_override
+            or any(not isinstance(item, str) or not item.strip() for item in abstract_override)
+        ):
+            fail(f"{report_id}: html_abstract_override must be a non-empty array of paragraph strings.")
+        abstract_html = "".join(
+            f"<p>{html.escape(item.strip())}</p>" for item in abstract_override
+        )
+        summary_html = (
+            '<h2 id="abstract-heading">Abstract</h2>' + abstract_html
+        )
+        return "", summary_html, html_fragment, "abstract"
+
+    if abstract_override is not None:
+        fail(f"{report_id}: do not combine html_abstract_override with a source Abstract/Executive Summary.")
+
+    candidate = matches[candidate_index]
+    level = int(candidate.group(1))
+    end = len(html_fragment)
+    nested_headings = False
+    for later in matches[candidate_index + 1:]:
+        later_level = int(later.group(1))
+        if later_level <= level:
+            end = later.start()
+            break
+        nested_headings = True
+
+    summary_kind = (
+        "executive-summary"
+        if candidate_title == "executive summary" and nested_headings
+        else "abstract"
+    )
+    preamble = html_fragment[:candidate.start()]
+    summary = html_fragment[candidate.start():end]
+    report_body = html_fragment[end:]
+
+    attrs = candidate.group(2)
+    if summary_kind == "abstract":
+        attrs = re.sub(r"\s+id\s*=\s*(['\"]).*?\1", "", attrs, flags=re.IGNORECASE)
+        attrs = re.sub(r"\s+class\s*=\s*(['\"]).*?\1", "", attrs, flags=re.IGNORECASE)
+        new_heading = '<h2 id="abstract-heading">Abstract</h2>'
+    else:
+        attrs = re.sub(r"\s+id\s*=\s*(['\"]).*?\1", "", attrs, flags=re.IGNORECASE)
+        attrs += ' id="executive-summary-heading"'
+        new_heading = f'<h{level}{attrs}>{candidate.group(3)}</h{level}>'
+
+    summary = summary.replace(candidate.group(0), new_heading, 1)
+    return preamble, summary, report_body, summary_kind
+
+
+def report_opening_markup(preamble: str, summary: str, summary_kind: str) -> str:
+    """Render source front matter and its opening summary as paper-content layer."""
+    if not preamble.strip() and not summary.strip():
+        return ""
+
+    opening_parts = []
+    if preamble.strip():
+        opening_parts.append(
+            f'<div class="report-paper-preamble">{preamble}</div>'
+        )
+
+    if summary.strip():
+        if summary_kind == "abstract":
+            summary_class = "report-abstract"
+            heading_id = "abstract-heading"
+        else:
+            summary_class = "report-executive-summary"
+            heading_id = "executive-summary-heading"
+        opening_parts.append(
+            f'<section class="{summary_class}" aria-labelledby="{heading_id}" '
+            f'data-summary-kind="{summary_kind}">{summary}</section>'
+        )
+
+    return (
+        '<section class="report-paper-opening shell" '
+        'data-document-layer="paper-content">\n'
+        + "\n".join(opening_parts)
+        + "\n</section>"
+    )
+
+
+def validate_report_layer_order(page_html: str, report_id: str) -> None:
+    """Verify that paper content and catalogue metadata remain separate layers."""
+    opening_start = page_html.find('<section class="report-paper-opening shell"')
+    abstract_start = page_html.find('<section class="report-abstract"')
+    executive_summary_start = page_html.find('<section class="report-executive-summary"')
+    catalogue_start = page_html.find(
+        '<section class="report-description report-catalogue-record shell"'
+    )
+    article_start = page_html.find('<article class="report-body"')
+
+    if catalogue_start < 0 or article_start < 0 or catalogue_start > article_start:
+        fail(f"{report_id}: catalogue metadata must precede the remaining report body.")
+    if 'data-document-layer="catalogue-metadata"' not in page_html[catalogue_start:article_start]:
+        fail(f"{report_id}: catalogue metadata layer marker is missing.")
+    if opening_start >= 0 and opening_start > catalogue_start:
+        fail(f"{report_id}: opening paper content must precede the catalogue record.")
+    if opening_start >= 0 and 'data-document-layer="paper-content"' not in page_html[opening_start:catalogue_start]:
+        fail(f"{report_id}: opening paper-content layer marker is missing.")
+    if abstract_start >= 0 and executive_summary_start >= 0:
+        fail(f"{report_id}: page cannot contain both Abstract and Executive Summary opening blocks.")
+    for label, position in (
+        ("Abstract", abstract_start),
+        ("Executive Summary", executive_summary_start),
+    ):
+        if position >= 0 and position > catalogue_start:
+            fail(f"{report_id}: {label} must precede the catalogue record.")
+    if abstract_start >= 0:
+        abstract_end = page_html.find("</section>", abstract_start)
+        abstract_markup = page_html[abstract_start:abstract_end]
+        if '<h2 id="abstract-heading">Abstract</h2>' not in abstract_markup:
+            fail(f"{report_id}: promoted abstract must have a semantic H2 named Abstract.")
+
+
 def report_page(record: dict, index: int, total: int, html_fragment: str, site_url: str, structured_data: dict, integrity_records: list, all_records: list, keyword_profiles: dict, registry_version: str, manifest_url: str) -> str:
     model = html.escape(record["model"])
     title = html.escape(record["title"])
@@ -933,7 +1093,17 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
     prompt = html.escape(record["prompt_arrangement"])
     snapshot = html.escape(record["observation_snapshot"])
     page_url = urljoin(site_url, record["html"])
-    toc_markup = report_toc_markup(html_fragment, page_url)
+    preamble_html, summary_html, report_body_html, summary_kind = (
+        extract_opening_paper_material(
+            html_fragment, record.get("html_abstract_override"), record["id"]
+        )
+    )
+    opening_markup = report_opening_markup(
+        preamble_html, summary_html, summary_kind
+    )
+    toc_markup = report_toc_markup(
+        preamble_html + summary_html + report_body_html, page_url
+    )
     canonical = html.escape(page_url, quote=True)
     page_profile = keyword_profiles.get(record["id"])
     if page_profile is None:
@@ -989,9 +1159,10 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
       <p class="report-title-meta">{title}</p>
       <div class="report-source-links"><a href="{md_link}">Markdown</a><a href="{pdf_link}">PDF</a><a href="../{html.escape(record["html"], quote=True)}">HTML</a></div>
     </section>
-    <section class="report-description shell" aria-labelledby="description-heading">
+    {opening_markup}
+    <section class="report-description report-catalogue-record shell" aria-labelledby="catalogue-record-label" data-document-layer="catalogue-metadata">
       <div class="report-description-main">
-        <p class="eyebrow">Catalogue record</p>
+        <p class="eyebrow" id="catalogue-record-label">Catalogue record</p>
         <h2 id="description-heading">Report description</h2>
         <p>{description}</p>
       </div>
@@ -1007,7 +1178,7 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
         <p class="eyebrow">Original report</p>
         <p>The report below is rendered from the unchanged Markdown source. The original PDF and Markdown files are available above.</p>
       </div>
-      <article class="report-body">{html_fragment}</article>
+      <article class="report-body">{report_body_html}</article>
     </section>
   </main>
   <footer class="site-footer"><div class="shell footer-inner"><a href="https://danielberanek.cz/" class="footer-author">Daniel Beránek</a><span>DIO to DIO · {index:02d} / {total:02d}</span><a href="../">Back to all analyses</a></div></footer>
@@ -1185,6 +1356,12 @@ def scholarly_report_page(
     author_email = html.escape(email_value)
 
     html_fragment = normalize_scholarly_report_headings(html_fragment, record["title"])
+    preamble_html, summary_html, report_body_html, summary_kind = (
+        extract_opening_paper_material(html_fragment)
+    )
+    opening_markup = report_opening_markup(
+        preamble_html, summary_html, summary_kind
+    )
     page_url = urljoin(site_url, record["html"])
     pdf_filename = Path(record["pdf"]).name
     html_filename = Path(record["pdf"]).with_suffix(".html").name
@@ -1192,7 +1369,9 @@ def scholarly_report_page(
     canonical = html.escape(page_url, quote=True)
     pdf_url_escaped = html.escape(pdf_url, quote=True)
     root_prefix = "../../"
-    toc_markup = report_toc_markup(html_fragment, page_url)
+    toc_markup = report_toc_markup(
+        preamble_html + summary_html + report_body_html, page_url
+    )
 
     page_profile = keyword_profiles.get(record["id"])
     if page_profile is None:
@@ -1273,9 +1452,10 @@ def scholarly_report_page(
         <a href="{html_filename}" type="text/html">HTML</a>
       </div>
     </header>
-    <section class="report-description shell" aria-labelledby="description-heading">
+    {opening_markup}
+    <section class="report-description report-catalogue-record shell" aria-labelledby="catalogue-record-label" data-document-layer="catalogue-metadata">
       <div class="report-description-main">
-        <p class="eyebrow">Catalogue record</p>
+        <p class="eyebrow" id="catalogue-record-label">Catalogue record</p>
         <h2 id="description-heading">Report description</h2>
         <p>{description}</p>
       </div>
@@ -1291,7 +1471,7 @@ def scholarly_report_page(
         <p class="eyebrow">Original report</p>
         <p>The report below is rendered from the unchanged Markdown source. The original PDF and Markdown files are available above.</p>
       </div>
-      <article class="report-body">{html_fragment}</article>
+      <article class="report-body">{report_body_html}</article>
     </section>
   </main>
   <footer class="site-footer"><div class="shell footer-inner"><a href="https://danielberanek.cz/" class="footer-author">Daniel Beránek</a><span>DIO to DIO · {index:02d} / {total:02d}</span><a href="{root_prefix}#analyses">Back to all analyses</a></div></footer>
@@ -1350,11 +1530,18 @@ def validate_scholarly_pilot_page(page_html: str, record: dict, site_url: str, p
     if 'href="https://orcid.org/0009-0004-0050-0264"' not in page_html:
         fail("leo-ai: visible author ORCID link is missing.")
 
-    catalogue_start = page_html.find('<section class="report-description shell"')
+    abstract_start = page_html.find('<section class="report-abstract"')
+    catalogue_start = page_html.find(
+        '<section class="report-description report-catalogue-record shell"'
+    )
     article_start = page_html.find('<article class="report-body"')
     article_end = page_html.find("</article>", article_start)
-    if catalogue_start < 0 or article_start < 0 or catalogue_start > article_start or article_end < 0:
-        fail("leo-ai: complete catalogue record must precede the report body.")
+    if (
+        abstract_start < 0 or catalogue_start < 0 or article_start < 0
+        or not (abstract_start < catalogue_start < article_start)
+        or article_end < 0
+    ):
+        fail("leo-ai: Abstract must precede the separate catalogue record and report body.")
     catalogue_html = page_html[catalogue_start:article_start]
     catalogue_text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", catalogue_html)).split())
     for value in (record["description"], record["model"], record["observation_snapshot"], record["prompt_arrangement"], record["graph_approach"]):
@@ -1364,8 +1551,8 @@ def validate_scholarly_pilot_page(page_html: str, record: dict, site_url: str, p
     article_headings = ReportHeadingCollector()
     article_headings.feed(article_html)
     article_headings.close()
-    if any(item["title"].strip().casefold() == record["title"].casefold() for item in article_headings.headings):
-        fail("leo-ai: the source title must not be duplicated as a report-body heading.")
+    if any(item["title"].strip().casefold() in {record["title"].casefold(), "abstract"} for item in article_headings.headings):
+        fail("leo-ai: the paper title and promoted Abstract must not be duplicated in the report body.")
     dimension_ids = {
         "conceptual-continuity-and-development",
         "multilingual-representation",
@@ -1503,6 +1690,7 @@ def main() -> None:
                 registry_info["registry_version"], manifest_url
             )
 
+        validate_report_layer_order(page_html, record["id"])
         output_path.write_text(page_html, encoding="utf-8")
 
         legacy_html = record.get("legacy_html")

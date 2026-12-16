@@ -15,6 +15,7 @@ The catalogue contains one record per report. Each record identifies its own rep
 - `prompt_arrangement`: a factual description of how the common research prompt design was delivered for the report, including the integrated single-prompt delivery used for Leo AI. The ten sequentially delivered reports share the same three-phase design; model-specific second-phase clarifications may use different local labels (such as addendum or correction). These labels describe adaptations within the common design, not separate methodologies. The field does not infer the number of separate user turns.
 - `markdown`, `pdf`: paths to the unchanged source documents.
 - `html`: output path of the generated HTML representation.
+- `html_abstract_override` (optional): an array of paragraph strings used only when the Markdown source has no Abstract or Executive Summary. The builder renders it as a visible HTML Abstract before the Catalogue record. This is an editorial, web-only field; it does not modify the source Markdown or original PDF. It must not be used when the source already contains an opening summary.
 
 ## Editorial boundary
 
