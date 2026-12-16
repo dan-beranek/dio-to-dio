@@ -191,6 +191,9 @@ h3 { margin: 1.7rem 0 .7rem; font-size: 1.3rem; letter-spacing: -.02em; }
 .scholarly-report .report-body h4,
 .scholarly-report .report-body h5,
 .scholarly-report .report-body h6 { font-family: inherit; }
+.scholarly-report .report-body h2 { font-size: 1.25rem; }
+.scholarly-report .report-body h3 { font-size: 1.12rem; }
+.scholarly-report .report-body h4 { font-size: 1.03rem; }
 @media (max-width: 760px) {
   .scholarly-report .report-description { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
   .scholarly-report .report-rendered-heading { display: block; }
