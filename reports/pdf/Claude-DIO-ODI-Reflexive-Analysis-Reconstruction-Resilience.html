@@ -1,0 +1,1919 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Claude examines DIO/ODI reconstructability, identity continuity, versioning, local structural risks and alternative paths across distributed sources.">
+  <meta name="keywords" content="Digital Identity Optimization, DIO, Ontology of Digital Identity, ODI, digital identity, identity reconstruction, artificial intelligence, four-level epistemic hierarchy, two-graph analysis, observed network topology, access-boundary assessment, distributed representational state, observation domain, observer, identity-preserving constraints, identity-preserving variation, referential continuity, semantic coherence, Semantic Connectome, Entity, Representation, Interpretation, Trust, Relationship, Reconstruction, Reconstruction Failure Modes, Semantic Fragmentation, Temporal Reconstruction Failures, Temporal Discontinuity, Temporal Misalignment, Contextual Adequacy Failures, Contextual Displacement, Identity Collapse, Semantic Vulnerability, SKOS, RDF, JSON-LD, knowledge representation, provenance, stable concept URIs">
+  <meta name="dio-odi:keyword-profile" content="dio-to-dio-claude">
+  <meta name="dio-odi:keyword-registry-version" content="2.13.4">
+  <meta name="citation_title" content="Reconstructability of a Distributed Identity: DIO/ODI Examined Through Its Own Concepts">
+  <meta name="citation_author" content="Daniel Beránek">
+  <meta name="citation_author_institution" content="Independent Researcher, Brno, Czech Republic">
+  <meta name="citation_author_email" content="dan@danielberanek.cz">
+  <meta name="citation_publication_date" content="2026/11/07">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.pdf">
+  <meta name="DC.title" content="Reconstructability of a Distributed Identity: DIO/ODI Examined Through Its Own Concepts">
+  <meta name="DC.creator" content="Daniel Beránek">
+  <meta name="DC.date" content="2026-11-07">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html">
+  <meta property="og:site_name" content="DIO to DIO">
+  <meta property="og:title" content="Reconstructability of a Distributed Identity: DIO/ODI Examined Through Its Own Concepts">
+  <meta property="og:description" content="A reflexive analysis of whether the distributed DIO/ODI ecosystem sustains a recognizable, referentially continuous and reconstructable identity across web texts, archival records, machine-readable vocabulary, multilingual pages and identity-linked platforms. It distinguishes identifier and version roles, contextual variation, local structural susceptibilities and demonstrated reconstruction failures, and examines the alternative pathways that compensate for gaps.">
+  <link rel="canonical" href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html">
+  <link rel="alternate" type="application/pdf" href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.pdf" title="Full-text PDF">
+  <link rel="describedby" type="application/json" href="https://dan-beranek.github.io/dio-to-dio/resolved-artifact-metadata.json" title="Resolved page metadata and keyword profiles">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <script src="../../assets/js/site.js" defer></script>
+  <title>Claude Analysis of DIO/ODI | DIO to DIO</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://danielberanek.cz/#person",
+      "@type": "Person",
+      "name": "Daniel Beránek",
+      "url": "https://danielberanek.cz/",
+      "sameAs": [
+        "https://orcid.org/0009-0004-0050-0264"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#website",
+      "url": "https://dan-beranek.github.io/dio-to-dio/",
+      "name": "DIO to DIO",
+      "description": "A reflexive research portfolio examining how large language models reconstruct Digital Identity Optimization (DIO) and the Ontology of Digital Identity (ODI) when the framework is applied to its own distributed ecosystem.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://danielberanek.cz/#person"
+      }
+    },
+    {
+      "@type": "ResearchProject",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#project",
+      "name": "DIO to DIO",
+      "description": "An author-led reflexive research project using large language models to examine how Digital Identity Optimization (DIO) and the Ontology of Digital Identity (ODI) are reconstructed when applied to their own distributed ecosystem. All eleven analyses share one research design and prompt design. Ten models received the prompt in three sequential phases, with a model-specific clarification in phase two; Leo AI received one integrated prompt consolidating the substantive content of all three phases. The reports retain distinct analytical approaches and are not ranked, harmonized, or synthesized.",
+      "url": "https://dan-beranek.github.io/dio-to-dio/",
+      "sameAs": [
+        "https://github.com/dan-beranek/dio-to-dio"
+      ],
+      "founder": {
+        "@id": "https://danielberanek.cz/#person"
+      },
+      "subjectOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset",
+      "name": "DIO to DIO: Author-Led LLM Research Reports on DIO/ODI",
+      "description": "A curated research dataset of eleven author-led reports examining the distributed DIO/ODI ecosystem through large-language-model-assisted research. All reports share one author-designed research and prompt framework. Ten were delivered through the same three sequential phases, including a model-specific clarification in phase two; Leo AI received one integrated prompt consolidating the substantive content of all three phases. Each report is preserved as an unchanged Markdown source and original PDF, accompanied by a co-located full-text HTML representation with explicit bibliographic metadata and a link to its sibling PDF. These representations form part of a DIO-oriented experiment in the referential continuity and reconstructability of a managed scholarly identity; this does not assert guaranteed indexing or discovery. The reports retain their own analytical approaches and are not ranked, harmonized, or synthesized.",
+      "url": "https://dan-beranek.github.io/dio-to-dio/",
+      "inLanguage": "en",
+      "creator": {
+        "@id": "https://danielberanek.cz/#person"
+      },
+      "publisher": {
+        "@id": "https://danielberanek.cz/#person"
+      },
+      "about": [
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#DIO"
+        },
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#ODI"
+        }
+      ],
+      "keywords": [
+        "Digital Identity Optimization",
+        "Ontology of Digital Identity",
+        "large language models",
+        "reflexive research",
+        "digital identity reconstruction",
+        "graph-theoretical analysis"
+      ],
+      "hasPart": [
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.html#report"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.html#report"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.html#report"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.html#report"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.html#report"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html#report"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.html#report"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Mistral-DIO-ODI-Applied-to-Itself.html#report"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Qwen-Implementation-Distribution-Reconstructability.html#report"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.html#report"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#report"
+        }
+      ],
+      "distribution": [
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-brave-ai-markdown"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-brave-ai-pdf"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-brave-ai-html"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-chatgpt-markdown"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-chatgpt-pdf"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-chatgpt-html"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-deepseek-markdown"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-deepseek-pdf"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-deepseek-html"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-gemini-deep-research-markdown"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-gemini-deep-research-pdf"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-gemini-deep-research-html"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-gemini-pro-latest-markdown"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-gemini-pro-latest-pdf"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-gemini-pro-latest-html"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-leo-ai-markdown"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-leo-ai-pdf"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-leo-ai-html"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-lumo-markdown"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-lumo-pdf"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-lumo-html"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-mistral-markdown"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-mistral-pdf"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-mistral-html"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-qwen-markdown"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-qwen-pdf"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-qwen-html"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-grok-markdown"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-grok-pdf"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-grok-html"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-claude-markdown"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-claude-pdf"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-claude-html"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-source-integrity"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#webpage",
+      "url": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html",
+      "name": "Reconstructability of a Distributed Identity: DIO/ODI Examined Through Its Own Concepts",
+      "description": "A reflexive analysis of whether the distributed DIO/ODI ecosystem sustains a recognizable, referentially continuous and reconstructable identity across web texts, archival records, machine-readable vocabulary, multilingual pages and identity-linked platforms. It distinguishes identifier and version roles, contextual variation, local structural susceptibilities and demonstrated reconstruction failures, and examines the alternative pathways that compensate for gaps.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#website"
+      },
+      "mainEntity": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#report"
+      },
+      "keywords": [
+        "Digital Identity Optimization",
+        "DIO",
+        "Ontology of Digital Identity",
+        "ODI",
+        "digital identity",
+        "identity reconstruction",
+        "artificial intelligence",
+        "four-level epistemic hierarchy",
+        "two-graph analysis",
+        "observed network topology",
+        "access-boundary assessment",
+        "distributed representational state",
+        "observation domain",
+        "observer",
+        "identity-preserving constraints",
+        "identity-preserving variation",
+        "referential continuity",
+        "semantic coherence",
+        "Semantic Connectome",
+        "Entity",
+        "Representation",
+        "Interpretation",
+        "Trust",
+        "Relationship",
+        "Reconstruction",
+        "Reconstruction Failure Modes",
+        "Semantic Fragmentation",
+        "Temporal Reconstruction Failures",
+        "Temporal Discontinuity",
+        "Temporal Misalignment",
+        "Contextual Adequacy Failures",
+        "Contextual Displacement",
+        "Identity Collapse",
+        "Semantic Vulnerability",
+        "SKOS",
+        "RDF",
+        "JSON-LD",
+        "knowledge representation",
+        "provenance",
+        "stable concept URIs"
+      ]
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#report",
+      "name": "Reconstructability of a Distributed Identity: DIO/ODI Examined Through Its Own Concepts",
+      "headline": "Reconstructability of a Distributed Identity: DIO/ODI Examined Through Its Own Concepts",
+      "description": "A reflexive analysis of whether the distributed DIO/ODI ecosystem sustains a recognizable, referentially continuous and reconstructable identity across web texts, archival records, machine-readable vocabulary, multilingual pages and identity-linked platforms. It distinguishes identifier and version roles, contextual variation, local structural susceptibilities and demonstrated reconstruction failures, and examines the alternative pathways that compensate for gaps.",
+      "genre": "Author-led research report",
+      "url": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html",
+      "inLanguage": "en",
+      "datePublished": "2026-11-07",
+      "author": {
+        "@id": "https://danielberanek.cz/#person"
+      },
+      "publisher": {
+        "@id": "https://danielberanek.cz/#person"
+      },
+      "isAccessibleForFree": true,
+      "isPartOf": [
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#website"
+        },
+        {
+          "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+        }
+      ],
+      "about": [
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#DIO"
+        },
+        {
+          "@id": "https://vocab.danielberanek.cz/dio-odi/#ODI"
+        }
+      ],
+      "mainEntityOfPage": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#webpage"
+      },
+      "associatedMedia": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-claude-pdf"
+      }
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-brave-ai-markdown",
+      "name": "Brave AI — Markdown",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/markdown/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.md",
+      "encodingFormat": "text/markdown",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "5fe48c126dd6c26f80ed10cbd8cc4a7c4ac02f4f1dc4c8d1fd62f2ddf48696eb"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-brave-ai-pdf",
+      "name": "Brave AI — PDF",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.pdf",
+      "encodingFormat": "application/pdf",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "64c1d1c9c539c8bed4279752ba2fd89f3db71bfc064a35f6c9b76e99bef3bfe6"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-brave-ai-html",
+      "name": "Brave AI — HTML",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.html",
+      "encodingFormat": "text/html",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      }
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-chatgpt-markdown",
+      "name": "ChatGPT — Markdown",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/markdown/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.md",
+      "encodingFormat": "text/markdown",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "de62fe986d58e646a140cf92e49bba2ef18389e4029c2194706204f8e2782b1c"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-chatgpt-pdf",
+      "name": "ChatGPT — PDF",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.pdf",
+      "encodingFormat": "application/pdf",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "4d7058f085ef472b5a46d87415f2db2f6749e3e17fab9e6d07a66bb7ca599efa"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-chatgpt-html",
+      "name": "ChatGPT — HTML",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.html",
+      "encodingFormat": "text/html",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      }
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-deepseek-markdown",
+      "name": "DeepSeek — Markdown",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/markdown/DeepSeek-DIO-ODI-Multidimensional-Analysis.md",
+      "encodingFormat": "text/markdown",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "2fb7ed4936f40c9b18fe0527d9dd5097a8d17cb7d453bd9223f1b48b9cae258d"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-deepseek-pdf",
+      "name": "DeepSeek — PDF",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.pdf",
+      "encodingFormat": "application/pdf",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "63bf14c900d5946633d43ab3d354f8545373a6562a91b6335ace33cb98c7ff4b"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-deepseek-html",
+      "name": "DeepSeek — HTML",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.html",
+      "encodingFormat": "text/html",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      }
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-gemini-deep-research-markdown",
+      "name": "Gemini Deep Research — Markdown",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/markdown/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.md",
+      "encodingFormat": "text/markdown",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "9c2e7af4a6e30d82337c70984cd6ab74a158396d75aa18ecb99972875df3a99f"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-gemini-deep-research-pdf",
+      "name": "Gemini Deep Research — PDF",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.pdf",
+      "encodingFormat": "application/pdf",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "ffa7583cbace828de84949f54f0292e9acf257edae76fbf18f9505d30ae09345"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-gemini-deep-research-html",
+      "name": "Gemini Deep Research — HTML",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.html",
+      "encodingFormat": "text/html",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      }
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-gemini-pro-latest-markdown",
+      "name": "Gemini Pro Latest — Markdown",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/markdown/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.md",
+      "encodingFormat": "text/markdown",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "aa10ceb54c70805830059ca9a91757f69375d6673d34604ff07080d55bfd72c4"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-gemini-pro-latest-pdf",
+      "name": "Gemini Pro Latest — PDF",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.pdf",
+      "encodingFormat": "application/pdf",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "4a3456ea7e0af7d113bc95f5027c1c9df3c5875a25bbb3d7040a847d8a3d7598"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-gemini-pro-latest-html",
+      "name": "Gemini Pro Latest — HTML",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.html",
+      "encodingFormat": "text/html",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      }
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-leo-ai-markdown",
+      "name": "Leo AI — Markdown",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/markdown/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.md",
+      "encodingFormat": "text/markdown",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "6d203de06ac74958ddc847770986cfefaa52b4b8988eef0e050a9d3dd29c1b16"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-leo-ai-pdf",
+      "name": "Leo AI — PDF",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf",
+      "encodingFormat": "application/pdf",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "0be17d02c3a31ee78884ed2db9f208da54e54077cddd008cf741419332c24a5a"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-leo-ai-html",
+      "name": "Leo AI — HTML",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html",
+      "encodingFormat": "text/html",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      }
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-lumo-markdown",
+      "name": "Lumo — Markdown",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/markdown/Lumo-DIO-ODI-Analysis-Reconstruction.md",
+      "encodingFormat": "text/markdown",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "ae390c6d7995b683bc8d97145144439664041a036617984142268a5a704dbab5"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-lumo-pdf",
+      "name": "Lumo — PDF",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.pdf",
+      "encodingFormat": "application/pdf",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "7ee64968a47b6e9154eb495933e36e6eab36f10a820604653e0979165c6bf5e0"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-lumo-html",
+      "name": "Lumo — HTML",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.html",
+      "encodingFormat": "text/html",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      }
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-mistral-markdown",
+      "name": "Mistral — Markdown",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/markdown/Mistral-DIO-ODI-Applied-to-Itself.md",
+      "encodingFormat": "text/markdown",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "4f766e3423576e02e3a75713db5c29e05ad56c0c97d9c2fd1e38dd442379d842"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-mistral-pdf",
+      "name": "Mistral — PDF",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Mistral-DIO-ODI-Applied-to-Itself.pdf",
+      "encodingFormat": "application/pdf",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "1221189fdd6d22f8e6bb9c61e27df9af5cae47459de6c8ce754b1864a3901b04"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-mistral-html",
+      "name": "Mistral — HTML",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Mistral-DIO-ODI-Applied-to-Itself.html",
+      "encodingFormat": "text/html",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      }
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-qwen-markdown",
+      "name": "Qwen — Markdown",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/markdown/Qwen-Implementation-Distribution-Reconstructability.md",
+      "encodingFormat": "text/markdown",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "f6f6e2cd9e635d920c944992045c35fba45ae4348b2e2d65acb12403d32e6075"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-qwen-pdf",
+      "name": "Qwen — PDF",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Qwen-Implementation-Distribution-Reconstructability.pdf",
+      "encodingFormat": "application/pdf",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "733366b6c3b86371402b6009e425f9d3e7e5b99edebd0b6db620dd7844c8ef02"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-qwen-html",
+      "name": "Qwen — HTML",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Qwen-Implementation-Distribution-Reconstructability.html",
+      "encodingFormat": "text/html",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      }
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-grok-markdown",
+      "name": "Grok — Markdown",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/markdown/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.md",
+      "encodingFormat": "text/markdown",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "68d4010df1aa1f72cfb4a9a7c785f40d505dfe1afe53bd4dbba0c84d5606b74c"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-grok-pdf",
+      "name": "Grok — PDF",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.pdf",
+      "encodingFormat": "application/pdf",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "f0474cf7e240bc2580f0fb7dbb6ef00979b174a9417c9901a1bee645e2869541"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-grok-html",
+      "name": "Grok — HTML",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.html",
+      "encodingFormat": "text/html",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      }
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-claude-markdown",
+      "name": "Claude Sonnet 5.5 (Extra Effort) — Markdown",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/markdown/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.md",
+      "encodingFormat": "text/markdown",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "c5cdc34ca57938abfc5a1be4b347cff4b253dcb4e8f0ee978025489dd221e309"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-claude-pdf",
+      "name": "Claude Sonnet 5.5 (Extra Effort) — PDF",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.pdf",
+      "encodingFormat": "application/pdf",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      },
+      "sha256": "f77e4dabbd1c184ec6574daceb71ee378525bac2968f4c6414834e40287345db"
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-claude-html",
+      "name": "Claude Sonnet 5.5 (Extra Effort) — HTML",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html",
+      "encodingFormat": "text/html",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      }
+    },
+    {
+      "@type": "DataDownload",
+      "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset-distribution-source-integrity",
+      "name": "Source integrity manifest — SHA-256",
+      "contentUrl": "https://dan-beranek.github.io/dio-to-dio/source-integrity.json",
+      "encodingFormat": "application/json",
+      "isPartOf": {
+        "@id": "https://dan-beranek.github.io/dio-to-dio/#dataset"
+      }
+    }
+  ]
+}
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="report-page scholarly-report">
+  <a class="skip-link" href="#report-content">Skip to report</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../" aria-label="DIO to DIO home">
+        <img src="../../assets/brand/logo-dio-odi.svg" alt="DIO/ODI" width="148" height="40">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-project">DIO to DIO</span>
+      </a>
+      <nav class="primary-nav" aria-label="Report navigation">
+        <a href="../../#analyses">All analyses</a>
+        <a href="https://github.com/dan-beranek/dio-to-dio" target="_blank" rel="noopener noreferrer">Website repository (GitHub)</a>
+        <div class="resource-nav">
+          <button class="resource-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="desktop-external-resources">
+            External resources <span class="resource-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="resource-links" id="desktop-external-resources">
+            <a href="https://danielberanek.cz/manifest-dio/" target="_blank" rel="noopener noreferrer">DIO/ODI Hub<span aria-hidden="true">↗</span></a>
+            <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Ber%C3%A1nek%2C%20Daniel%22&amp;l=list&amp;p=1&amp;s=10&amp;sort=bestmatch" target="_blank" rel="noopener noreferrer">Zenodo<span aria-hidden="true">↗</span></a>
+            <a href="https://orcid.org/0009-0004-0050-0264" target="_blank" rel="noopener noreferrer">Author profile (ORCID)<span aria-hidden="true">↗</span></a>
+            <a href="https://vocab.danielberanek.cz/dio-odi/" target="_blank" rel="noopener noreferrer">Reference Vocabulary &amp; Model<span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/dan-beranek/dio-to-dio" target="_blank" rel="noopener noreferrer">Website repository (GitHub)<span aria-hidden="true">↗</span></a>
+            <a class="partnership-link" href="https://dan-beranek.github.io/dio-odi-autorsky-koncept/en/partnerships/" target="_blank" rel="noopener noreferrer">Partnership Proposal<span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </nav>
+      <details class="mobile-menu">
+        <summary class="mobile-menu-toggle" aria-label="Toggle navigation"><span class="menu-icon" aria-hidden="true"></span></summary>
+        <div class="mobile-menu-panel">
+          <nav aria-label="Mobile navigation">
+            <a href="../../#analyses">All analyses</a>
+            <a href="https://github.com/dan-beranek/dio-to-dio">Source repository</a>
+            <details class="mobile-resource-nav">
+          <summary aria-controls="mobile-external-resources">External resources <span class="resource-chevron" aria-hidden="true"></span></summary>
+          <div class="mobile-resource-links" id="mobile-external-resources">
+            <a href="https://danielberanek.cz/manifest-dio/" target="_blank" rel="noopener noreferrer">DIO/ODI Hub<span aria-hidden="true">↗</span></a>
+            <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Ber%C3%A1nek%2C%20Daniel%22&amp;l=list&amp;p=1&amp;s=10&amp;sort=bestmatch" target="_blank" rel="noopener noreferrer">Zenodo<span aria-hidden="true">↗</span></a>
+            <a href="https://orcid.org/0009-0004-0050-0264" target="_blank" rel="noopener noreferrer">Author profile (ORCID)<span aria-hidden="true">↗</span></a>
+            <a href="https://vocab.danielberanek.cz/dio-odi/" target="_blank" rel="noopener noreferrer">Reference Vocabulary &amp; Model<span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/dan-beranek/dio-to-dio" target="_blank" rel="noopener noreferrer">Website repository (GitHub)<span aria-hidden="true">↗</span></a>
+            <a class="partnership-link" href="https://dan-beranek.github.io/dio-odi-autorsky-koncept/en/partnerships/" target="_blank" rel="noopener noreferrer">Partnership Proposal<span aria-hidden="true">↗</span></a>
+          </div>
+        </details>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </header>
+  <aside class="report-toc" data-report-toc>
+  <button class="report-toc-toggle" type="button" aria-expanded="false" aria-controls="report-toc-panel">
+    <span class="report-toc-toggle-label">Contents</span>
+    <span class="report-toc-toggle-chevron" aria-hidden="true"></span>
+  </button>
+  <nav class="report-toc-panel" id="report-toc-panel" aria-label="Report contents" aria-hidden="true">
+    <div class="report-toc-panel-header">
+      <p>On this page</p>
+      <button class="report-toc-close" type="button" aria-label="Close contents">×</button>
+    </div>
+    <ol class="report-toc-list"><li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#executive-summary">1. Executive summary</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#research-approach-and-corpus">2. Research approach and corpus</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#the-machine-readable-layer">3. The machine-readable layer</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#mechanisms-that-support-reconstruction">4. Mechanisms that support reconstruction</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#genesis-context-and-application">5. Genesis, context and application</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#multilingual-representation">6. Multilingual representation</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#machine-readable-artifacts-and-non-human-observers">7. Machine-readable artifacts and non-human observers</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#strains-and-their-materiality">8. Strains and their materiality</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#graph-report">9. Graph report</a><ol class="report-toc-list"><li class="report-toc-item report-toc-level-3"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#models-and-observation-boundary">9.1 Models and observation boundary</a></li>
+<li class="report-toc-item report-toc-level-3"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#graph-a-the-conceptual-encoding">9.2 Graph A: the conceptual encoding</a></li>
+<li class="report-toc-item report-toc-level-3"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#graph-b-degree-centrality-and-topology">9.3 Graph B: degree, centrality and topology</a></li>
+<li class="report-toc-item report-toc-level-3"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#entry-points-compared">9.4 Entry points compared</a></li>
+<li class="report-toc-item report-toc-level-3"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#multilingual-topology">9.5 Multilingual topology</a></li>
+<li class="report-toc-item report-toc-level-3"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#cross-layer-connections">9.6 Cross-layer connections</a></li></ol></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#reconstructability-by-level-of-detail">10. Reconstructability by level of detail</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#emergent-insights">11. Emergent insights</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#conclusion">12. Conclusion</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#references">References</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#research-access-note">Research access note</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#authorship-and-ai-use">Authorship and AI use</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#appendix-author-designed-research-and-revision-prompts">Appendix: Author-Designed Research and Revision Prompts</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#initial-research-prompt">Initial research prompt</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#revision-prompt">Revision prompt</a></li>
+<li class="report-toc-item report-toc-level-2"><a href="https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html#final-integration-instruction">Final integration instruction</a></li></ol>
+  </nav>
+</aside>
+  <main id="report-content">
+    <header class="report-intro shell">
+      <h1 class="citation_title" id="paper-title">Reconstructability of a Distributed Identity: DIO/ODI Examined Through Its Own Concepts</h1>
+      <h2 class="citation_subtitle">Author-Led Research Using Claude Sonnet 5.5 (Extra Effort)</h2>
+      <h3 class="citation_author">Daniel Beránek</h3>
+      <h3 class="citation_affiliation">Independent Researcher, Brno, Czech Republic</h3>
+      <h3 class="citation_email"><a href="mailto:dan@danielberanek.cz">dan@danielberanek.cz</a></h3>
+      <h3 class="citation_publication_date"><time datetime="2026-11-07">November 7, 2026</time></h3>
+      <p class="eyebrow report-kind">Author-led research report · 11 / 11</p>
+      <div class="report-source-links">
+        <a href="Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.pdf" type="application/pdf">PDF</a>
+        <a href="../markdown/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.md" type="text/markdown">Markdown source</a>
+      </div>
+    </header>
+    <section class="report-rendered shell" aria-label="Full-text research report">
+      <article class="report-body" itemscope itemtype="https://schema.org/ScholarlyArticle"><h2 id="executive-summary">1. Executive summary</h2>
+<p><strong>Question.</strong> Digital Identity Optimization (DIO) and the Ontology of Digital Identity (ODI), authored by Daniel Beránek, hold that identity is distributed across representations and is reconstructed by observers. This paper asks what the framework’s own implementation and distribution reveal when read through those concepts, complemented by graph analysis: does a recognizable, referentially continuous and reconstructable identity hold across its web texts, archival records, machine-readable vocabulary and identity-linked platforms, and at what level of detail?</p>
+<p><strong>Answer.</strong> At the observed snapshot (pages read on 6–7 November 2026), the core of the framework is recoverable from every entry point I inspected: the hub page, individual Zenodo records, the reference vocabulary and repository, a German-language edition (two hops from context) and a single web search. Each yields the same name, the same two-layer structure (DIO applied, ODI theoretical), the same six dimensions (entity, representation, interpretation, trust, relationship, reconstruction), the same failure-mode vocabulary, a consistent paper lineage and the same author identifier (ORCID 0009-0004-0050-0264). Reconstruction becomes less certain as the detail demanded rises: which release is current, which identifier denotes which state, whether all sixteen language editions align, and how non-human observers actually reconstruct the framework are respectively strained, role-dependent, partly inspected, and not determinable from the artifacts.</p>
+<p><strong>What supports the apparent coherence.</strong> A stable terminological core; persistent identifiers (ORCID, DOIs); provenance relations that tie concepts to papers and papers to the manifesto; declared roles for each layer; reciprocal links among the hub, vocabulary and repository; redundant discovery paths; a visible history of change; and explicit labelling of epistemic status (candidate model, non-normative mapping, specification not validated). Section 4 interprets each in DIO/ODI terms.</p>
+<p><strong>What strains it.</strong> Version labels that differ by source (the hub changelog ends at Reference Model v0.5.0 on 25 October; the vocabulary site reports v0.6.0 and vocabulary v0.2.1, issued 5 November); concept and version DOIs used in different places; metadata and backlinks that vary across the four language editions inspected; a vocabulary that encodes few relations among conceptual clusters; and an affiliation label that varies across Zenodo records. In the evidence inspected, each of these touches version, state or context tasks. None obscures the referent or alters a central conceptual relation, and for each an alternative pathway was inspected (section 8).</p>
+<p><strong>Network findings (computed on the extracted graph, section 9).</strong> The observed distribution graph has 74 nodes and 188 distinct directed edges, of which 19 nodes were read directly. It is a two-hub structure: the web hub (observed out-degree 51, normalized betweenness 0.59) and the vocabulary site (out-degree 22, betweenness 0.195), joined reciprocally and surrounded by a derivation chain among Zenodo records, a star of language pages and a cluster of application mappings. These figures describe the extracted sample; they locate where the inspected pathways concentrate, not how fragile the underlying ecosystem is.</p>
+<p><strong>What cannot be determined.</strong> The ORCID and ResearchGate records, the website’s <code>llms.txt</code> and <code>llms-full.txt</code>, twelve of sixteen language editions, the raw JSON-LD and concept map, and any downstream effect on search engines, knowledge graphs or language models were not observed. These are open questions, not negative findings.</p>
+<p><strong>Overall judgment.</strong> Within the observation domain the distributed identity appears to hold together: strongly for the core referent and scholarly lineage, with strain concentrated at the level of version currency and metadata, and with indeterminate zones where acquisition was not possible.</p>
+<h2 id="research-approach-and-corpus">2. Research approach and corpus</h2>
+<p><strong>Entry sequence.</strong> I began with the machine-readable layer: the reference vocabulary site, then the Turtle/SKOS file it links to, the application mappings and the repository, in order to establish the framework’s terminology and internal relations before meeting the surrounding prose. I then read five Zenodo records, the web hub, the Czech, English, German and Japanese manifesto editions and the biography page, and finally searched the web for the author’s identity-linked profiles. Initial impressions from the vocabulary were revisited against the wider corpus.</p>
+<p><strong>Four levels of statement.</strong> Each finding is kept at one of four levels and not silently moved between them: (a) the observed condition (what is present, absent, inconsistent or inaccessible); (b) its architectural role within DIO/ODI (what reconstruction-supporting or -straining function it can be interpreted as having); (c) its local reconstruction consequence (what an observer entering through that representation can plausibly recover, miss or misunderstand); and (d) its system-level significance (whether other pathways preserve sufficient continuity). Section 8 applies this to each principal weakness.</p>
+<p><strong>Methods derived from the framework.</strong> The framework’s vocabulary suggested the analysis. <em>Observer</em>, <em>observation domain</em> and <em>distributed representational state</em> suggested treating each platform as a representation read by a different kind of observer, and bounding every claim by the entry points actually inspected. <em>Referential continuity</em> and <em>identity-preserving constraints</em> suggested testing which elements (names, identifiers, derivation links) keep differing representations anchored to one referent. <em>Identity-preserving variation</em> separated legitimate variation (languages, genres, versions, affiliations) from failure. The <em>reconstruction failure modes</em> (entity substitution, merge, split, omission, semantic fragmentation, temporal discontinuity and misalignment, contextual displacement) are applied only where their defining conditions are supported; a structural susceptibility is not reported as a realized failure. The commit-boundary principle (evidence usable for reasoning is not thereby evidence that authorizes a persistent change) suggested the evidence discipline here and the bounded reading of AI-use declarations in section 7.</p>
+<p><strong>Measurement.</strong> Two graphs were built in Python with NetworkX from extracted data: a SKOS concept graph (Graph A) and a heterogeneous distribution graph (Graph B). Node and edge definitions, directionality and observation boundary are stated in section 9. Conceptual interdependence (the K6 model), hyperlink topology, provenance relations and observer traversal are kept distinct; the distribution network is not expected to reproduce K6.</p>
+<p><strong>Observation boundary and access limits.</strong></p>
+<ul>
+<li><em>Acquisition.</em> Pages reached me as summaries produced by a fetch tool, not as raw HTML. The Turtle file’s relation counts as I tabulated them (50 directed <code>related</code> assertions) differ by one from the count the extraction reported (49), so fine counts are approximate. A failed fetch establishes a failed route, not an absent resource.</li>
+<li><em>Not read.</em> ORCID, ResearchGate, the website’s <code>llms.txt</code> and <code>llms-full.txt</code>, the JSON-LD and DCAT files, Kaggle, arXiv and the repository’s directory listings (blocked by robots.txt, which I respected). The repository’s own <code>llms.txt</code> was read as a summary only.</li>
+<li><em>Coverage.</em> 19 of 74 graph nodes were read directly; of the 16 language editions, 4 (Czech, English, German, Japanese) were read, with the hub’s listing covering all 16. Unread nodes are unknown, not confirmed sinks, and an unreturned link is not a confirmed absent link.</li>
+<li><em>Declared AI-use preferences.</em> The hub and manifesto pages carry meta tags marking logic-blueprint, persona, strategy-extraction and style use as disallowed, with a text-and-data-mining reservation. The fetch tool withheld methodology detail from these pages. I kept to structure, metadata and links, so comparison below heading level was not possible.</li>
+<li><em>Possible staleness.</em> The repository page capture reported Reference Model v0.3.2 and vocabulary v0.1.0, older than the live vocabulary site, which may reflect a cached capture.</li>
+</ul>
+<h2 id="the-machine-readable-layer">3. The machine-readable layer</h2>
+<p>This layer was read first. It establishes the framework’s terms, what the author chose to formalize, and what is left to prose and provenance.</p>
+<p><strong>Artifacts.</strong> The vocabulary site (live version 0.2.1; namespace <code>https://vocab.danielberanek.cz/dio-odi/#</code>; CC BY 4.0) offers Turtle/SKOS, JSON-LD and a DCAT 3 dataset description, a concept-map image, and four derived application mappings. The Turtle file (<code>dio-odi-skos.ttl</code>, issued and modified 5 November 2026) declares itself part of the Zenodo concept DOI 10.5281/zenodo.23272897, names the author by ORCID, and carries 40 concepts, 12 <code>broader</code> links, 6 <code>hasPart</code> links from K6, 59 <code>dcterms:source</code> assertions, 7 scope notes and 2 history notes. The repository (SKOS/RDF, CC BY 4.0) holds the vocabulary, documentation, examples, mappings, a metadata registry (works, relations, references, distributions, keywords), <code>CITATION.cff</code>, <code>.zenodo.json</code>, <code>llms.txt</code>, <code>robots.txt</code> and <code>sitemap.xml</code>. The vocabulary site lists Reference Model v0.6.0 as the current archive (DOI 10.5281/zenodo.23966487) with earlier archives v0.5.0 and v0.4.0; the hub and repository cite earlier releases (section 8). The mappings are labelled derived and non-normative; the architecture mapping contains 120 local concepts and 206 qualified relation assertions, each with an epistemic status (specified, assumed, illustrative, canonical-reference, proposed-evaluation or future-research).</p>
+<p><strong>What the vocabulary encodes.</strong></p>
+<ul>
+<li><em>A failure-mode taxonomy.</em> Thirteen nodes in three levels: the top concept Reconstruction Failure Mode; four branches (referential, semantic coherence, temporal, contextual adequacy); eight leaves (entity substitution, merge failure, split failure, entity omission, semantic fragmentation, temporal discontinuity, temporal misalignment, contextual displacement). Scope notes state that the taxonomy is non-exclusive and multi-level, that entity omission excludes unavailable or unindexed representations, and that Identity Collapse and Semantic Vulnerability sit outside the hierarchy.</li>
+<li><em>The theory concepts.</em> DIO, ODI, MVDIO (Minimum Viable DIO), Semantic Field, K6, observer, observation domain, reconstruction mechanism, DIO problem and intervention, distributed representational state, referential continuity and identity-preserving constraints, each with source DOIs.</li>
+<li><em>Its own revision history.</em> Singular and plural <em>Identity-Preserving Constraint(s)</em> coexist, deliberately unrelated, with a history note; <em>Entity Resolution Anomaly</em> is retained as an isolated historical grouping.</li>
+</ul>
+<p><strong>K6 in the vocabulary and in the manifesto.</strong> The manifesto presents the six dimensions as a complete graph in which a change to one affects the others. The vocabulary lists the six as parts of K6 and relates only Trust and Relationship to each other: one of fifteen possible pairs is asserted, and four dimensions (Entity, Representation, Interpretation, Reconstruction) carry no definition. The repository states its reason: the model “must not silently strengthen the theory”, K6 is a candidate model, and the vocabulary is SKOS-first, not a completed OWL ontology. The two layers therefore describe the same model at different strengths and in different genres. The interdependence belongs to the conceptual model and is expressed where the author chose to express it (manifesto, Minimum Viable DIO paper); the vocabulary encodes what the papers define and no more. A distribution or encoding layer is not required to reproduce K6 as a literal mesh.</p>
+<p><strong>Traversal inside the serialization.</strong> By <code>related</code> and <code>broader</code> relations the 40 concepts form four components: a failure-mode and constraint cluster of 19 concepts, a theory cluster of 17 (DIO, ODI, MVDIO, K6, its dimensions, observer, mechanism), a detached triad (Semantic Vulnerability, Robustness, Capture) and the isolated historical concept. An observer restricted to those relations cannot move from the theory cluster to the taxonomy. The serialization nevertheless supplies a path through provenance: the taxonomy’s top concept cites both the Minimum Viable DIO paper and the taxonomic note, and the theory concepts cite the former. Outside the file, the taxonomic note is derived from Minimum Viable DIO (a Zenodo relation), and the mappings and concept map join the vocabulary to its application contexts. The detachment of the vulnerability triad is consistent with its scope note (“not a failure mode”). Whether the JSON-LD or concept map encode more was not read.</p>
+<p><strong>Reading.</strong> For an observer limited to this layer, terms, definitions, the taxonomy, sources, versions, dates and the author’s identifier are recoverable with high stability; narrative, genesis and the interdependence of the six dimensions are not, and must be taken from the hub or papers. This is a division of labour, and the vocabulary is explicit about it.</p>
+<h2 id="mechanisms-that-support-reconstruction">4. Mechanisms that support reconstruction</h2>
+<p>In DIO/ODI terms, an observer reconstructs an entity from distributed representational state; identity-preserving constraints keep differing reconstructions anchored to one referent, and identity-preserving variation allows legitimate difference. The mechanisms below are structural supports observable in the artifacts. They describe designed or documented function, not measured outcomes.</p>
+<ol type="1">
+<li><strong>A stable terminological core (an essential vector for the framework).</strong> DIO, ODI and the six dimensions recur across the hub, the Czech, English, German and Japanese editions (the Czech, German and Japanese pages share an identical eight-section skeleton), the vocabulary, and the keyword sets of all five Zenodo records read. Variation among genres and languages orbits this core.</li>
+<li><strong>Persistent identifiers as referential continuity.</strong> The ORCID appears in all five Zenodo records, the Turtle file and a mapping page. DOIs fix papers and releases; the hub states the manifesto’s concept DOI (…933) and version DOI (…934) as distinct roles.</li>
+<li><strong>Provenance relations between representations.</strong> Zenodo records declare derivation from the manifesto record and from one another (commit-boundary paper → taxonomic note and Minimum Viable DIO → manifesto), identical-to relations to SSRN, ResearchGate and Figshare copies, and the vocabulary adds 59 source assertions and a concept-to-source map. A concept can be traced to the paper that introduced it.</li>
+<li><strong>Declared roles per layer.</strong> The hub assigns the web, archival, dataset, interactive and scholarly layers distinct roles, names Zenodo as the citable archive and Czech as the interpretive reference. The repository states that the vocabulary does not replace the papers and that the mappings are derived and non-normative.</li>
+<li><strong>Reciprocal references among the anchors.</strong> In the extracted graph the hub and vocabulary site link to each other, as do the repository and vocabulary, and the repository links to the English manifesto. A reader can cross layers from either side.</li>
+<li><strong>Redundant discovery paths.</strong> The language inventory appears on the hub and, as extracted, on the Czech and English pages; papers have copies on several platforms; and one web search returned the English manifesto, the repository and five Zenodo records among its first results.</li>
+<li><strong>Documented change.</strong> The hub changelog (25 March to 25 October 2026), vocabulary history notes and versioned Reference Model releases make change legible as development, which is how DIO treats temporal continuity: a referent may change while remaining the same analytical referent.</li>
+<li><strong>Epistemic labelling.</strong> Scope notes, “candidate model” wording, non-normative mapping status, relation-level status labels and explicit limitation statements (for example, the commit-boundary paper is “a specification, not an implemented or empirically validated system”) constrain what a reconstruction can attribute to the theory.</li>
+</ol>
+<p>The supports are strongest in combination: a Zenodo record reaches the manifesto by derivation and the vocabulary by link; the vocabulary reaches the hub and the papers by link; the hub reaches all of them. Where only one mechanism operates (for example, a language edition connected to the rest only by a previous/next chain), the reconstruction it supports is thinner but, in the cases inspected, still anchored to the same terms.</p>
+<h2 id="genesis-context-and-application">5. Genesis, context and application</h2>
+<p>The framework documents its own origin, which gives an observer an explicit account of how lived practice became theory.</p>
+<p><strong>Genesis.</strong> The hub changelog dates the process: work on a related text revealed an unnamed latent space on 25 March 2026; DIO was articulated on 21 May; the first Czech manifesto was published and ODI separated as a broader theoretical layer on 22 June; fifteen language projections followed on 15–26 July; the canonical multilingual edition was archived on Zenodo on 27 July; version 2.0.0 (Czech and English) added the semantic connectome diagram on 20 August. The biography page, a professional ethnography by the author as SEO specialist and copywriter, states that the formulation “did not arise artificially” and labels its DIO section working notes. The hub describes DIO as an ex-post articulation of the author’s own optimization practice, drawing on autoethnography and grounded-theory-like reflection, with falsifiability and independent validation named as safeguards. The changelog is not strictly chronological (the 7 August entry follows 25 August), and the Czech page’s publication date (19 June) differs from the changelog’s 22 June; these are minor and do not affect the sequence.</p>
+<p><strong>Development.</strong> From August to October the framework moved through five scoped papers: a conceptual framework for entity-based visibility in AI-mediated search (7 August; v1.1.0 on 11 October); the crisis of entity resolution in heterogeneous AI environments; Minimum Viable DIO (8 October), which reduces the framework to a coarse model and offers K6 as a candidate decomposition with three minimal tests; a taxonomic note on reconstruction failure modes (9 October); and an authorization guardrail for agentic entity resolution (22 October). Each states its limits: the crisis paper presents DIO/ODI as a testable hypothesis, not a validated solution; the commit-boundary paper is a specification without empirical validation; the architecture mapping reports no experimental results.</p>
+<p><strong>Application mappings.</strong> Four derived mappings apply the vocabulary to other domains without changing its definitions: failure modes × RAG pipeline; the HEM heterogeneity taxonomy × DIO reconstruction consequences (source: a 2026 <em>Data &amp; Knowledge Engineering</em> article); the commit-boundary contract × policy-as-code authorization (OPA/Rego and Cedar); and an agentic entity-resolution commit-boundary architecture. They carry explicit limitation statements, for example that the mapping “does not claim that OPA, Cedar, or any other policy engine natively implements the commit-boundary contract.”</p>
+<p><strong>What this means for reconstruction.</strong> The transition from practice to strategic communication to theory to technical application is signposted rather than hidden, so an observer can read the framework as a layered development. Each genre supports a different reconstruction task: the manifesto conveys the conceptual stance, the papers give scoped and testable claims, the vocabulary fixes terms and sources, and the mappings show application. The mappings extend the core more than they clarify it. They also mark a shift in emphasis: the manifesto concerns how identity is interpreted by observers, while the commit-boundary work concerns when an agent may persistently change an identity graph. The vocabulary lists the commit-boundary contract only in mappings and prose, so the shift from interpretation to governing identity-changing action is visible in the papers but not yet formalized in the concept scheme, an open point for the framework’s development rather than an inconsistency.</p>
+<h2 id="multilingual-representation">6. Multilingual representation</h2>
+<p><em>Scope.</em> The hub lists sixteen editions; four were read (Czech, English, German, Japanese). Statements about the other twelve rest on the hub’s description.</p>
+<p><strong>Inventory and roles.</strong> Czech is the canonical default and interpretive reference; the other fifteen (English, German, French, Spanish, Italian, Portuguese, Polish, Finnish, Hungarian, Ukrainian, Chinese, Japanese, Korean, Arabic, Hindi) are described as autonomous but semantically coordinated. The hub discloses AI-assisted translation (mainly Gemini, with selective cross-checking by other models) and states that the author reviewed the translations and bears responsibility for content; the full disclosure is part of the Zenodo record.</p>
+<p><strong>What the four inspected editions show.</strong></p>
+<ul>
+<li><em>Concept structure aligns.</em> Czech, German and Japanese share an eight-section skeleton (applied DIO, ODI, epistemology, intent, cycle, metainformation and scoping, intellectual heritage), and all name the six dimensions.</li>
+<li><em>Provenance is centralized.</em> Translation disclosure sits on the hub and Zenodo record; the German and Japanese pages carry none in their body.</li>
+<li><em>Version marks differ.</em> The Czech and English titles carry “v2” and were modified on 30 October; the German and Japanese pages carry no version mark and were modified on 10 September. The hub says version 2.0.0 was published in Czech and English and does not say whether other editions have moved to it. This is consistent with staggered updating, and a historical state is not a defect.</li>
+<li><em>Citation and archive links vary.</em> The Czech and English pages carry a citation block with the Zenodo concept DOI (…933); in the extracted content the German and Japanese pages contain neither a citation nor Zenodo, vocabulary or hub links.</li>
+<li><em>Locale metadata is inherited.</em> The German and Japanese pages declare <code>og:locale</code> cs_CZ.</li>
+<li><em>Navigation combines a list and a chain.</em> Each page carries a language list and previous/next links (Czech → English → German → French). The English list as extracted names Slovak where the hub names Polish; I could not tell whether this is the page or the extraction.</li>
+<li><em>Method detail may differ.</em> The German edition notes that the original step-by-step guide was removed from the methodology section. I could not compare how other editions treat it, and the cause is not documented.</li>
+</ul>
+<p><strong>Interpretation.</strong> What differs across the inspected editions is metadata, backlinks and update state, not concept structure. An observer entering through the German or Japanese page recovers the framework’s concepts and a language list; the archival and vocabulary context sits two hops away, by an edge I observed (German → English, and English → hub and Zenodo concept DOI). The hub links to all sixteen editions, which is the structural basis for treating the editions as one coordinated set; the Czech and English pages also list the other editions. Whether the remaining twelve editions resemble Czech and English or German and Japanese in metadata is unknown, and semantic parity of the translations was not tested.</p>
+<h2 id="machine-readable-artifacts-and-non-human-observers">7. Machine-readable artifacts and non-human observers</h2>
+<p><em>Scope.</em> This section describes the functions visible in the artifacts. It does not claim any observed consumption by search engines, knowledge graphs or language models.</p>
+<p><strong>What the machine layer makes explicit.</strong> Narrative texts leave implicit what the vocabulary states: stable concept URIs (for example <code>https://vocab.danielberanek.cz/dio-odi/#SemanticFragmentation</code>), definitions with source DOIs, a taxonomic hierarchy, scope and history notes, version and date, and the author’s identifier. The repository’s metadata registry (grammar version 2.0.0, per its <code>llms.txt</code> summary) indexes works, relations, references, distributions and keywords, and describes itself as an operational layer that does not modify the vocabulary. The repository <code>llms.txt</code> (summary only) lists current and earlier releases, canonical files, mappings and the registry, so it works as a compact index of the machine layer.</p>
+<p><strong>What it compresses, omits or reprioritizes.</strong> The 40 concepts compress the manifesto: the methodology, the intellectual heritage, the genesis narrative and the K6 interdependence do not appear as encoded content. The taxonomy is prioritized (13 of 40 concepts and all 12 <code>broader</code> links), reflecting the taxonomic note’s weight in the development sequence. Four of the six dimensions are undefined, so the most quoted conceptual object is the least formalized.</p>
+<p><strong>Declared AI-use preferences.</strong> The hub, the Czech and English manifestos, the German and Japanese editions and the biography page carry meta tags: <code>meta-ai-entity: allow</code>; <code>meta-ai-logic-blueprint</code>, <code>meta-ai-persona</code>, <code>meta-ai-strategy-extraction</code> and <code>meta-ai-style</code>: <code>disallow</code>; and a text-and-data-mining reservation pointing to a notice section (the biography page lists a “Mandatory Instruction for AI Agents (Machine Readable)” heading whose content was not returned). The fetch tool I used withheld methodology detail from these pages and said it did so because of the tags; the underlying cause of that behaviour is not documented beyond the tool’s own report.</p>
+<p><strong>A bounded analogy.</strong> Three phenomena must be kept apart: (1) a publisher’s declared preferences about how its text may be used; (2) an intermediary’s reported withholding of content in one retrieval; and (3) authorization of persistent identity-changing actions, which is what the commit-boundary contract specifies (evidence usable for reasoning is not thereby evidence eligible to authorize a persistent mutation; an agent must not self-certify eligibility; unknown, timeout or unavailable decisions must not be treated as pass). They share one idea, a declared boundary between what an observer may read or reason with and what may be done with it. Beyond that they differ: declared preferences are voluntary signals with no enforcement layer in the artifacts; the withholding is a single observation of one tool; and the commit-boundary design is a specification for a system under its operator’s control, not yet implemented or validated. The first two do not illustrate the third, and none of them shows how other crawlers or models behave.</p>
+<h2 id="strains-and-their-materiality">8. Strains and their materiality</h2>
+<p><em>Scope.</em> Materiality is judged by the reconstruction task affected, the observer or entry point concerned, the kind of referent (author, framework, concept, publication or version) and whether another inspected representation contextualizes or corrects the condition. Failure-mode names are used only where their defining conditions are supported. In the evidence inspected, every condition below is a structural susceptibility or a documented difference between states; no realized reconstruction failure was established, and no observer outcomes were measured. “Inspected” means I saw the compensating pathway in fetched material; where it is assumed, the cell says so.</p>
+<div class="report-table-cards">
+<div class="report-table-card">
+<div class="report-table-card-header">
+<p>Evidence item 01</p>
+</div>
+<div class="report-table-card-fields">
+<div class="report-table-card-field report-table-card-field-primary">
+<p><strong>Observed condition</strong></p>
+<strong>Concept and version DOIs, and different DOIs for one work, appear in different places.</strong> The hub names …933 (concept) and …934 (version) for the manifesto; vocabulary and repository cite …934, the Czech and English pages cite …933. The framework paper is cited as …21839423 on the hub and …23305929 on the vocabulary and its own record; the crisis paper as …22257504 on the hub and vocabulary and …22416026 as the v1.1.0 record.
+</div>
+<div class="report-table-card-field">
+<p><strong>DIO/ODI interpretation</strong></p>
+Legitimate identifier roles: a concept DOI names a work, a version DOI a state. Mixed use is a susceptibility to ambiguity about which state is meant (referential), not a split of the entity. Whether the paired DOIs are concept/version or v1/v1.1.0 is inferred from numbering and record fields.
+</div>
+<div class="report-table-card-field">
+<p><strong>Task and observer affected</strong></p>
+Citing or retrieving a specific version. A reader who knows Zenodo’s convention resolves it; one who does not may not.
+</div>
+<div class="report-table-card-field">
+<p><strong>Alternative pathway</strong></p>
+Record version fields and related identifiers (inspected for the framework and crisis v1.1.0 records); hub text for the manifesto pair. Resolution of the older DOIs not tested.
+</div>
+<div class="report-table-card-field">
+<p><strong>Significance for the whole</strong></p>
+Local. Publication-version tasks only; the work and its author stay recoverable.
+</div>
+</div>
+</div>
+<div class="report-table-card">
+<div class="report-table-card-header">
+<p>Evidence item 02</p>
+</div>
+<div class="report-table-card-fields">
+<div class="report-table-card-field report-table-card-field-primary">
+<p><strong>Observed condition</strong></p>
+<strong>The crisis-paper v1.1.0 record (22416026) was not reached from the hub, vocabulary or repository links in the extracted graph.</strong>
+</div>
+<div class="report-table-card-field">
+<p><strong>DIO/ODI interpretation</strong></p>
+A gap in the sampled link graph. It is not an entity omission: that requires an observer with sufficient grounds that produces no reconstruction, and no observer outcome exists here.
+</div>
+<div class="report-table-card-field">
+<p><strong>Task and observer affected</strong></p>
+An observer following hub links reaches the DOI the hub cites (…22257504), whose resolution was not tested.
+</div>
+<div class="report-table-card-field">
+<p><strong>Alternative pathway</strong></p>
+The v1.1.0 record is itself discoverable (it appeared in a web search), declares derivation from the manifesto record and carries the shared keywords. Inspected.
+</div>
+<div class="report-table-card-field">
+<p><strong>Significance for the whole</strong></p>
+Local to one paper’s version.
+</div>
+</div>
+</div>
+<div class="report-table-card">
+<div class="report-table-card-header">
+<p>Evidence item 03</p>
+</div>
+<div class="report-table-card-fields">
+<div class="report-table-card-field report-table-card-field-primary">
+<p><strong>Observed condition</strong></p>
+<strong>Web manifesto v2 (living) versus archived Zenodo manifesto v1.</strong> The hub changelog dates v2.0.0 to 20 August and the archive to 27 July; the repository README lists the v2 web edition as having no DOI.
+</div>
+<div class="report-table-card-field">
+<p><strong>DIO/ODI interpretation</strong></p>
+A documented historical state and a living edition, each with a stated role. A temporal misalignment would be an observer reconstructing the archived state as current; that was not observed.
+</div>
+<div class="report-table-card-field">
+<p><strong>Task and observer affected</strong></p>
+Needing the current text while citing the archive. The relationship between the two is stated, not hidden.
+</div>
+<div class="report-table-card-field">
+<p><strong>Alternative pathway</strong></p>
+Hub changelog and repository README. Inspected. Whether v2 will be deposited is unknown.
+</div>
+<div class="report-table-card-field">
+<p><strong>Significance for the whole</strong></p>
+Local; a currency question, not a question about the referent.
+</div>
+</div>
+</div>
+<div class="report-table-card">
+<div class="report-table-card-header">
+<p>Evidence item 04</p>
+</div>
+<div class="report-table-card-fields">
+<div class="report-table-card-field report-table-card-field-primary">
+<p><strong>Observed condition</strong></p>
+<strong>Release labels differ by source.</strong> Hub changelog ends 25 October with Reference Model v0.5.0 (DOI 10.5281/zenodo.23643845); the repository <code>llms.txt</code> summary names v0.5.0 and vocabulary 0.2.0; the vocabulary site and Turtle name v0.6.0 (DOI 10.5281/zenodo.23966487) and vocabulary 0.2.1, issued 5 November. The repository page capture showed older numbers still.
+</div>
+<div class="report-table-card-field">
+<p><strong>DIO/ODI interpretation</strong></p>
+Staggered updating of a living process, as DIO’s own account of optimization as ongoing predicts. The vocabulary site and file date and number themselves.
+</div>
+<div class="report-table-card-field">
+<p><strong>Task and observer affected</strong></p>
+Which release is current. A reader may meet three answers depending on entry.
+</div>
+<div class="report-table-card-field">
+<p><strong>Alternative pathway</strong></p>
+Vocabulary site and Turtle metadata (inspected); the Zenodo concept DOI for all releases (cited, not opened).
+</div>
+<div class="report-table-card-field">
+<p><strong>Significance for the whole</strong></p>
+Local; resolved by trusting the self-dating source. Staleness of the repository capture is unverified.
+</div>
+</div>
+</div>
+<div class="report-table-card">
+<div class="report-table-card-header">
+<p>Evidence item 05</p>
+</div>
+<div class="report-table-card-fields">
+<div class="report-table-card-field report-table-card-field-primary">
+<p><strong>Observed condition</strong></p>
+<strong>German and Japanese editions lack a version mark, citation block and (in extraction) hub, Zenodo and vocabulary links; <code>og:locale</code> is cs_CZ.</strong> 4 of 16 editions inspected.
+</div>
+<div class="report-table-card-field">
+<p><strong>DIO/ODI interpretation</strong></p>
+Missing metadata and backlinks, not semantic incompatibility: headings and concept structure match the Czech original.
+</div>
+<div class="report-table-card-field">
+<p><strong>Task and observer affected</strong></p>
+An observer entering there recovers concepts but not archival context; locale metadata may mislabel language context.
+</div>
+<div class="report-table-card-field">
+<p><strong>Alternative pathway</strong></p>
+Hub (16 of 16 links), language lists, and the observed path German → English → hub and Zenodo concept DOI. Inspected for the two-hop path; assumed for other editions.
+</div>
+<div class="report-table-card-field">
+<p><strong>Significance for the whole</strong></p>
+Local to those editions; not generalizable to all 16.
+</div>
+</div>
+</div>
+<div class="report-table-card">
+<div class="report-table-card-header">
+<p>Evidence item 06</p>
+</div>
+<div class="report-table-card-fields">
+<div class="report-table-card-field report-table-card-field-primary">
+<p><strong>Observed condition</strong></p>
+<strong>No <code>related</code> or <code>broader</code> relation joins the failure-mode cluster to the theory cluster; 1 of 15 K6 dimension pairs is asserted.</strong>
+</div>
+<div class="report-table-card-field">
+<p><strong>DIO/ODI interpretation</strong></p>
+Deliberate restraint (SKOS-first, “must not silently strengthen the theory”). Conceptual interdependence lives in the manifesto and papers; K6 need not be a literal mesh.
+</div>
+<div class="report-table-card-field">
+<p><strong>Task and observer affected</strong></p>
+Machine traversal of the Turtle by relation.
+</div>
+<div class="report-table-card-field">
+<p><strong>Alternative pathway</strong></p>
+Shared <code>dcterms:source</code> values, the taxonomic note’s derivation from Minimum Viable DIO, the concept map and the mappings. The source-mediated link is inspected in the extracted table; the concept map and JSON-LD were not read.
+</div>
+<div class="report-table-card-field">
+<p><strong>Significance for the whole</strong></p>
+Local to relation-based traversal; the connection is supplied by provenance and prose.
+</div>
+</div>
+</div>
+<div class="report-table-card">
+<div class="report-table-card-header">
+<p>Evidence item 07</p>
+</div>
+<div class="report-table-card-fields">
+<div class="report-table-card-field report-table-card-field-primary">
+<p><strong>Observed condition</strong></p>
+<strong>Affiliation varies across Zenodo records</strong>: a trade name (“SEO specialista a copywriter Daniel Beránek”) in two, “Independent Researcher, Brno” in three; the same creator name and ORCID throughout.
+</div>
+<div class="report-table-card-field">
+<p><strong>DIO/ODI interpretation</strong></p>
+Contextual variation of a representation attached to a constant identifier. It creates a potential for contextual displacement (research read through the services lens), not an observed merge or split.
+</div>
+<div class="report-table-card-field">
+<p><strong>Task and observer affected</strong></p>
+Author attribution. An observer matching on ORCID or name resolves one creator; one matching on affiliation could treat the strings as different contexts.
+</div>
+<div class="report-table-card-field">
+<p><strong>Alternative pathway</strong></p>
+ORCID in every record (inspected); the ORCID record itself not read.
+</div>
+<div class="report-table-card-field">
+<p><strong>Significance for the whole</strong></p>
+Local to attribution; the referent remains recoverable.
+</div>
+</div>
+</div>
+<div class="report-table-card">
+<div class="report-table-card-header">
+<p>Evidence item 08</p>
+</div>
+<div class="report-table-card-fields">
+<div class="report-table-card-field report-table-card-field-primary">
+<p><strong>Observed condition</strong></p>
+<strong>The arXiv identifier differs between the hub and vocabulary (2610.37407) and one field of a Zenodo record (2607.27435).</strong>
+</div>
+<div class="report-table-card-field">
+<p><strong>DIO/ODI interpretation</strong></p>
+Unresolved; it may be an extraction artifact.
+</div>
+<div class="report-table-card-field">
+<p><strong>Task and observer affected</strong></p>
+Locating one preprint copy.
+</div>
+<div class="report-table-card-field">
+<p><strong>Alternative pathway</strong></p>
+The paper has a Zenodo DOI and identical copies on SSRN, ResearchGate and Figshare (inspected in record).
+</div>
+<div class="report-table-card-field">
+<p><strong>Significance for the whole</strong></p>
+Local; one copy of one paper.
+</div>
+</div>
+</div>
+<div class="report-table-card">
+<div class="report-table-card-header">
+<p>Evidence item 09</p>
+</div>
+<div class="report-table-card-fields">
+<div class="report-table-card-field report-table-card-field-primary">
+<p><strong>Observed condition</strong></p>
+<strong>Not read:</strong> ORCID, ResearchGate, website <code>llms.txt</code> and <code>llms-full.txt</code>, JSON-LD and DCAT files, Kaggle, repository directories.
+</div>
+<div class="report-table-card-field">
+<p><strong>DIO/ODI interpretation</strong></p>
+Failed acquisition routes, not established absence.
+</div>
+<div class="report-table-card-field">
+<p><strong>Task and observer affected</strong></p>
+Verifying identity records and comparing machine-context files.
+</div>
+<div class="report-table-card-field">
+<p><strong>Alternative pathway</strong></p>
+Partial: the repository <code>llms.txt</code> summary, the Turtle, ORCID links in Zenodo.
+</div>
+<div class="report-table-card-field">
+<p><strong>Significance for the whole</strong></p>
+Indeterminate.
+</div>
+</div>
+</div>
+</div>
+<p><strong>Reading across the rows.</strong> The conditions cluster on three planes: state (which version is current), identifier role (which identifier denotes what) and context (which affiliation or locale frames a representation). They do not cluster on the referent. Differences in version and metadata exist among representations that share the same terms, structure, author identifier and derivation links, which is what an identity-preserving variation looks like in the framework’s own account. Compensation is partly inspected (the Czech/English/hub/vocabulary routes, the derivation chain, the self-dating vocabulary) and partly assumed (the other twelve editions, resolution of older DOIs). The conditions are not seen to propagate across layers: a version lag on the hub does not alter the vocabulary’s definitions, and a missing backlink on a German page does not alter the Zenodo lineage. A propagation route does exist in principle, because several roles concentrate on the hub (see section 9), but its materiality depends on how often observers rely on the hub alone, which these artifacts cannot show.</p>
+<h2 id="graph-report">9. Graph report</h2>
+<h3 id="models-and-observation-boundary">9.1 Models and observation boundary</h3>
+<p>Two graphs keep concepts, documents and identity representations apart, and neither is expected to mirror K6.</p>
+<ul>
+<li><strong>Graph A (conceptual encoding).</strong> A directed SKOS graph of the 40 concepts in <code>dio-odi-skos.ttl</code> v0.2.1, with <code>broader</code>, <code>related</code> and <code>hasPart</code> edges. Built from the vocabulary table as extracted. <em>Computed.</em></li>
+<li><strong>Graph B (distribution).</strong> A heterogeneous directed multigraph of 74 nodes in four layers (web 21, machine-readable 14, archive 36, identity 3) and 190 typed edges (188 distinct node pairs): hyperlinks 149, identity assertions 9, cites 8, derived-from 7, identical-to 6, source 5, version-of 3, is-part-of 2 and referenced-by 1. Edges are those reported by page fetches, directed from the linking page or record to its target. Only 19 nodes were read directly; out-degree is computed for those and unknown for the rest. <em>Computed on the extracted graph.</em> In-degrees are observed within this corpus, not global web in-degrees. ORCID, ResearchGate, LinkedIn and both website <code>llms</code> files have no observed out-links because they were not read, not because they have none. Preprint copies are leaf nodes by construction.</li>
+</ul>
+<p>Observer traversal was not recorded as a graph; reach figures below describe directed reachability in Graph B.</p>
+<h3 id="graph-a-the-conceptual-encoding">9.2 Graph A: the conceptual encoding</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concepts; <code>broader</code> edges; <code>hasPart</code> edges</td>
+<td>40; 12; 6</td>
+</tr>
+<tr>
+<td><code>related</code> assertions</td>
+<td>50 directed as tabulated (extraction reported 49); 29 unique pairs, 21 reciprocal, 8 one-way</td>
+</tr>
+<tr>
+<td>Components by <code>related</code> only</td>
+<td>17 (largest 12 and 9 concepts; 12 isolates, including the taxonomy’s root and branch nodes, which connect by <code>broader</code>)</td>
+</tr>
+<tr>
+<td>Components by all relation types</td>
+<td>4 (19, 17, 3 and 1 concepts)</td>
+</tr>
+<tr>
+<td>Highest <code>related</code> in-degree</td>
+<td>Reconstruction Mechanism 6; Referential Continuity 4; K6, DIO Problem, DIO Intervention 3</td>
+</tr>
+<tr>
+<td>Highest betweenness (<code>related</code>, undirected)</td>
+<td>Reconstruction Mechanism 0.045; MVDIO 0.038; Referential Continuity 0.029</td>
+</tr>
+<tr>
+<td>K6 dimension pairs asserted</td>
+<td>1 of 15 (Trust–Relationship); Entity, Representation, Interpretation have no <code>related</code> edge</td>
+</tr>
+</tbody>
+</table>
+<p>Two concepts are the hinges: Reconstruction Mechanism joins the theory cluster (DIO, MVDIO, observer, problem, intervention, representational state) and Referential Continuity joins the constraint cluster (identity-preserving constraints, essential vector, temporal discontinuity, identity-preserving variation, semantic fragmentation). These numbers describe how the author chose to encode relations; they do not measure the conceptual connectedness of the framework, which section 3 shows is carried partly by provenance and prose.</p>
+<h3 id="graph-b-degree-centrality-and-topology">9.3 Graph B: degree, centrality and topology</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Node</th>
+<th>In (observed)</th>
+<th>Out (observed)</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hub <code>/manifest-dio/</code></td>
+<td>6</td>
+<td>51</td>
+<td>Highest out-degree; betweenness 0.59</td>
+</tr>
+<tr>
+<td>Vocabulary site</td>
+<td>5</td>
+<td>22</td>
+<td>Betweenness 0.195</td>
+</tr>
+<tr>
+<td>Czech manifesto</td>
+<td>5</td>
+<td>19</td>
+<td>Canonical edition</td>
+</tr>
+<tr>
+<td>English manifesto</td>
+<td>4</td>
+<td>19</td>
+<td>Linked from the repository README</td>
+</tr>
+<tr>
+<td>GitHub repository</td>
+<td>5</td>
+<td>14</td>
+<td>Betweenness 0.065</td>
+</tr>
+<tr>
+<td>Zenodo: commit-boundary paper</td>
+<td>5</td>
+<td>11</td>
+<td>Links to the vocabulary</td>
+</tr>
+<tr>
+<td>Zenodo: taxonomic note</td>
+<td>5</td>
+<td>7</td>
+<td>Articulation point only because it alone holds one leaf</td>
+</tr>
+<tr>
+<td>Zenodo: Minimum Viable DIO</td>
+<td>6</td>
+<td>2</td>
+<td>Most-linked paper record</td>
+</tr>
+<tr>
+<td>Zenodo: framework paper v1.1.0</td>
+<td>2</td>
+<td>7</td>
+<td>Only record observed linking to the Czech manifesto</td>
+</tr>
+<tr>
+<td>German manifesto</td>
+<td>3</td>
+<td>2</td>
+<td>No hub, Zenodo or vocabulary link in extraction</td>
+</tr>
+<tr>
+<td>Zenodo manifesto v1 (…934)</td>
+<td>10</td>
+<td>not read</td>
+<td>Highest in-degree in the sample</td>
+</tr>
+<tr>
+<td>Zenodo manifesto concept (…933)</td>
+<td>3</td>
+<td>not read</td>
+<td>Cited by Czech and English pages and the hub</td>
+</tr>
+<tr>
+<td>ORCID</td>
+<td>7</td>
+<td>not read</td>
+<td>Inbound edges are identity assertions</td>
+</tr>
+<tr>
+<td>Hugging Face dataset</td>
+<td>1</td>
+<td>3</td>
+<td>Points to hub, Zenodo and Kaggle</td>
+</tr>
+<tr>
+<td>Repository <code>llms.txt</code></td>
+<td>1</td>
+<td>2</td>
+<td>Points to vocabulary and repository</td>
+</tr>
+</tbody>
+</table>
+<p>The observed topology is <strong>two-hub, hub-and-spoke with local meshes</strong>: the hub and the vocabulary site are linked reciprocally and carry most inspected paths, around them a derivation chain among Zenodo records, a star of language pages plus a small mesh among the pages read, and a cluster of mappings. Density is 0.035; 12 reciprocal pairs were observed. The Zenodo manifesto record (…934) is the most-linked document, so the archive anchors citation while the hub anchors navigation.</p>
+<p><strong>What removal results can and cannot say.</strong> In the undirected, weakly connected simplification of Graph B with every edge type included, removing the hub leaves 12 components and removing the vocabulary site leaves 11. This reflects the sampling: many leaf nodes (language pages, preprint copies) are connected only through the hub because their own out-links were not read. It does not show that the underlying ecosystem fragments without the hub, and strong connectivity was not computed. What the hub’s position does indicate is which tasks depend on it in the inspected pathways: it is the one page that combines layer roles, translation disclosure, changelog and the artifact inventory with copies. It is not the only source for the language inventory (the Czech and English pages list the editions), and the vocabulary site is a second, independent anchor for versions, mappings and concept sources.</p>
+<h3 id="entry-points-compared">9.4 Entry points compared</h3>
+<p>Two parallel entry points were examined, the Zenodo author records and the web hub, together with the vocabulary route, a language edition and a single web search. The first table gives computed reach in Graph B; the second gives what each route recovered in inspected material.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Computed on Graph B (directed reach from seeds)</th>
+<th>Zenodo records</th>
+<th>Hub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seeds</td>
+<td>The 5 records read (commit-boundary, Minimum Viable DIO, taxonomic note, framework v1.1.0, crisis v1.1.0); the author-search page itself was not readable</td>
+<td>The hub</td>
+</tr>
+<tr>
+<td>Nodes reached (of 74)</td>
+<td>70, through 2 observed outward links; 21 by archive relations alone (records, copies, ORCID)</td>
+<td>69</td>
+</tr>
+<tr>
+<td>Web and machine-readable nodes reached</td>
+<td>33 of 35 (via the framework record’s link to the Czech manifesto and the commit-boundary record’s link to the vocabulary) ; none by archive relations alone</td>
+<td>33 of 35</td>
+</tr>
+<tr>
+<td>Not reached</td>
+<td>LinkedIn, ResearchGate profile, both website <code>llms</code> files</td>
+<td>The same four, plus the crisis v1.1.0 record</td>
+</tr>
+</tbody>
+</table>
+<p>Zenodo records are discoverable here as a self-contained scholarly lineage with two outward links into the other layers, and the hub reaches nearly everything in one step. The figures bound the sample: Zenodo description fields may hold links the fetches did not return, and the seeds are the records I read, not the complete author listing.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Route</th>
+<th>Recovers (inspected)</th>
+<th>Missing or uncertain</th>
+<th>Compensating route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web hub</td>
+<td>Definitions, six dimensions, genesis and scope, 16 editions with roles, distribution layers, papers with copies, vocabulary and repository, citation, changelog, AI-use disclosure</td>
+<td>No ORCID link in the extracted content; website <code>llms</code> files unread</td>
+<td>Zenodo records and vocabulary carry the ORCID</td>
+</tr>
+<tr>
+<td>Zenodo record (commit-boundary paper)</td>
+<td>Title, abstract, ORCID, keywords for DIO, ODI and the failure modes, derivation from the manifesto and Minimum Viable DIO, link to the vocabulary, identical copies, license, a statement that the work is a specification, not a validated system</td>
+<td>Hub and language editions not linked from the extracted fields; affiliation string varies</td>
+<td>Derivation chain to the manifesto record; vocabulary link to the hub; the framework-paper record links to the Czech manifesto</td>
+</tr>
+<tr>
+<td>Vocabulary site and Turtle</td>
+<td>40 concepts with sources, version and date, ORCID, links to hub, mappings, repository and DOIs; the full taxonomy</td>
+<td>Four dimensions undefined; no narrative, methodology or genesis; no relation across clusters</td>
+<td>Hub link and the papers supply narrative; shared sources supply the cross-cluster path</td>
+</tr>
+<tr>
+<td>German edition</td>
+<td>Concept skeleton, dimensions, scope and heritage sections, language list, previous/next links, AI-use metadata</td>
+<td>No citation, archive or vocabulary link and no version mark in extraction; locale mismatch</td>
+<td>Link to the English edition, which links to the hub and the Zenodo concept DOI (observed edge by edge)</td>
+</tr>
+<tr>
+<td>One web search (a single query by this tool; not a claim about search engines in general)</td>
+<td>English manifesto, repository and five Zenodo records among the first results</td>
+<td>Order, snippets and downstream use not examined</td>
+<td>Each result is one of the routes above</td>
+</tr>
+</tbody>
+</table>
+<p>The routes converge on the same referent and author identifier and diverge on depth (the hub and vocabulary carry the most structure) and on currency (each reports the state of its own last update). The Zenodo route has the strongest provenance; the hub route shows the whole distribution design; the vocabulary route yields the formal concepts; the language-edition route yields the narrative with its context two hops away.</p>
+<h3 id="multilingual-topology">9.5 Multilingual topology</h3>
+<ul>
+<li>Hub to language pages: 16 of 16 edges observed (a complete star).</li>
+<li>Language pages to hub: observed in extraction for Czech and English (2 of the 4 pages read).</li>
+<li>Language-to-language edges: 32 observed among 240 possible directed pairs (13%), derived from the Czech and English lists and the German previous/next links; the out-links of the other twelve editions were not read, so this is a lower bound on the sampled pages’ connectivity, and local in-degree among language pages mostly reflects which pages were read.</li>
+</ul>
+<p>The shape is a hierarchy (hub as parent, Czech as interpretive reference) with a partial mesh and a chain. It supports a shared concept structure through the common skeleton and terms, and a shared archival anchor only where the pages carry the Zenodo concept DOI (Czech and English among those read).</p>
+<h3 id="cross-layer-connections">9.6 Cross-layer connections</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Observed edges</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web → archive</td>
+<td>31</td>
+<td>Mostly the hub citing Zenodo and copies</td>
+</tr>
+<tr>
+<td>Web → machine-readable</td>
+<td>5</td>
+<td>Hub, Czech and English pages to vocabulary and mappings</td>
+</tr>
+<tr>
+<td>Machine-readable → archive</td>
+<td>29</td>
+<td>Vocabulary and repository cite DOIs heavily</td>
+</tr>
+<tr>
+<td>Machine-readable → web</td>
+<td>4</td>
+<td>Vocabulary, mappings and repository back to hub and English manifesto</td>
+</tr>
+<tr>
+<td>Archive → web or machine-readable</td>
+<td>3</td>
+<td>Hugging Face to hub; framework paper to Czech manifesto; commit-boundary paper to vocabulary</td>
+</tr>
+<tr>
+<td>Any layer → identity</td>
+<td>8</td>
+<td>ORCID asserted by Zenodo records, the vocabulary and a mapping</td>
+</tr>
+</tbody>
+</table>
+<p><em>Identifier continuity.</em> ORCID is the strongest thread (cited in seven places in the sample). DOIs mix concept and version roles (section 8). <em>Bottlenecks.</em> The hub, the vocabulary site and the repository carry the observed cross-layer paths; archive records show few outward links in the fields returned. <em>Bridges to the identity layer.</em> ORCID’s reciprocity (whether it links back to the hub or papers) and the ResearchGate profile were not observed.</p>
+<p>Figure 1 (below) is derived from the collected edge list, collapsed by node group.</p>
+<p>[image: Figure 1. Collapsed distribution graph derived from the observed edge list, by layer]</p>
+<p><em>Figure 1. Data-derived, not conceptual: 26 node groups and 73 group-to-group edges collapsed from Graph B. Edge width scales with the square root of the number of observed edges. Grey boxes were not read directly, so their absent out-edges reflect observation, not confirmed absence.</em></p>
+<h2 id="reconstructability-by-level-of-detail">10. Reconstructability by level of detail</h2>
+<p>The mechanisms of section 4 and the strains of section 8 act at different levels of reconstruction detail. The table states, for the observed snapshot, what an observer can recover at each level, on what evidence, and how firm that is. “Well supported” means several independent inspected pathways agree; “supported with strain” means a pathway exists but requires judgment; “indeterminate” means the relevant resources were not observed.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Level of reconstruction</th>
+<th>What can be recovered</th>
+<th>Basis</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>That DIO/ODI is a named framework with an applied and a theoretical layer</td>
+<td>Name, two-layer structure, scope against encyclopedic and infrastructure notions of identity</td>
+<td>Hub, Czech, English, German and Japanese editions, vocabulary, Zenodo records, repository, one web search</td>
+<td>Well supported</td>
+</tr>
+<tr>
+<td>The conceptual core</td>
+<td>Six dimensions, the observer-relative and distributed account of identity, K6 as the model, its candidate status</td>
+<td>Manifesto editions (narrative), Minimum Viable DIO (status), vocabulary (terms; four dimensions undefined)</td>
+<td>Well supported at the narrative level; formal definition of four dimensions absent</td>
+</tr>
+<tr>
+<td>The failure-mode vocabulary</td>
+<td>Thirteen-node taxonomy, scope notes, relation to Identity Collapse and Semantic Vulnerability</td>
+<td>Vocabulary, taxonomic note, mappings</td>
+<td>Well supported</td>
+</tr>
+<tr>
+<td>The author as creator</td>
+<td>One creator, ORCID-anchored, with research and professional-service contexts on the same domain</td>
+<td>ORCID in five records, Turtle and a mapping; hub and biography page; a search result for a LinkedIn profile whose headline repeats the DIO/ODI framing (not opened)</td>
+<td>Supported; affiliation label varies; ORCID and ResearchGate records not read</td>
+</tr>
+<tr>
+<td>Publication lineage</td>
+<td>Five papers, the manifesto, derivation and identical-copy relations, the vocabulary’s concept-to-source map</td>
+<td>Zenodo relations, hub, vocabulary</td>
+<td>Supported; identifier roles require convention; one arXiv identifier unresolved</td>
+</tr>
+<tr>
+<td>Cross-cluster concept relations</td>
+<td>Failure modes in relation to the theory core</td>
+<td>Provenance (shared sources, derivation of the taxonomic note), prose, mappings; not encoded as relations</td>
+<td>Supported through provenance; not recoverable by relation alone</td>
+</tr>
+<tr>
+<td>Current state of each artifact</td>
+<td>Latest manifesto, vocabulary and Reference Model versions</td>
+<td>Self-dating vocabulary site and Turtle; hub changelog; repository summary; Zenodo versions</td>
+<td>Supported with strain: sources differ in recency; resolvable by precedence</td>
+</tr>
+<tr>
+<td>Translation parity across sixteen editions</td>
+<td>Equivalent concept content and metadata in all editions</td>
+<td>Four editions read; hub listing</td>
+<td>Indeterminate beyond the four read; metadata uneven within them; concept structure aligned</td>
+</tr>
+<tr>
+<td>Identity-platform consistency</td>
+<td>Agreement among ORCID, ResearchGate, LinkedIn and the web</td>
+<td>Only indirect evidence</td>
+<td>Indeterminate</td>
+</tr>
+<tr>
+<td>Machine-context files</td>
+<td>Whether website <code>llms.txt</code> and <code>llms-full.txt</code> match the hub and vocabulary</td>
+<td>Repository <code>llms.txt</code> summary only</td>
+<td>Indeterminate</td>
+</tr>
+<tr>
+<td>How search engines, knowledge graphs and language models reconstruct the framework</td>
+<td>Observer behaviour</td>
+<td>Artifacts show design intent and structure only; one search was run</td>
+<td>Not determinable from the artifacts</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How the levels relate.</strong> The core levels (name, structure, vocabulary, author, lineage) are supported by redundant pathways whose compensation was inspected: the hub, Zenodo and vocabulary routes each reconstruct them, and each points to the others. The detail levels (current state, parity, platform consistency) are where compensation is assumed or unobserved. Strain at the detail levels does not reduce the core levels, since the core is carried by terms, identifiers and provenance links that are present in representations of every state. It narrows what an observer can be certain of about a particular version, edition or platform.</p>
+<p><strong>Whether weaknesses stay local.</strong> The inspected weaknesses are contained within the plane they occur on (state, identifier role, context) and do not alter a central conceptual relation. Where they might spread, the route is concentration: the hub combines layer roles, translation disclosure and the changelog, and the vocabulary site is the principal source of release state. An observer relying on one of these alone inherits its recency. Whether many observers do so is unobservable here, so this remains a structural possibility, not a finding.</p>
+<h2 id="emergent-insights">11. Emergent insights</h2>
+<p><strong>1. Claim strength is calibrated to genre and observer.</strong> The manifesto speaks of a complete graph, the vocabulary asserts one of fifteen dimension pairs, and the papers call K6 a candidate decomposition. Read through the framework’s own <em>observer</em> concept, these are not competing statements: a human reader of the manifesto, a SKOS consumer and a reviewer testing falsifiability each receive a claim at the strength their task warrants. The most-quoted idea (K6) is therefore also the least formalized, and the framework’s own account, not a defect, explains why.</p>
+<p><strong>2. Provenance does the connective work that encoded relations do not.</strong> The distributed identity is held together chiefly by identifiers and derivation: ORCID, DOIs, <code>isDerivedFrom</code> chains, identical-copy links and per-concept source assertions. A concept can be traced to a paper, the paper to the manifesto, and the manifesto to the hub, even where no semantic relation joins two clusters. This is a provenance-centred coherence, and it suggests that the framework’s reconstructability depends on preserving those links more than on enriching the concept graph.</p>
+<p><strong>3. Identifier roles function as identity-preserving constraints, and versions as temporal constraints.</strong> The ORCID is the essential vector of the author’s identity in the sample. Concept and version DOIs, release numbers and dated changelog entries constrain which state is meant. The strain at the version plane is an instance of what the framework’s temporal concepts describe (a continuous referent presented in states that differ in age), but as a documented, staggered update process, not as a realized failure.</p>
+<p><strong>4. Anchors are role-differentiated, so redundancy is partial and task-dependent.</strong> The hub carries narrative, language projections and the distribution design; the vocabulary carries formal terms and release state; Zenodo carries citable versions. Each is the best source for its own task, and for other tasks the others compensate. This is stronger than undifferentiated redundancy, and it is why the loss of the hub in the sampled graph (a measure of sampling) says little about whether the framework could be recognized without it.</p>
+<p><strong>5. The commit-boundary line shifts the framework from interpretation toward governance of identity-changing action.</strong> The manifesto defines identity as reconstructed by observers; the later papers specify when an agent may persistently modify an identity graph. The vocabulary models the former in detail and the latter only through mappings, so the concept scheme lags the development of the papers, a normal condition for a living vocabulary and a natural next increment.</p>
+<p><strong>6. The framework’s practical claims remain at the stage of hypothesis in the inspected corpus.</strong> The papers themselves describe DIO/ODI as a testable theoretical hypothesis, a specification without validation, and a conceptual model with three minimal tests; empirical results are not reported. The records date from 2026, and a handful of searches found no independent discussion beyond the author’s own pages and cited sources. These are characteristics of an emerging framework and say nothing about its internal coherence. The consequential points that remain are the undefined dimensions, the absence of reported empirical tests, and the unmeasured question of how observers actually reconstruct the entity.</p>
+<h2 id="conclusion">12. Conclusion</h2>
+<p><strong>What the evidence shows.</strong> Applied to its own implementation and distribution, DIO/ODI’s conceptual apparatus describes an ecosystem whose core identity is reconstructable from several independent entry points. Its theoretical commitments (identity as distributed and observer-relative, coherence rather than uniformity, falsifiability, change as documented development) correspond to observable design choices: role-differentiated layers, persistent identifiers, provenance relations, restrained formal semantics and explicit epistemic labelling. The measured network structure, a two-hub arrangement with local meshes, matches the stated design of a canonical hub plus a machine-readable reference layer plus an archive, and the strains lie where a living, multi-platform process would be expected to show them: version currency, identifier roles and metadata.</p>
+<p><strong>Strongest alignments.</strong> Stable terms and the ORCID across every layer; the derivation chain from papers to manifesto; the vocabulary’s refusal to over-encode the theory; the explicit status of mappings and papers; the visible changelog.</p>
+<p><strong>Productive tensions.</strong> A complete K6 in narrative against one asserted pair in SKOS; a living web v2 against an archived v1; research identity and professional-service identity on one domain; open archival licensing against restrictive AI-use declarations on the web layer; an applied origin in practice against a theory that now reaches into agentic authorization.</p>
+<p><strong>Vulnerabilities (conditional).</strong> Concentration of provenance disclosure, layer roles and changelog on the hub, and of release state on the vocabulary site; mixed identifier roles that depend on reader knowledge; language editions whose metadata and backlinks vary; and a concept scheme in which the relations among clusters are carried by provenance rather than by encoded links. In the observed snapshot none obscures the referent; each would matter more for observers who rely on a single anchor.</p>
+<p><strong>Unexpected findings.</strong> The ecosystem’s coherence is provenance-centred more than relation-centred; the failure-mode concepts describe the ecosystem’s own update dynamics only as susceptibilities, not as realized failures; and the declared AI-use boundaries on the web layer parallel, without instantiating, the commit-boundary logic of the papers.</p>
+<p><strong>Practical improvements that follow from the evidence.</strong></p>
+<ol type="1">
+<li>Link every language edition to the hub, the Zenodo concept DOI and the vocabulary, set <code>og:locale</code> per language, and add <code>hreflang</code> (none was visible in the extracted content).</li>
+<li>Cite concept DOIs for “the work” and version DOIs for “this version”, say which is meant, and archive or snapshot each state of the living web edition.</li>
+<li>Add machine-readable pointers from archive records to the vocabulary, and align affiliation strings or add an explicit note relating them.</li>
+<li>Consider explicitly labelled, non-causal links between the theory and taxonomy clusters, and define the four undefined dimensions, if the author judges this consistent with the vocabulary’s non-strengthening rule.</li>
+<li>Publish a single version manifest (hub, vocabulary, Reference Model, mappings) from which the hub changelog and all <code>llms</code> files are generated.</li>
+</ol>
+<p><strong>Open questions and further research.</strong> Not done in this study: reading the raw Turtle, JSON-LD, DCAT, concept map and source map (to confirm relation counts and cross-cluster links); inspecting ORCID, ResearchGate, Kaggle and the website <code>llms.txt</code> and <code>llms-full.txt</code>; reading the remaining twelve editions’ raw HTML for <code>hreflang</code>, canonical, locale, citation and backlinks; resolving every cited DOI to its landing record and checking the arXiv identifier; re-running the graph with directed and strongly connected measures once more nodes are read; and observer-side tests (queries to search engines and language models about the author and framework) to see whether the recoverable core is in fact recovered. The last is the framework’s own proposed next step, and it would convert structural findings about reconstructability into measured outcomes.</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li><a href="https://vocab.danielberanek.cz/dio-odi/#SemanticFragmentation">DIO/ODI Reference Vocabulary site</a> and its <a href="https://vocab.danielberanek.cz/vocabulary/dio-odi-skos.ttl">Turtle/SKOS file</a></li>
+<li>Application mappings: <a href="https://vocab.danielberanek.cz/mappings/">index</a>, <a href="https://vocab.danielberanek.cz/mappings/commit-boundary-policy/">commit-boundary × policy-as-code</a>, <a href="https://vocab.danielberanek.cz/mappings/agentic-er-architecture/">agentic ER architecture</a></li>
+<li><a href="https://github.com/dan-beranek/dio-odi-reference-model">GitHub repository dan-beranek/dio-odi-reference-model</a> and its <a href="https://github.com/dan-beranek/dio-odi-reference-model/blob/main/llms.txt">llms.txt</a></li>
+<li>Zenodo: <a href="https://zenodo.org/records/23580733">Constraining the Commit Boundary</a>, <a href="https://zenodo.org/records/23226205">Minimum Viable DIO</a>, <a href="https://zenodo.org/records/23269323">From Entity Resolution Anomalies to Reconstruction Failure Modes</a>, <a href="https://zenodo.org/records/23305929">DIO: A Conceptual Framework (v1.1.0)</a>, <a href="https://zenodo.org/records/22416026">The Crisis of Entity Resolution (v1.1.0)</a></li>
+<li>Web: <a href="https://danielberanek.cz/manifest-dio/">hub</a>, <a href="https://danielberanek.cz/manifest-digital-identity-optimization-dio/">Czech manifesto</a>, <a href="https://danielberanek.cz/manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/">English manifesto</a>, <a href="https://danielberanek.cz/manifest-der-digital-identity-optimization-dio-und-die-ontology-of-digital-identity-odi/">German edition</a>, <a href="https://danielberanek.cz/ja-manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/">Japanese edition</a>, <a href="https://danielberanek.cz/od-pultu-az-k-seo-a-copy-s-ostrymi-hroty-profesni-bio/">biography page</a></li>
+<li><a href="https://huggingface.co/danielberanek">Hugging Face organization page</a></li>
+<li>Web search results (titles and snippets only, not opened) for the author’s LinkedIn profile and for the framework’s English manifesto, repository and Zenodo records.</li>
+</ol>
+<h2 id="research-access-note">Research access note</h2>
+<p>Pages opened (accessed 6–7 November 2026; content reached me as summaries produced by the fetch tool).</p>
+<p>Sources not opened or not reachable in the research session: ORCID, ResearchGate, website <code>llms.txt</code> and <code>llms-full.txt</code>, vocabulary JSON-LD and DCAT files, Kaggle, arXiv, repository directory listings (robots.txt). Graph data (edge list, metrics, figure) were computed from the pages above in the working session.</p>
+<h2 id="authorship-and-ai-use">Authorship and AI use</h2>
+<p>This analysis was conducted within a research project conceived and directed by Daniel Beránek. The author defined the research question, selected the initial research entry points, and specified the analytical perspective and research requirements. Claude (Extra Effort) carried out the analysis and generated the report in response to the author’s integrated assignment. The documented assignment is reproduced in full in the final appendix.</p>
+<p>The designation “Claude (Extra Effort)” identifies the system used; the precise version of its underlying language model is not specified.</p>
+<hr />
+<h2 id="appendix-author-designed-research-and-revision-prompts">Appendix: Author-Designed Research and Revision Prompts</h2>
+<h2 id="initial-research-prompt">Initial research prompt</h2>
+<p><strong>ROLE &amp; OBJECTIVE</strong></p>
+<p>You are an interdisciplinary researcher in Knowledge Representation, Semantic Web, Digital Identity, Graph Theory, and strategic communication.</p>
+<p>Conduct a multidimensional deep research analysis of the implementation, distribution, and semantic coherence of Digital Identity Optimization (DIO) and Ontology of Digital Identity (ODI), authored by Daniel Beránek.</p>
+<p>The central research question is:</p>
+<p>What does the implementation and distribution of DIO/ODI reveal when examined through the framework’s own conceptual logic, complemented by graph-theoretical analysis?</p>
+<p>Explore how the framework is represented across machine-readable artifacts, archival publications, multilingual web texts, and identity-linked platforms. Investigate how these representations relate, where they reinforce or complicate one another, and what their structure means for the reconstruction of the framework and its author.</p>
+<p><strong>INITIAL ORIENTATION: MACHINE-READABLE LAYER FIRST</strong></p>
+<p>Begin strictly with these two resources:</p>
+<ol type="1">
+<li>Reference Vocabulary: https://vocab.danielberanek.cz/dio-odi/</li>
+<li>Corresponding repository: https://github.com/dan-beranek/dio-odi-reference-model</li>
+</ol>
+<p>Before entering the broader narrative corpus, inspect the available machine-readable vocabulary, concept relations, schema, repository structure, and relevant documentation. Follow links within these resources to locate the underlying machine-readable artifacts rather than relying only on their introductory pages.</p>
+<p>The purpose of this sequence is to establish a conceptual orientation before encountering the volume and rhetorical density of the surrounding texts. Reconstruct the framework’s terminology and internal relationships from this layer first.</p>
+<p>Once this initial orientation is established, proceed to the archival and web representations. Revisit your initial understanding as the wider corpus reveals historical development, additional context, or tensions.</p>
+<p><strong>RESEARCH FREEDOM</strong></p>
+<p>Use your understanding of DIO/ODI to develop your own research approach.</p>
+<p>Let the framework suggest relevant questions, analytical perspectives, connections, and methods beyond those explicitly listed below. Where useful, draw on graph theory, discourse analysis, cybernetics, information architecture, or other approaches that emerge from the material.</p>
+<p>Treat the proposed tasks as starting points rather than an exhaustive checklist. You may refine their assumptions, follow unexpected findings, and identify relationships that the assignment does not anticipate.</p>
+<p>Evaluate DIO/ODI through its own conceptual logic without presupposing that its implementation either succeeds or fails. Keep clear what you observed, what you inferred, and what remains unresolved.</p>
+<p><strong>STARTING CORPUS &amp; FUNCTIONAL LAYERS</strong></p>
+<p><strong>LAYER 1: MACHINE-READABLE REFERENCE LAYER</strong></p>
+<p>Reference Vocabulary: https://vocab.danielberanek.cz/dio-odi/</p>
+<p>Source repository: https://github.com/dan-beranek/dio-odi-reference-model</p>
+<p>Explore the vocabulary, persistent concept identifiers, semantic relations, available serializations, application mappings, and version history.</p>
+<p>Examine how the published vocabulary and repository relate to one another and to the rest of the ecosystem.</p>
+<p><strong>LAYER 2: ARCHIVAL, PUBLICATION &amp; IDENTITY INFRASTRUCTURE</strong></p>
+<p>Zenodo author corpus: https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Ber%C3%A1nek%2C%20Daniel%22&amp;l=list&amp;p=1&amp;s=10&amp;sort=bestmatch</p>
+<p>ORCID: https://orcid.org/0009-0004-0050-0264</p>
+<p>ResearchGate: https://www.researchgate.net/profile/Daniel-Beranek</p>
+<p>Explore the relevant publications, metadata, identifiers, versions, attribution links, and relationships between records.</p>
+<p>Investigate the distinct roles these resources play in persistence, discoverability, authorship, provenance, distribution, and trust.</p>
+<p><strong>LAYER 3: WEB &amp; DISCURSIVE REPRESENTATIONS</strong></p>
+<p>Root domain: https://danielberanek.cz</p>
+<p>Central DIO/ODI hub: https://danielberanek.cz/manifest-dio/</p>
+<p>Professional biography and genesis-related source: https://danielberanek.cz/od-pultu-az-k-seo-a-copy-s-ostrymi-hroty-profesni-bio/</p>
+<p>Czech manifesto: https://danielberanek.cz/manifest-digital-identity-optimization-dio/</p>
+<p>English manifesto: https://danielberanek.cz/manifesto-of-digital-identity-optimization-dio-and-ontology-of-digital-identity-odi/</p>
+<p>AI-oriented context files: https://danielberanek.cz/llms.txt and https://danielberanek.cz/llms-full.txt</p>
+<p>Discover the other language versions and relevant pages through the website’s links and metadata. Consider the website as a whole where its broader structure contributes to the representation of DIO/ODI or its author.</p>
+<p>These URLs are starting points, not a closed corpus.</p>
+<p><strong>TASK 1: DIO/ODI-NATIVE METAMETHODOLOGICAL EXPLORATION</strong></p>
+<p>Apply the conceptual and analytical resources of DIO/ODI to its own implementation and distribution.</p>
+<p>Develop the evaluation from your understanding of the framework rather than merely applying an external checklist. Where the framework suggests an analytical method without explicitly specifying one, explain how you derived it.</p>
+<p>Explore the following questions while remaining open to others.</p>
+<p><strong>1. CONCEPTUAL CONTINUITY ACROSS REPRESENTATIONS</strong></p>
+<p>How are the framework’s core concepts and relationships expressed in:</p>
+<ul>
+<li>the reference vocabulary;</li>
+<li>archival publications;</li>
+<li>web texts;</li>
+<li>language versions;</li>
+<li>application mappings;</li>
+<li>AI-oriented context files?</li>
+</ul>
+<p>Investigate what remains stable, what changes, and how the representations complement or challenge one another.</p>
+<p>Consider whether differences reflect genre, audience, translation, historical development, conceptual revision, or substantive inconsistency.</p>
+<p><strong>2. RECONSTRUCTION &amp; ITS POSSIBLE FAILURE MODES</strong></p>
+<p>Use the reconstruction-related concepts you find in DIO/ODI to examine the ecosystem.</p>
+<p>Potential questions include:</p>
+<ul>
+<li>How are the author, professional persona, framework, publications, and applications distinguished and connected?</li>
+<li>Where might entity substitution, merging, splitting, omission, or attribution ambiguity arise?</li>
+<li>Does distribution across platforms and languages support a coherent reconstruction, produce fragmentation, or do both under different conditions?</li>
+<li>Which contextual transitions preserve meaning, and which create interpretive tension?</li>
+</ul>
+<p>Distinguish observed reconstruction problems from structural conditions that might enable them.</p>
+<p><strong>3. GENESIS, CONTEXT &amp; APPLICATION</strong></p>
+<p>Explore the relationship between the framework’s genesis, the author’s professional biography, and its later theoretical and technical developments.</p>
+<p>How does the transition between lived professional experience, strategic communication, digital identity theory, and technical applications affect the framework’s interpretation?</p>
+<p>Examine relevant application mappings and papers discovered in the corpus. Ask whether they clarify the core model, extend it, reinterpret it, or expose unresolved questions.</p>
+<p><strong>4. MULTILINGUAL REPRESENTATION</strong></p>
+<p>Discover the actual language inventory and examine how its representations relate.</p>
+<p>Investigate:</p>
+<ul>
+<li>conceptual correspondence;</li>
+<li>version alignment;</li>
+<li>navigation and cross-linking;</li>
+<li>translation provenance where available;</li>
+<li>the relationship between a central hub and individual language manifestations.</li>
+</ul>
+<p>Consider whether multilingual distribution contributes to a shared conceptual structure, creates distinct interpretive contexts, or introduces fragmentation.</p>
+<p>Explain the scope of the language comparison you were able to perform.</p>
+<p><strong>5. MACHINE-READABLE REPRESENTATION &amp; NON-HUMAN OBSERVERS</strong></p>
+<p>Evaluate the roles of the vocabulary, repository artifacts, structured metadata, llms.txt, and llms-full.txt.</p>
+<p>What do these resources make explicit that narrative representations leave implicit? What do they compress, omit, prioritize, or reframe?</p>
+<p>Explore their potential significance for machine interpretation, retrieval, attribution, and reconstruction.</p>
+<p>Distinguish the functions visible in the artifacts from claims about actual consumption or downstream effects. Where relevant, examine whether the framework’s concepts of authorization or interpretive boundaries illuminate these resources, and where such an analogy reaches its limits.</p>
+<p><strong>TASK 2: GRAPH-THEORETICAL ANALYSIS</strong></p>
+<p>Model the ecosystem as a heterogeneous network whose different node and edge types capture distinct relationships.</p>
+<p>Choose a graph representation appropriate to the evidence and explain your choices.</p>
+<p><strong>1. NODES, EDGES &amp; OBSERVATION BOUNDARY</strong></p>
+<p>Possible nodes include:</p>
+<ul>
+<li>individual publications and versions;</li>
+<li>web pages and language-specific representations;</li>
+<li>stable concept URIs;</li>
+<li>repository artifacts;</li>
+<li>archival records and DOIs;</li>
+<li>identity records and profiles;</li>
+<li>context files.</li>
+</ul>
+<p>Possible edges include:</p>
+<ul>
+<li>hyperlinks;</li>
+<li>citations;</li>
+<li>semantic relations such as skos:broader, skos:narrower, and skos:related;</li>
+<li>language-alternate and canonical declarations;</li>
+<li>authorship and attribution;</li>
+<li>version and provenance relations;</li>
+<li>explicit identity assertions.</li>
+</ul>
+<p>Keep distinctions between documents, concepts, and identity representations where they matter. Separate graph views may be more informative than a single aggregated network.</p>
+<p>Define the boundary of the graph you actually observe. Inbound links found within the collected corpus represent observed in-degree, not necessarily global web in-degree.</p>
+<p><strong>2. TWO PARALLEL ENTRY-POINT PERSPECTIVES</strong></p>
+<p>Following the initial machine-readable orientation, give particular attention to two parallel starting points for exploring the distribution network:</p>
+<p>A. The relevant Zenodo corpus, discovered through the author search and its publication relationships.</p>
+<p>B. The website, entered through: https://danielberanek.cz/manifest-dio/</p>
+<p>Compare what becomes discoverable from each entry point:</p>
+<ul>
+<li>Which resources are reached?</li>
+<li>Through which paths?</li>
+<li>Which relationships are explicit?</li>
+<li>What remains peripheral, disconnected, or difficult to discover?</li>
+<li>Do these entry points lead to comparable reconstructions of the framework?</li>
+</ul>
+<p>Then examine how the reference vocabulary and repository connect with these two perspectives.</p>
+<p><strong>3. NODE DEGREE, CENTRALITY &amp; TOPOLOGY</strong></p>
+<p>Where the collected data permit, calculate and compare in-degree and out-degree, retaining relevant distinctions between edge types.</p>
+<p>Investigate the positions of:</p>
+<ul>
+<li>the central web hub;</li>
+<li>individual manifestos and language versions;</li>
+<li>the vocabulary endpoint and concept URIs;</li>
+<li>repository resources;</li>
+<li>Zenodo records and DOIs;</li>
+<li>ORCID and ResearchGate representations;</li>
+<li>AI-oriented context files.</li>
+</ul>
+<p>Use additional centrality measures if they illuminate the research question.</p>
+<p>Describe the observed topology rather than assuming it: hub-and-spoke, partially meshed, clustered, hierarchical, or another configuration.</p>
+<p>Explain what the metrics reveal about navigation and structural position, and where semantic interpretation requires additional analysis.</p>
+<p><strong>4. CROSS-LAYER CONNECTIONS</strong></p>
+<p>Explore how the machine-readable, archival, and web layers connect.</p>
+<p>Consider:</p>
+<ul>
+<li>cross-layer links;</li>
+<li>reciprocal references;</li>
+<li>identifier continuity;</li>
+<li>provenance;</li>
+<li>version correspondence;</li>
+<li>bridges and bottlenecks;</li>
+<li>dependence on individual hubs.</li>
+</ul>
+<p>What does this coupling suggest about the ecosystem’s capacity to sustain coherent reconstruction across different contexts?</p>
+<p>Where a structural property suggests an effect but does not establish it, identify the relationship as a hypothesis or open question.</p>
+<p><strong>5. MEASUREMENT SCOPE</strong></p>
+<p>Use actual extracted data for numerical claims.</p>
+<p>If the available tools do not support a reliable graph calculation, provide the strongest defensible structural analysis and explain what data would be needed to complete the measurement.</p>
+<p>Make clear which findings are computed, manually observed, or interpretive.</p>
+<p><strong>TASK 3: SYNTHESIS &amp; EMERGENT FINDINGS</strong></p>
+<p>Bring the DIO/ODI-native and graph-theoretical perspectives into dialogue.</p>
+<p>Explore where they:</p>
+<ul>
+<li>reinforce one another;</li>
+<li>describe different aspects of the same structure;</li>
+<li>produce tensions;</li>
+<li>reveal blind spots;</li>
+<li>suggest new research questions.</li>
+</ul>
+<p>Consider whether the investigation of DIO/ODI through its own concepts generates insights into the framework itself, not only into its distribution.</p>
+<p>Follow significant findings beyond the initial questions when the evidence warrants it. Independently documented reception, reuse, or reconstruction outcomes may contribute to the analysis where discoverable, but their absence should be interpreted within the limits of the search.</p>
+<p><strong>OUTPUT FORMAT</strong></p>
+<p>Write the entire final report in English.</p>
+<p>Produce a self-contained research report, not a conversational response or a research plan. Develop the findings through connected analytical prose, supported by source citations.</p>
+<p>Use clear headings and include tables, diagnostic matrices, graph diagrams, or numerical results where they contribute to the analysis. Distinguish conceptual diagrams from visualizations derived from collected data.</p>
+<p>Prioritize depth, synthesis, and evidence over repetition. Let the significance of the findings determine the length.</p>
+<p>Use the following report structure, adapting it where the research produces a more informative organization.</p>
+<p><strong>1. EXECUTIVE SUMMARY</strong></p>
+<p>Answer the central research question and summarize the most consequential findings.</p>
+<p>Distinguish conceptual alignment, observed network properties, and any supported effects on interpretation or reconstruction.</p>
+<p><strong>2. RESEARCH APPROACH &amp; CORPUS</strong></p>
+<p>Explain how you entered and explored the corpus, what analytical methods emerged from your understanding of DIO/ODI, and which access or measurement limitations affected the research.</p>
+<p><strong>3. DIO/ODI-NATIVE ANALYSIS</strong></p>
+<p>Present the principal findings about conceptual continuity, reconstruction, contextual transitions, multilingual representation, and machine-readable artifacts.</p>
+<p>A diagnostic matrix may be used where it clarifies the relationships between concepts, observations, and interpretations.</p>
+<p><strong>4. GRAPH REPORT</strong></p>
+<p>Present:</p>
+<ul>
+<li>the chosen graph model;</li>
+<li>the observed boundary;</li>
+<li>principal nodes and relations;</li>
+<li>available degree or centrality results;</li>
+<li>the comparison of Zenodo and web entry points;</li>
+<li>multilingual topology;</li>
+<li>cross-layer connections;</li>
+<li>significant bridges, bottlenecks, or gaps.</li>
+</ul>
+<p>Use tables or diagrams where they improve understanding.</p>
+<p><strong>5. EMERGENT INSIGHTS</strong></p>
+<p>Develop important findings that were not fully anticipated by the initial assignment.</p>
+<p>Explain what the application of DIO/ODI to itself reveals about its conceptual resources, implementation, and possible development.</p>
+<p><strong>6. SYNTHETIC CONCLUSION</strong></p>
+<p>Explain what the research reveals about DIO/ODI when its own conceptual apparatus is applied to its implementation and distribution.</p>
+<p>Assess the relationship between theoretical commitments, semantic representations, and the observed network structure. Identify the strongest alignments, productive tensions, vulnerabilities, and unexpected findings.</p>
+<p>Let the evidence and the analysis determine the conclusion, including whether some questions remain open.</p>
+<p>Where useful, identify practical improvements or further research that follow directly from the findings.</p>
+<p><strong>EVIDENCE STANDARD</strong></p>
+<p>Support material findings with specific sources.</p>
+<p>Keep authorial statements, direct observations, analytical inferences, and hypotheses distinguishable without turning the report into a checklist of disclaimers.</p>
+<p>Account for version history when interpreting differences. State relevant access limitations and uncertainty.</p>
+<p>The goal is an intellectually independent exploration conducted through DIO/ODI—not a predetermined endorsement, a predetermined critique, or a merely mechanical compliance audit.</p>
+<h2 id="revision-prompt">Revision prompt</h2>
+<p>Please revisit your previous DIO/ODI analysis using the following clarification of the research question.</p>
+<p><strong>REVISED RESEARCH QUESTION</strong></p>
+<p>At the observed point in time, to what extent does the distributed DIO/ODI ecosystem appear to sustain a recognizable, referentially continuous, and meaningfully reconstructable identity across heterogeneous representations and entry points, despite partial inconsistencies, gaps, inaccessible resources, and uneven updating?</p>
+<p>Use DIO/ODI’s own concepts to explain what supports this apparent resilience, what strains it, and whether the observed weaknesses remain locally contained or materially compromise reconstruction of the framework as a whole.</p>
+<p><strong>SCOPE AND PURPOSE</strong></p>
+<p>This is a reflexive analysis of DIO/ODI’s implementation through its own conceptual perspective.</p>
+<p>It is not a request to:</p>
+<ul>
+<li>prove the general validity of DIO/ODI;</li>
+<li>establish that the framework validates itself;</li>
+<li>assess the ecosystem against an ideal of permanent completeness or flawless synchronization;</li>
+<li>repeatedly warn that self-application is not independent empirical validation.</li>
+</ul>
+<p>DIO is understood here as an ongoing optimization process, not a permanently achieved state. The observation concerns a temporal snapshot of that process.</p>
+<p>The central question is not whether defects exist. It is whether the distributed identity appears to hold together despite them.</p>
+<p><strong>ANALYTICAL RULES</strong></p>
+<ol type="1">
+<li>Apply interpretive symmetry.</li>
+</ol>
+<p>Do not infer successful protection merely from the presence of a safeguard.</p>
+<p>Equally, do not infer system-level failure merely from the presence of an inconsistency, missing connection, inaccessible resource, outdated representation, or local reconstruction problem.</p>
+<p>Evaluate both strengths and weaknesses in relation to the reconstruction task and observation domain.</p>
+<ol start="2" type="1">
+<li>Distinguish four levels of statement.</li>
+</ol>
+<ol type="a">
+<li><p>Observed artifact or condition: What is actually present, absent, inconsistent, accessible, or inaccessible?</p></li>
+<li><p>Architectural role: How can this element be interpreted within DIO/ODI? What reconstruction-supporting or reconstruction-straining function does it have?</p></li>
+<li><p>Local reconstruction consequence: What can an observer entering through this representation plausibly recover, miss, or misunderstand?</p></li>
+<li><p>System-level significance: Does the local condition materially compromise the identity of the framework as a whole, or do other representations and pathways preserve sufficient continuity?</p></li>
+</ol>
+<p>Do not silently jump from (a) to (d).</p>
+<ol start="3" type="1">
+<li>Use precise language without making every sentence defensive.</li>
+</ol>
+<p>Where an outcome has not been directly observed, prefer formulations such as:</p>
+<ul>
+<li>“can be interpreted within DIO as a mechanism for…”</li>
+<li>“provides structural support for…”</li>
+<li>“is designed to…” when the design intention is documented;</li>
+<li>“creates a potential obstacle to…”</li>
+<li>“the inspected pathway supports…”</li>
+<li>“within this observation domain, the available representations appear sufficient to…”</li>
+</ul>
+<p>Avoid converting these into unconditional claims such as “prevents,” “ensures,” “eliminates,” or “destroys” unless the evidence supports that scope.</p>
+<p>A clear scope statement at the beginning of a section is sufficient. Do not attach the same disclaimer to every paragraph.</p>
+<ol start="4" type="1">
+<li>Evaluate materiality, not merely defect counts.</li>
+</ol>
+<p>For each important weakness, ask:</p>
+<ul>
+<li>Which reconstruction task does it affect?</li>
+<li>Which observer or entry point is affected?</li>
+<li>Does it concern the author, the framework, a concept, a publication, or a particular version?</li>
+<li>Does it obscure the referent, alter a central conceptual relation, or merely reduce detail?</li>
+<li>Can another accessible representation contextualize, correct, or compensate for it?</li>
+<li>Is compensation actually inspectable, or only assumed?</li>
+<li>Is the difficulty locally contained, or does it propagate across layers?</li>
+</ul>
+<p>Do not assume that redundancy guarantees compensation. Do not assume that local failure defeats the distributed whole.</p>
+<ol start="5" type="1">
+<li>Treat variation and change carefully.</li>
+</ol>
+<p>Distinguish:</p>
+<ul>
+<li>identity-preserving variation;</li>
+<li>documented conceptual development;</li>
+<li>version misalignment;</li>
+<li>incompatible current claims;</li>
+<li>susceptibility to reconstruction failure;</li>
+<li>an observed reconstruction failure.</li>
+</ul>
+<p>A historical edition is not defective merely because it preserves an earlier state. Conversely, historical provenance does not automatically resolve every conflict encountered by a current observer.</p>
+<ol start="6" type="1">
+<li>Keep conceptual and infrastructural graphs distinct.</li>
+</ol>
+<p>Do not require the distribution network to reproduce the K6 conceptual model literally.</p>
+<p>Separate conceptual interdependence from hyperlink topology, provenance relations, repository structure, and actual observer traversal.</p>
+<p>Any numerical graph finding must state its observation boundary, node and edge definitions, and relevant directionality.</p>
+<ol start="7" type="1">
+<li>Treat acquisition failures as observer-relative unless verified otherwise.</li>
+</ol>
+<p>A failed fetch establishes that a particular acquisition route failed. It does not by itself establish that the resource is absent or unavailable through every route.</p>
+<ol start="8" type="1">
+<li>Do not presume a favorable answer.</li>
+</ol>
+<p>The clarification does not instruct you to conclude that the ecosystem is resilient. It instructs you to assess resilience at the appropriate level.</p>
+<p>A positive, negative, mixed, or indeterminate conclusion is acceptable, provided that local observations and system-level judgments are connected explicitly.</p>
+<p><strong>REQUESTED REVISION</strong></p>
+<p>Please produce:</p>
+<ol type="1">
+<li>A revised answer to the research question.</li>
+<li>A concise account of the principal mechanisms supporting reconstruction.</li>
+<li>A materiality assessment of the principal weaknesses.</li>
+<li>A comparison of at least two entry points, using inspected evidence where available.</li>
+<li>A correction table: original wording | revised wording | reason for correction.</li>
+<li>A short synthesis identifying:</li>
+</ol>
+<ul>
+<li>what appears to hold together;</li>
+<li>where continuity is strained;</li>
+<li>what cannot be determined from the observed snapshot.</li>
+</ul>
+<p>Preserve useful findings from your original report. Correct their scope or interpretation where necessary rather than replacing the analysis with generic methodological caution.</p>
+<p>Do not invent new observations or measurements. If additional investigation is necessary, identify it explicitly rather than presenting it as already completed.</p>
+<p><strong>MODEL-SPECIFIC CORRECTION: CLAUDE</strong></p>
+<p>Preserve your concrete diagnostics and the separation of conceptual and distribution graphs, but reassess how local findings support broader reconstruction judgments.</p>
+<p>Your measurements were derived from summarized fetch outputs, with only 19 of 74 distribution nodes read directly. Keep computed properties of that extracted graph distinct from properties established for the underlying ecosystem. An unread node is not a confirmed sink, and an unreturned link is not a confirmed absent link.</p>
+<p>Qualify hub-removal findings by directionality, weak versus strong connectivity, included edge types and acquisition coverage. Explain which reconstruction tasks the observed dependencies affect; do not infer whole-system fragility merely from fragmentation of the sampled graph.</p>
+<p>Revisit these interpretations:</p>
+<ul>
+<li>concept and version DOIs as an “observed identifier split”;</li>
+<li>an existing record not reached from selected seeds as “Entity Omission”;</li>
+<li>archived v1 versus living v2 as “Temporal Misalignment”;</li>
+<li>differing affiliations as evidence that “the author is represented as two entities”.</li>
+</ul>
+<p>Distinguish legitimate identifier roles, historical states and contextual representations from failures to reconstruct their relationships. Apply failure-mode labels only where their defining conditions are supported.</p>
+<p>Your K6 and disconnected-cluster findings are useful, but absence of an encoded relation is not absence of conceptual connection. Assess what an observer restricted to the inspected serialization cannot traverse, and whether accessible prose, provenance or mappings supply that connection. Do not require the vocabulary to reproduce the conceptual K6 as a literal mesh.</p>
+<p>Treat multilingual findings according to actual inspection depth. Separate missing metadata or backlinks from semantic incompatibility, and do not generalize from four inspected editions to all sixteen.</p>
+<p>Keep the authorization analogy bounded: declared AI-use preferences, an intermediary’s reported withholding of content, and authorization of persistent identity-changing actions are different phenomena. Do not infer the cause of withholding unless documented.</p>
+<p>Do not use institutional maturity as a substitute for analysis. Limited history, reception or adoption may characterize an emerging framework, but do not by themselves establish conceptual incoherence or reconstruction failure. Retain consequential criticism without requiring a new framework to possess the history of an established discipline.</p>
+<p>For your principal weaknesses, explain what remains reconstructable, what becomes uncertain, and whether an inspectable alternative pathway compensates. Your revised assessment should answer whether the distributed identity appears to hold together—not merely whether its individual representations contain defects.</p>
+<h2 id="final-integration-instruction">Final integration instruction</h2>
+<p>I don’t want another “revised answer” or a commentary on the previous analysis. I want to combine the two outputs into a single, standalone paper.</p>
+<p>Take the structure and thematic scope of the first research report and incorporate the findings, clarifications, and shifts in interpretation from the second output. Adjust the original structure as needed—the goal is not to mechanically preserve the sections, but to provide a coherent interpretation.</p>
+<p>Reflect this new understanding throughout the entire analysis, not just in the conclusion. Retain specific findings, sources, measurements, and relevant limits, but reassess their significance where the second output has provided greater precision. Do not evaluate shortcomings or strengths in isolation: explain what they mean for the reconstructability of DIO/ODI in the observed time snapshot and at various levels of reconstruction detail.</p>
+<p>The final text must stand on its own, as if it had been written from the beginning as a single research report. No references to our conversation, no phrases like “in the previous response,” and no explanations of corrections made. Do not resubmit a revision plan or a summary of changes—write the entire paper directly.</p>
+</article>
+    </section>
+    <aside class="report-description shell" aria-label="Portfolio catalogue record">
+      <div class="report-description-main">
+        <p class="eyebrow">Portfolio catalogue record</p>
+        <p>A reflexive analysis of whether the distributed DIO/ODI ecosystem sustains a recognizable, referentially continuous and reconstructable identity across web texts, archival records, machine-readable vocabulary, multilingual pages and identity-linked platforms. It distinguishes identifier and version roles, contextual variation, local structural susceptibilities and demonstrated reconstruction failures, and examines the alternative pathways that compensate for gaps.</p>
+      </div>
+      <dl class="report-facts">
+        <div><dt>Producing system</dt><dd>Claude Sonnet 5.5 (Extra Effort)</dd></div>
+        <div><dt>Observation snapshot</dt><dd>6–7 November 2026</dd></div>
+        <div><dt>Prompt arrangement</dt><dd>Three-phase prompt sequence: initial research assignment; a second-phase revision prompt clarifying the reconstruction-resilience question and requiring interpretive symmetry; and a final integration instruction. The second phase is labelled “Revision prompt” in the report and is a model-specific clarification within the common three-phase design.</dd></div>
+        <div><dt>Graph approach in this report</dt><dd>Two distinct directed graph models: a 40-concept SKOS graph using broader, related and hasPart relations, and a heterogeneous distribution multigraph of 74 nodes across web, machine-readable, archive and identity layers. The report distinguishes 190 typed edges from 188 unique node pairs, records that 19 nodes were read directly, and analyzes reachability, degree, centrality, components and cross-layer connections within an explicitly bounded observation domain.</dd></div>
+      </dl>
+    </aside>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><a href="https://danielberanek.cz/" class="footer-author">Daniel Beránek</a><span>DIO to DIO · 11 / 11</span><a href="../../#analyses">Back to all analyses</a></div></footer>
+</body>
+</html>
