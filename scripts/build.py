@@ -34,6 +34,275 @@ def sha256(path: Path) -> str:
 
 
 
+def extract_abstract_source(markdown_path: Path) -> tuple[str, str]:
+    """Return a verbatim Abstract or flat Executive Summary section from Markdown."""
+    source = markdown_path.read_text(encoding="utf-8")
+    source = re.sub(r"\A---\r?\n[\s\S]*?\r?\n---\s*", "", source, count=1)
+    lines = source.splitlines()
+    heading_pattern = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
+    matches = []
+    for index, line in enumerate(lines):
+        match = heading_pattern.match(line)
+        if match:
+            title = re.sub(r"^\d+(?:\.\d+)*(?:[.)])?\s+", "", match.group(2)).strip().casefold()
+            if title in {"abstract", "executive summary"}:
+                matches.append((index, len(match.group(1)), title, match.group(2)))
+
+    if not matches:
+        fail(f"{markdown_path.name}: no Abstract or Executive Summary heading is available for the PDF edition.")
+    start_index, level, title, source_heading = matches[0]
+    end_index = len(lines)
+    nested = False
+    for index in range(start_index + 1, len(lines)):
+        match = heading_pattern.match(lines[index])
+        if not match:
+            continue
+        heading_level = len(match.group(1))
+        if heading_level <= level:
+            end_index = index
+            break
+        nested = True
+
+    if nested:
+        fail(
+            f"{markdown_path.name}: the source summary is structurally nested; "
+            "a separate model-authored Abstract is required before generating a PDF edition."
+        )
+
+    body = "\n".join(lines[start_index + 1:end_index]).strip()
+    if not body:
+        fail(f"{markdown_path.name}: the Abstract/Executive Summary section is empty.")
+    if any(
+        line.lstrip().startswith(("|", "![", chr(96) * 3, "~~~"))
+        for line in body.splitlines()
+    ):
+        fail(
+            f"{markdown_path.name}: the summary contains a table, image, or code block "
+            "that requires a dedicated PDF abstraction."
+        )
+    return body, title
+
+
+def markdown_inline_to_reportlab(value: str) -> str:
+    """Convert the small inline-Markdown subset used by report abstracts to ReportLab markup."""
+    value = html.escape(value.strip(), quote=False)
+    value = re.sub(
+        r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
+        r'<link href="\2" color="#355da8">\1</link>',
+        value
+    )
+    value = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", value)
+    value = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<i>\1</i>", value)
+    return value
+
+
+def create_abstract_pdf_edition(record: dict, markdown_path: Path, original_pdf_path: Path, output_dir: Path) -> dict:
+    """Prepend a clearly identified Abstract sheet and retain the original PDF as the report body."""
+    try:
+        from io import BytesIO
+        from pypdf import PdfReader, PdfWriter
+        from reportlab.lib import colors
+        from reportlab.lib.enums import TA_LEFT
+        from reportlab.lib.pagesizes import A4
+        from reportlab.lib.styles import ParagraphStyle
+        from reportlab.lib.units import mm
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.ttfonts import TTFont
+        from reportlab.platypus import Paragraph, SimpleDocTemplate
+    except ImportError as exc:
+        fail(f"PDF abstract editions require pypdf and reportlab: {exc}")
+
+    from reportlab.platypus import Spacer
+
+    abstract_text, source_heading = extract_abstract_source(markdown_path)
+    original_sha256 = sha256(original_pdf_path)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    target_path = output_dir / f"{Path(record['pdf']).stem}-abstract-edition.pdf"
+
+    font_root = Path("/usr/share/fonts/truetype/dejavu")
+    regular_font = font_root / "DejaVuSans.ttf"
+    bold_font = font_root / "DejaVuSans-Bold.ttf"
+    mono_font = font_root / "DejaVuSansMono.ttf"
+    if not regular_font.is_file() or not bold_font.is_file() or not mono_font.is_file():
+        fail("PDF abstract editions require DejaVu Sans fonts (install fonts-dejavu-core).")
+    if "DIOBody" not in pdfmetrics.getRegisteredFontNames():
+        pdfmetrics.registerFont(TTFont("DIOBody", str(regular_font)))
+        pdfmetrics.registerFont(TTFont("DIOBodyBold", str(bold_font)))
+        pdfmetrics.registerFont(TTFont("DIOCode", str(mono_font)))
+
+    styles = {
+        "eyebrow": ParagraphStyle(
+            "DIOEyebrow", fontName="DIOBodyBold", fontSize=8, leading=11,
+            textColor=colors.HexColor("#53617a"), spaceAfter=8
+        ),
+        "title": ParagraphStyle(
+            "DIOTitle", fontName="DIOBodyBold", fontSize=21, leading=27,
+            textColor=colors.HexColor("#080b12"), spaceAfter=10
+        ),
+        "author": ParagraphStyle(
+            "DIOAuthor", fontName="DIOBody", fontSize=10, leading=14,
+            textColor=colors.HexColor("#4e5868"), spaceAfter=20
+        ),
+        "heading": ParagraphStyle(
+            "DIOAbstractHeading", fontName="DIOBodyBold", fontSize=15,
+            leading=20, textColor=colors.HexColor("#080b12"), spaceBefore=2,
+            spaceAfter=12, keepWithNext=True
+        ),
+        "body": ParagraphStyle(
+            "DIOAbstractBody", fontName="DIOBody", fontSize=10.4,
+            leading=15.4, textColor=colors.HexColor("#151a24"),
+            alignment=TA_LEFT, spaceAfter=9, allowWidows=0, allowOrphans=0
+        ),
+        "bullet": ParagraphStyle(
+            "DIOAbstractBullet", fontName="DIOBody", fontSize=10.4,
+            leading=15.4, textColor=colors.HexColor("#151a24"),
+            leftIndent=16, firstLineIndent=-10, spaceAfter=6
+        ),
+        "note_heading": ParagraphStyle(
+            "DIONoteHeading", fontName="DIOBodyBold", fontSize=8,
+            leading=11, textColor=colors.HexColor("#53617a"),
+            spaceBefore=14, spaceAfter=4
+        ),
+        "note": ParagraphStyle(
+            "DIONote", fontName="DIOBody", fontSize=8, leading=11.5,
+            textColor=colors.HexColor("#596273"), spaceAfter=5
+        )
+    }
+
+    story = [
+        Paragraph(html.escape(record["model"].upper()) + " · RESEARCH REPORT", styles["eyebrow"]),
+        Paragraph(html.escape(record["title"]), styles["title"]),
+        Paragraph("Daniel Beránek", styles["author"]),
+        Paragraph("Abstract", styles["heading"])
+    ]
+
+    paragraph_lines = []
+
+    def flush_paragraph() -> None:
+        if paragraph_lines:
+            joined = " ".join(line.strip() for line in paragraph_lines)
+            if joined:
+                story.append(Paragraph(markdown_inline_to_reportlab(joined), styles["body"]))
+            paragraph_lines.clear()
+
+    for line in abstract_text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped in {"---", "***", "___"}:
+            flush_paragraph()
+            continue
+        if stripped.startswith(("~~~", "|", "![", "<")) or stripped.startswith(chr(96) * 3):
+            fail(f"{markdown_path.name}: unsupported block in Abstract PDF edition: {stripped[:60]!r}")
+        bullet = re.match(r"^[-*+]\s+(.*)$", stripped)
+        numbered = re.match(r"^(\d+[.)])\s+(.*)$", stripped)
+        if bullet or numbered:
+            flush_paragraph()
+            content = bullet.group(1) if bullet else numbered.group(2)
+            bullet_text = "•" if bullet else numbered.group(1)
+            story.append(Paragraph(markdown_inline_to_reportlab(content), styles["bullet"], bulletText=bullet_text))
+            continue
+        paragraph_lines.append(stripped)
+    flush_paragraph()
+
+    if len(story) <= 4:
+        fail(f"{markdown_path.name}: no readable abstract paragraphs could be rendered.")
+
+    if source_heading == "executive summary":
+        provenance_note = (
+            "Source: the report's original Executive Summary, reused verbatim and presented "
+            "as Abstract for this publication edition. The original Executive Summary remains "
+            "in the separately preserved original report PDF."
+        )
+    else:
+        provenance = record.get("abstract_provenance", "").strip()
+        provenance_note = (
+            "Source: a separate post-generation Abstract added to the Markdown source. "
+            + (provenance if provenance else "The Abstract is part of the report's original source.")
+        )
+    publication_note = (
+        "This PDF edition adds the Abstract as front matter. The original report PDF follows "
+        "after the Abstract page(s) and is also available as a separate download. The original "
+        "source PDF file is not modified."
+    )
+    story.extend([
+        Paragraph("Abstract provenance", styles["note_heading"]),
+        Paragraph(markdown_inline_to_reportlab(provenance_note), styles["note"]),
+        Paragraph(markdown_inline_to_reportlab(publication_note), styles["note"])
+    ])
+
+    abstract_buffer = BytesIO()
+    doc = SimpleDocTemplate(
+        abstract_buffer, pagesize=A4,
+        rightMargin=25 * mm, leftMargin=25 * mm,
+        topMargin=25 * mm, bottomMargin=27 * mm,
+        title=record["title"] + " — Abstract edition",
+        author="Daniel Beránek",
+        subject="Abstract front matter followed by the original report PDF"
+    )
+
+    def draw_page(canvas, document) -> None:
+        width, height = A4
+        canvas.saveState()
+        canvas.setFillColor(colors.HexColor("#080b12"))
+        canvas.rect(0, height - 14 * mm, width, 14 * mm, stroke=0, fill=1)
+        canvas.setFillColor(colors.white)
+        canvas.setFont("DIOBodyBold", 8)
+        canvas.drawString(25 * mm, height - 9 * mm, "DIO TO DIO")
+        canvas.setFont("DIOBody", 7)
+        canvas.drawRightString(width - 25 * mm, height - 9 * mm, "ABSTRACT EDITION")
+        canvas.setStrokeColor(colors.HexColor("#8eabff"))
+        canvas.setLineWidth(0.7)
+        canvas.line(25 * mm, 18 * mm, width - 25 * mm, 18 * mm)
+        canvas.setFillColor(colors.HexColor("#697386"))
+        canvas.setFont("DIOBody", 7)
+        canvas.drawString(25 * mm, 10 * mm, "16 December 2026 · Original report PDF follows")
+        canvas.drawRightString(width - 25 * mm, 10 * mm, f"Page {document.page}")
+        canvas.restoreState()
+
+    doc.build(story, onFirstPage=draw_page, onLaterPages=draw_page)
+    abstract_buffer.seek(0)
+    abstract_reader = PdfReader(abstract_buffer, strict=False)
+    original_reader = PdfReader(str(original_pdf_path), strict=False)
+    if not abstract_reader.pages or not original_reader.pages:
+        fail(f"{record['id']}: cannot create an Abstract edition from an empty PDF.")
+    abstract_page_count = len(abstract_reader.pages)
+    original_page_count = len(original_reader.pages)
+
+    writer = PdfWriter()
+    writer.append(abstract_reader)
+    writer.append(str(original_pdf_path))
+    writer.add_metadata({
+        "/Title": record["title"] + " — Abstract edition",
+        "/Author": "Daniel Beránek",
+        "/Subject": "Adds a separately identified Abstract before the original report PDF.",
+        "/Keywords": "DIO; ODI; Abstract edition; original report preserved"
+    })
+    with target_path.open("wb") as handle:
+        writer.write(handle)
+
+    edition_reader = PdfReader(str(target_path), strict=False)
+    if len(edition_reader.pages) != abstract_page_count + original_page_count:
+        fail(f"{record['id']}: Abstract edition page count does not match the inserted front matter plus original PDF.")
+    first_page_text = edition_reader.pages[0].extract_text() or ""
+    if "Abstract" not in first_page_text or "DIO TO DIO" not in first_page_text:
+        fail(f"{record['id']}: generated Abstract edition has missing first-page text.")
+    if sha256(original_pdf_path) != original_sha256:
+        fail(f"{record['id']}: original PDF changed while generating its Abstract edition.")
+
+    return {
+        "record_id": record["id"],
+        "model": record["model"],
+        "original_pdf": "sources/pdf/" + Path(record["pdf"]).name,
+        "abstract_edition_pdf": "sources/pdf/" + target_path.name,
+        "original_pdf_sha256": original_sha256,
+        "abstract_edition_pdf_sha256": sha256(target_path),
+        "abstract_source_heading": source_heading,
+        "abstract_page_count": abstract_page_count,
+        "original_page_count": original_page_count,
+        "edition_page_count": len(edition_reader.pages),
+        "note": "The original PDF file remains separately available and is not modified."
+    }
+
+
 CHUNK_ORDER = [
     "C0_identity_invariant",
     "C1_reconstruction_environments",
