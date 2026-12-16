@@ -931,7 +931,7 @@ def extract_opening_paper_material(
     opening, before catalogue metadata.
     """
     heading_pattern = re.compile(
-        r"<h([1-6])\\b([^>]*)>(.*?)</h\\1\\s*>", re.IGNORECASE | re.DOTALL
+        r"<h([1-6])\b([^>]*)>(.*?)</h\1\s*>", re.IGNORECASE | re.DOTALL
     )
     matches = list(heading_pattern.finditer(html_fragment))
 
@@ -959,14 +959,14 @@ def extract_opening_paper_material(
     for index, match in enumerate(matches):
         title = heading_text(match.group(3))
         unnumbered = re.sub(
-            r"^\\d+(?:\\.\\d+)*(?:[.)])?\\s+", "", title
+            r"^\d+(?:\.\d+)*(?:[.)])?\s+", "", title
         ).strip().casefold()
         if unnumbered in {"abstract", "executive summary"}:
             preceding = matches[:index]
             if len(preceding) > 2:
                 return "", "", html_fragment, ""
             if any(
-                re.match(r"^\\d+(?:\\.\\d+)*(?:[.)])?\\s+", heading_text(item.group(3)))
+                re.match(r"^\d+(?:\.\d+)*(?:[.)])?\s+", heading_text(item.group(3)))
                 for item in preceding
             ):
                 return "", "", html_fragment, ""
@@ -1011,7 +1011,7 @@ def extract_opening_paper_material(
 
         if next_index < len(matches):
             next_title = re.sub(
-                r"^\\d+(?:\\.\\d+)*(?:[.)])?\\s+",
+                r"^\d+(?:\.\d+)*(?:[.)])?\s+",
                 "",
                 heading_text(matches[next_index].group(3))
             ).strip().casefold()
@@ -1087,9 +1087,9 @@ def report_opening_markup(preamble: str, summary: str, summary_kind: str) -> str
 
     return (
         '<section class="report-paper-opening shell" '
-        'data-document-layer="paper-content">\\n'
-        + "\\n".join(opening_parts)
-        + "\\n</section>"
+        'data-document-layer="paper-content">\n'
+        + "\n".join(opening_parts)
+        + "\n</section>"
     )
 
 
