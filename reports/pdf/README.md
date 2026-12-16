@@ -7,7 +7,7 @@ The directory also contains the tracked full-text HTML representation of the Leo
 - `LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf` — original PDF;
 - `LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html` — generated full-text HTML representation.
 
-The other ten HTML report pages are generated under `analyses/`. All eleven HTML pages use the shared publication rules in `scripts/build.py`.
+The other ten HTML report pages are generated beside their matching original PDFs under `sources/pdf/`. All eleven HTML pages use the shared publication rules in `scripts/build.py`. The previous `/analyses/<report>.html` routes are retained as noindex redirects to these PDF-adjacent canonical HTML pages.
 
 ## Document layers
 
@@ -72,4 +72,4 @@ python3 scripts/build.py
 
 The build verifies report-layer ordering and semantics, scholarly citation metadata on all report pages, Leo AI title/author structure and sibling original-PDF URL, the complete Catalogue record, the original PDF inventory and checksums, generated Abstract PDF page counts/checksums, and reproducibility of the generated HTML.
 
-The presence of the co-located Leo AI HTML file is deliberate. No duplicate original PDFs are required.
+All eleven canonical HTML pages are co-located with their matching original PDFs. Only the Leo AI HTML representation is tracked in the source repository; the remaining ten are generated from Markdown at build time. The legacy `/analyses/` routes remain redirects. No duplicate original PDFs are required.

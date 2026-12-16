@@ -1520,7 +1520,13 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
             "The report is rendered from the unchanged Markdown source. The original PDF and Markdown files are available above.",
         )
     )
-    page_url = urljoin(site_url, record["html"])
+    html_path = safe_relative(record["html"])
+    pdf_path = safe_relative(record["pdf"])
+    expected_html_path = Path("sources/pdf") / pdf_path.with_suffix(".html").name
+    if html_path != expected_html_path:
+        fail(f"{record['id']}: canonical HTML must sit beside its original PDF ({expected_html_path}).")
+    root_prefix = "../" * len(html_path.parent.parts)
+    page_url = urljoin(site_url, html_path.as_posix())
     citation_date = record.get("citation_publication_date", "").strip()
     if not re.fullmatch(r"\d{4}/\d{2}(?:/\d{2})?", citation_date):
         fail(f"{record['id']}: citation_publication_date must be YYYY/MM or YYYY/MM/DD.")
@@ -1558,19 +1564,20 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
     )
     if record.get("generate_abstract_pdf_edition"):
         pdf_link = html.escape(
-            f"../sources/pdf/{Path(record['pdf']).stem}-abstract-edition.pdf", quote=True
+            Path(record["pdf"]).stem + "-abstract-edition.pdf", quote=True
         )
-        original_pdf_link = html.escape(
-            f"../sources/pdf/{Path(record['pdf']).name}", quote=True
-        )
+        original_pdf_link = html.escape(Path(record["pdf"]).name, quote=True)
         pdf_links_markup = (
             f'<a href="{pdf_link}">PDF edition · Abstract</a>'
             f'<a href="{original_pdf_link}">Original PDF</a>'
         )
     else:
-        pdf_link = html.escape(f"../sources/pdf/{Path(record['pdf']).name}", quote=True)
+        pdf_link = html.escape(Path(record["pdf"]).name, quote=True)
         pdf_links_markup = f'<a href="{pdf_link}">PDF</a>'
-    md_link = html.escape(f"../sources/markdown/{Path(record['markdown']).name}", quote=True)
+    md_link = html.escape(
+        "../markdown/" + Path(record["markdown"]).name, quote=True
+    )
+    html_link = html.escape(Path(record["html"]).name, quote=True)
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -1592,9 +1599,9 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
   <meta property="og:description" content="{description}">
   <link rel="canonical" href="{canonical}">
   <link rel="describedby" type="application/json" href="{html.escape(manifest_url, quote=True)}" title="Resolved page metadata and keyword profiles">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../assets/css/site.css">
-  <script src="../assets/js/site.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="{root_prefix}favicon.svg">
+  <link rel="stylesheet" href="{root_prefix}assets/css/site.css">
+  <script src="{root_prefix}assets/js/site.js" defer></script>
   <title>{meta_title}</title>
 {schema_markup}  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
@@ -1602,12 +1609,12 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
   <a class="skip-link" href="#report-content">Skip to report</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="../" aria-label="DIO to DIO home">
-        <img src="../assets/brand/logo-dio-odi.svg" alt="DIO/ODI" width="148" height="40">
+      <a class="brand" href="{root_prefix}" aria-label="DIO to DIO home">
+        <img src="{root_prefix}assets/brand/logo-dio-odi.svg" alt="DIO/ODI" width="148" height="40">
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-project">DIO to DIO</span>
       </a>
-      {report_header_navigation()}
+      {report_header_navigation(root_prefix)}
     </div>
   </header>
   {toc_markup}
@@ -1616,7 +1623,7 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
       <p class="eyebrow">Author-led research report · {index:02d} / {total:02d}</p>
       <h1>{model}</h1>
       <p class="report-title-meta">{title}</p>
-      <div class="report-source-links"><a href="{md_link}">Markdown</a>{pdf_links_markup}<a href="../{html.escape(record["html"], quote=True)}">HTML</a></div>
+      <div class="report-source-links"><a href="{md_link}">Markdown</a>{pdf_links_markup}<a href="{html_link}">HTML</a></div>
     </section>
     {opening_markup}
     <section class="report-description report-catalogue-record shell" aria-labelledby="catalogue-record-label" data-document-layer="catalogue-metadata">
@@ -1641,7 +1648,7 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
       <article class="report-body">{report_body_html}</article>
     </section>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><a href="https://danielberanek.cz/" class="footer-author">Daniel Beránek</a><span>DIO to DIO · {index:02d} / {total:02d}</span><a href="../">Back to all analyses</a></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><a href="https://danielberanek.cz/" class="footer-author">Daniel Beránek</a><span>DIO to DIO · {index:02d} / {total:02d}</span><a href="{root_prefix}">Back to all analyses</a></div></footer>
 </body>
 </html>
 '''
@@ -2083,6 +2090,15 @@ def main() -> None:
     expected_md, expected_pdf, integrity_records = set(), set(), []
     for record in records:
         md_rel, pdf_rel = safe_relative(record["markdown"]), safe_relative(record["pdf"])
+        html_rel = safe_relative(record["html"])
+        legacy_rel = safe_relative(record.get("legacy_html", ""))
+        expected_html_rel = Path("sources/pdf") / pdf_rel.with_suffix(".html").name
+        if html_rel != expected_html_rel:
+            fail(f"{record['id']}: HTML target must be generated beside its original PDF.")
+        if not record.get("legacy_html") or legacy_rel.parent != Path("analyses") or legacy_rel.suffix.lower() != ".html":
+            fail(f"{record['id']}: the previous /analyses URL must be retained as legacy_html.")
+        if legacy_rel == html_rel:
+            fail(f"{record['id']}: legacy HTML URL must differ from the new PDF-adjacent target.")
         md_path, pdf_path = ROOT / md_rel, ROOT / pdf_rel
         if not md_path.is_file():
             fail(f"Missing Markdown source: {md_rel}")
@@ -2218,10 +2234,8 @@ def main() -> None:
     # Keep the shared navigation present and complete on the landing page and every report.
     published_pages = [
         OUT / "index.html",
-        *sorted((OUT / "analyses").glob("*.html")),
-        OUT / safe_relative(next(r["html"] for r in records if r.get("id") == "leo-ai")),
+        *[OUT / safe_relative(record["html"]) for record in records],
     ]
-    published_pages = [page for page in published_pages if page.name != "leo-ai.html" or page.parent.name != "analyses"]
     css_text = (OUT / "assets" / "css" / "site.css").read_text(encoding="utf-8")
     if "position: sticky;" not in css_text or "top: 0;" not in css_text:
         fail("The shared site header must be sticky at the top of the viewport.")

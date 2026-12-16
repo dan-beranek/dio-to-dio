@@ -1,7 +1,7 @@
 {
-  "registry_version": "2.10.0",
+  "registry_version": "2.13.6",
   "status": "canonical-approved",
-  "approved_on": "2026-11-19",
+  "approved_on": "2026-12-17",
   "purpose": "Canonical ordered keyword grammar for the DIO/ODI corpus and its derived public surfaces. It stabilizes lexical identity, preserves conceptual structure, and provides deterministic keyword projections for publications, product artefacts and page-level frontends.",
   "principles": [
     "Keywords are an ordered metadata grammar, not an unordered bag of tags.",
@@ -9,7 +9,7 @@
     "The identity invariant C0 is always exported in full and always appears first.",
     "C1 is a global candidate vocabulary of reconstruction environments; each object explicitly selects only the environments substantively relevant to that object.",
     "Within master chunks, selected terms retain the same relative order across works.",
-    "K6 is exported as a complete ordered block or not exported at all.",
+    "Semantic Connectome is exported as a complete ordered block or not exported at all.",
     "Work-specific positioning terms occupy C2 and may vary by work or artefact.",
     "Aliases support recognition but are not exported by default.",
     "Keyword assignment must not retroactively project concepts into an object that the object does not substantively carry.",
@@ -22,7 +22,7 @@
       "C1_reconstruction_environments",
       "C2_work_positioning",
       "C3_reconstruction_mechanics",
-      "C4_k6",
+      "C4_semantic_connectome",
       "C5_failures_robustness",
       "C6_machine_readable_representation"
     ],
@@ -79,12 +79,12 @@
         "semantic coherence"
       ]
     },
-    "C4_k6": {
+    "C4_semantic_connectome": {
       "order": 4,
-      "label": "K6 Semantic Connectome",
+      "label": "Semantic Connectome",
       "scope": "all-or-nothing",
       "terms": [
-        "K6 Semantic Connectome",
+        "Semantic Connectome",
         "Entity",
         "Representation",
         "Interpretation",
@@ -180,7 +180,7 @@
         "C3_reconstruction_mechanics": [
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": []
       },
@@ -218,7 +218,7 @@
           "semantic field",
           "semantic coherence"
         ],
-        "C4_k6": "all",
+        "C4_semantic_connectome": "all",
         "C5_failures_robustness": [
           "Semantic Vulnerability",
           "Semantic Robustness"
@@ -238,7 +238,7 @@
         "human observers",
         "semantic field",
         "semantic coherence",
-        "K6 Semantic Connectome",
+        "Semantic Connectome",
         "Entity",
         "Representation",
         "Interpretation",
@@ -271,7 +271,7 @@
         "C3_reconstruction_mechanics": [
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution"
         ],
@@ -314,7 +314,7 @@
         "C3_reconstruction_mechanics": [
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution",
           "Semantic Fragmentation",
@@ -361,7 +361,7 @@
           "semantic field dynamics"
         ],
         "C3_reconstruction_mechanics": "all",
-        "C4_k6": "all",
+        "C4_semantic_connectome": "all",
         "C5_failures_robustness": [
           "entity resolution",
           "Merge Failure",
@@ -400,7 +400,7 @@
         "identity-preserving variation",
         "referential continuity",
         "semantic coherence",
-        "K6 Semantic Connectome",
+        "Semantic Connectome",
         "Entity",
         "Representation",
         "Interpretation",
@@ -443,7 +443,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution",
           "Reconstruction Failure Modes",
@@ -531,7 +531,7 @@
           "Semantic Change Feed"
         ],
         "C3_reconstruction_mechanics": "all",
-        "C4_k6": "all",
+        "C4_semantic_connectome": "all",
         "C5_failures_robustness": "all",
         "C6_machine_readable_representation": "all"
       },
@@ -569,7 +569,7 @@
         "identity-preserving variation",
         "referential continuity",
         "semantic coherence",
-        "K6 Semantic Connectome",
+        "Semantic Connectome",
         "Entity",
         "Representation",
         "Interpretation",
@@ -630,7 +630,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution",
           "Reconstruction Failure Modes",
@@ -703,7 +703,7 @@
           "Policy-as-Code integration"
         ],
         "C3_reconstruction_mechanics": "all",
-        "C4_k6": "all",
+        "C4_semantic_connectome": "all",
         "C5_failures_robustness": "all",
         "C6_machine_readable_representation": [
           "knowledge representation",
@@ -735,7 +735,7 @@
         "identity-preserving variation",
         "referential continuity",
         "semantic coherence",
-        "K6 Semantic Connectome",
+        "Semantic Connectome",
         "Entity",
         "Representation",
         "Interpretation",
@@ -768,6 +768,59 @@
       "term_rationales": {
         "artificial intelligence": "The MCP distribution is an agent-facing, read-only reference service; it does not itself reconstruct identity in search engines, knowledge graphs or human-observer environments."
       }
+    },
+    "dio-mf-preprint": {
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [
+          "knowledge graphs"
+        ],
+        "C2_work_positioning": [
+          "DIO Measurement Methodology",
+          "multi-metric methodology",
+          "metric configurations",
+          "Cross-Metric Pattern Analysis",
+          "measurement validity"
+        ],
+        "C3_reconstruction_mechanics": [
+          "observation domain",
+          "semantic coherence"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "entity resolution",
+          "Merge Failure",
+          "Semantic Fragmentation",
+          "Temporal Discontinuity"
+        ],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "knowledge graphs": "The paper explicitly includes knowledge graphs among the environments in which digital entity representations are examined; the term refers to identity representations rather than arbitrary graph structures."
+      },
+      "resolved_keywords": [
+        "Digital Identity Optimization",
+        "DIO",
+        "Ontology of Digital Identity",
+        "ODI",
+        "digital identity",
+        "identity reconstruction",
+        "knowledge graphs",
+        "DIO Measurement Methodology",
+        "multi-metric methodology",
+        "metric configurations",
+        "Cross-Metric Pattern Analysis",
+        "measurement validity",
+        "observation domain",
+        "semantic coherence",
+        "entity resolution",
+        "Merge Failure",
+        "Semantic Fragmentation",
+        "Temporal Discontinuity",
+        "provenance"
+      ]
     }
   },
   "excluded_terms": [
@@ -825,7 +878,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution"
         ],
@@ -870,7 +923,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution"
         ],
@@ -915,7 +968,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution"
         ],
@@ -944,8 +997,8 @@
         "repository": "dan-beranek/dio-odi-autorsky-koncept",
         "page_key": "home",
         "urls": [
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/",
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/en/"
+          "https://concept.danielberanek.cz/",
+          "https://concept.danielberanek.cz/en/"
         ],
         "locale_policy": "one semantic profile shared by equivalent Czech and English page mirrors"
       },
@@ -967,7 +1020,7 @@
           "observation domain",
           "semantic coherence"
         ],
-        "C4_k6": "all",
+        "C4_semantic_connectome": "all",
         "C5_failures_robustness": [
           "entity resolution"
         ],
@@ -987,13 +1040,13 @@
         "distributed representational state": "The homepage describes identity as a distributed object assembled from traces, relationships and evidence rather than one profile or database row.",
         "observation domain": "The homepage names people, search engines, AI systems and data systems as distinct observation environments.",
         "semantic coherence": "The central objective is to keep representations of the same entity mutually compatible across systems.",
-        "K6 Semantic Connectome": "The homepage explicitly introduces the K6 Semantic Connectome as its six-dimensional model.",
-        "Entity": "Entity is explicitly named as the first K6 dimension on the homepage.",
-        "Representation": "Representation is explicitly named as a K6 dimension on the homepage.",
-        "Interpretation": "Interpretation is explicitly named as a K6 dimension on the homepage.",
-        "Trust": "Trust is explicitly named as a K6 dimension on the homepage.",
-        "Relationship": "Relationship is explicitly named as a K6 dimension on the homepage.",
-        "Reconstruction": "Reconstruction is explicitly named as a K6 dimension on the homepage.",
+        "Semantic Connectome": "The homepage explicitly introduces the Semantic Connectome as its six-dimensional model.",
+        "Entity": "Entity is explicitly named as the first Semantic Connectome dimension on the homepage.",
+        "Representation": "Representation is explicitly named as a Semantic Connectome dimension on the homepage.",
+        "Interpretation": "Interpretation is explicitly named as a Semantic Connectome dimension on the homepage.",
+        "Trust": "Trust is explicitly named as a Semantic Connectome dimension on the homepage.",
+        "Relationship": "Relationship is explicitly named as a Semantic Connectome dimension on the homepage.",
+        "Reconstruction": "Reconstruction is explicitly named as a Semantic Connectome dimension on the homepage.",
         "entity resolution": "The homepage explicitly identifies entity resolution as a technical application branch.",
         "knowledge representation": "The homepage presents entity, attribute and relationship structures as part of the knowledge-infrastructure direction.",
         "provenance": "The homepage identifies evidence and provenance among the identity-bearing traces that systems use."
@@ -1007,8 +1060,8 @@
         "repository": "dan-beranek/dio-odi-autorsky-koncept",
         "page_key": "visibility",
         "urls": [
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/dio-viditelnost/",
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/en/ai-visibility/"
+          "https://concept.danielberanek.cz/dio-viditelnost/",
+          "https://concept.danielberanek.cz/en/ai-visibility/"
         ],
         "locale_policy": "one semantic profile shared by equivalent Czech and English page mirrors"
       },
@@ -1029,7 +1082,7 @@
           "observer",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution",
           "Reconstruction Failure Modes",
@@ -1071,8 +1124,8 @@
         "repository": "dan-beranek/dio-odi-autorsky-koncept",
         "page_key": "entity",
         "urls": [
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/dio-ai-data/",
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/en/entity-resolution/"
+          "https://concept.danielberanek.cz/dio-ai-data/",
+          "https://concept.danielberanek.cz/en/entity-resolution/"
         ],
         "locale_policy": "one semantic profile shared by equivalent Czech and English page mirrors"
       },
@@ -1093,7 +1146,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution",
           "Reconstruction Failure Modes",
@@ -1141,8 +1194,8 @@
         "repository": "dan-beranek/dio-odi-autorsky-koncept",
         "page_key": "odi",
         "urls": [
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/odi/",
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/en/ontology-of-digital-identity/"
+          "https://concept.danielberanek.cz/odi/",
+          "https://concept.danielberanek.cz/en/ontology-of-digital-identity/"
         ],
         "locale_policy": "one semantic profile shared by equivalent Czech and English page mirrors"
       },
@@ -1165,7 +1218,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "all",
+        "C4_semantic_connectome": "all",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "SKOS",
@@ -1189,13 +1242,13 @@
         "reconstruction mechanism": "The page studies the conditions under which identity can be interpreted and reconstructed.",
         "referential continuity": "The page examines how entity distinctions and relationships remain identifiable across representations.",
         "semantic coherence": "The page defines compatible interpretation and semantic integrity as central conditions of reconstruction.",
-        "K6 Semantic Connectome": "The page explicitly presents K6 as the shared six-dimensional semantic connectome.",
-        "Entity": "Entity is explicitly named as one of the six K6 dimensions.",
-        "Representation": "Representation is explicitly named as one of the six K6 dimensions.",
-        "Interpretation": "Interpretation is explicitly named as one of the six K6 dimensions.",
-        "Trust": "Trust is explicitly named as one of the six K6 dimensions.",
-        "Relationship": "Relationship is explicitly named as one of the six K6 dimensions.",
-        "Reconstruction": "Reconstruction is explicitly named as one of the six K6 dimensions.",
+        "Semantic Connectome": "The page explicitly presents Semantic Connectome as the shared six-dimensional semantic connectome.",
+        "Entity": "Entity is explicitly named as one of the six Semantic Connectome dimensions.",
+        "Representation": "Representation is explicitly named as one of the six Semantic Connectome dimensions.",
+        "Interpretation": "Interpretation is explicitly named as one of the six Semantic Connectome dimensions.",
+        "Trust": "Trust is explicitly named as one of the six Semantic Connectome dimensions.",
+        "Relationship": "Relationship is explicitly named as one of the six Semantic Connectome dimensions.",
+        "Reconstruction": "Reconstruction is explicitly named as one of the six Semantic Connectome dimensions.",
         "SKOS": "The page links the canonical Reference Vocabulary, whose primary conceptual representation is SKOS.",
         "RDF": "The Reference Model's machine-readable representations include RDF serializations.",
         "JSON-LD": "The Reference Model exposes a JSON-LD representation as part of its machine-readable infrastructure.",
@@ -1213,8 +1266,8 @@
         "repository": "dan-beranek/dio-odi-autorsky-koncept",
         "page_key": "partnerships",
         "urls": [
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/partnerstvi/",
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/en/partnerships/"
+          "https://concept.danielberanek.cz/partnerstvi/",
+          "https://concept.danielberanek.cz/en/partnerships/"
         ],
         "locale_policy": "one semantic profile shared by equivalent Czech and English page mirrors"
       },
@@ -1234,7 +1287,7 @@
           "strategic investment"
         ],
         "C3_reconstruction_mechanics": [],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": []
       },
@@ -1258,8 +1311,8 @@
         "repository": "dan-beranek/dio-odi-autorsky-koncept",
         "page_key": "evidence",
         "urls": [
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/dukazy/",
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/en/evidence/"
+          "https://concept.danielberanek.cz/dukazy/",
+          "https://concept.danielberanek.cz/en/evidence/"
         ],
         "locale_policy": "one semantic profile shared by equivalent Czech and English page mirrors"
       },
@@ -1281,7 +1334,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution",
           "Reconstruction Failure Modes",
@@ -1326,8 +1379,8 @@
         "repository": "dan-beranek/dio-odi-autorsky-koncept",
         "page_key": "author",
         "urls": [
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/autor/",
-          "https://dan-beranek.github.io/dio-odi-autorsky-koncept/en/author/"
+          "https://concept.danielberanek.cz/autor/",
+          "https://concept.danielberanek.cz/en/author/"
         ],
         "locale_policy": "one semantic profile shared by equivalent Czech and English page mirrors"
       },
@@ -1340,7 +1393,7 @@
           "research provenance"
         ],
         "C3_reconstruction_mechanics": [],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": []
       },
@@ -1381,7 +1434,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "SKOS",
@@ -1442,7 +1495,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "all",
+        "C4_semantic_connectome": "all",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "SKOS",
@@ -1466,13 +1519,13 @@
         "reconstruction mechanism": "The page maps technical processing stages or architecture layers to identity reconstruction consequences.",
         "referential continuity": "Stable identifiers and typed relations preserve concept, work or event identity across representations and versions.",
         "semantic coherence": "The page explicitly maintains distinctions between canonical concepts, derived applications or compatible interpretations.",
-        "K6 Semantic Connectome": "The canonical vocabulary includes the full six-dimensional K6 Semantic Connectome.",
-        "Entity": "Entity is one of the six explicitly represented K6 dimensions.",
-        "Representation": "Representation is one of the six explicitly represented K6 dimensions.",
-        "Interpretation": "Interpretation is one of the six explicitly represented K6 dimensions.",
-        "Trust": "Trust is one of the six explicitly represented K6 dimensions.",
-        "Relationship": "Relationship is one of the six explicitly represented K6 dimensions.",
-        "Reconstruction": "Reconstruction is one of the six explicitly represented K6 dimensions.",
+        "Semantic Connectome": "The canonical vocabulary includes the full six-dimensional Semantic Connectome.",
+        "Entity": "Entity is one of the six explicitly represented Semantic Connectome dimensions.",
+        "Representation": "Representation is one of the six explicitly represented Semantic Connectome dimensions.",
+        "Interpretation": "Interpretation is one of the six explicitly represented Semantic Connectome dimensions.",
+        "Trust": "Trust is one of the six explicitly represented Semantic Connectome dimensions.",
+        "Relationship": "Relationship is one of the six explicitly represented Semantic Connectome dimensions.",
+        "Reconstruction": "Reconstruction is one of the six explicitly represented Semantic Connectome dimensions.",
         "SKOS": "The page explicitly presents or links the canonical SKOS vocabulary or SKOS serialization.",
         "RDF": "The page explicitly provides or links RDF/Turtle representations.",
         "JSON-LD": "The page explicitly provides or links JSON-LD representations.",
@@ -1516,7 +1569,7 @@
           "observer",
           "referential continuity"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "RDF",
@@ -1570,7 +1623,7 @@
           "identity-preserving constraints",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution",
           "Reconstruction Failure Modes"
@@ -1628,7 +1681,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution",
           "Reconstruction Failure Modes",
@@ -1701,7 +1754,7 @@
           "identity-preserving variation",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution",
           "Reconstruction Failure Modes",
@@ -1766,7 +1819,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution"
         ],
@@ -1824,7 +1877,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "entity resolution",
           "Reconstruction Failure Modes",
@@ -1891,7 +1944,7 @@
         "C3_reconstruction_mechanics": [
           "referential continuity"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -1937,7 +1990,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "provenance"
@@ -1988,7 +2041,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "SKOS",
@@ -2026,10 +2079,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "brave-ai",
         "paths": [
-          "analyses/brave-ai.html"
+          "sources/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/brave-ai.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/BraveAI-Distributed-Identity-of-DIO-ODI-Analysis.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2053,7 +2106,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "all",
+        "C4_semantic_connectome": "all",
         "C5_failures_robustness": [
           "Reconstruction Failure Modes",
           "Referential Reconstruction Failures",
@@ -2089,13 +2142,13 @@
         "identity-preserving variation": "The report distinguishes medium-, language-, version-, or genre-based variation from changes that would alter the referent or conceptual core. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
         "referential continuity": "The report examines whether works, concepts, versions, identity records, and distribution points remain attributable to the same intended referents. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
         "semantic coherence": "The report evaluates compatibility of conceptual meanings and relations across the distributed DIO/ODI representations. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
-        "K6 Semantic Connectome": "The report explicitly presents or analyzes the complete six-dimensional K6 construct. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
-        "Entity": "Entity is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
-        "Representation": "Representation is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
-        "Interpretation": "Interpretation is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
-        "Trust": "Trust is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
-        "Relationship": "Relationship is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
-        "Reconstruction": "Reconstruction is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
+        "Semantic Connectome": "The report explicitly presents or analyzes the complete six-dimensional Semantic Connectome construct. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
+        "Entity": "Entity is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
+        "Representation": "Representation is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
+        "Interpretation": "Interpretation is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
+        "Trust": "Trust is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
+        "Relationship": "Relationship is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
+        "Reconstruction": "Reconstruction is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
         "Reconstruction Failure Modes": "The report uses the DIO/ODI reconstruction-failure taxonomy to diagnose or assess weaknesses in the distributed ecosystem. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
         "Referential Reconstruction Failures": "The report discusses referential failure classes or the distinction between wrong, merged, split, and omitted referents. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
         "Semantic Fragmentation": "The report discusses incompatibility among representations while the intended referent remains the same. In this object, it is assessed in the context of The Brave AI report evaluates reconstruction resilience across heterogeneous representations, multilingual layers, and archival, website-hub, and vocabulary entry points.",
@@ -2123,10 +2176,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "chatgpt",
         "paths": [
-          "analyses/chatgpt.html"
+          "sources/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/chatgpt.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/ChatGPT-Reconstructing-DIO-ODI-Across-Semantic-Ecosystem.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2149,7 +2202,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "all",
+        "C4_semantic_connectome": "all",
         "C5_failures_robustness": [
           "Reconstruction Failure Modes",
           "Referential Reconstruction Failures",
@@ -2185,13 +2238,13 @@
         "identity-preserving variation": "The report distinguishes medium-, language-, version-, or genre-based variation from changes that would alter the referent or conceptual core. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
         "referential continuity": "The report examines whether works, concepts, versions, identity records, and distribution points remain attributable to the same intended referents. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
         "semantic coherence": "The report evaluates compatibility of conceptual meanings and relations across the distributed DIO/ODI representations. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
-        "K6 Semantic Connectome": "The report explicitly presents or analyzes the complete six-dimensional K6 construct. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
-        "Entity": "Entity is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
-        "Representation": "Representation is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
-        "Interpretation": "Interpretation is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
-        "Trust": "Trust is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
-        "Relationship": "Relationship is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
-        "Reconstruction": "Reconstruction is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
+        "Semantic Connectome": "The report explicitly presents or analyzes the complete six-dimensional Semantic Connectome construct. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
+        "Entity": "Entity is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
+        "Representation": "Representation is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
+        "Interpretation": "Interpretation is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
+        "Trust": "Trust is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
+        "Relationship": "Relationship is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
+        "Reconstruction": "Reconstruction is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
         "Reconstruction Failure Modes": "The report uses the DIO/ODI reconstruction-failure taxonomy to diagnose or assess weaknesses in the distributed ecosystem. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
         "Referential Reconstruction Failures": "The report discusses referential failure classes or the distinction between wrong, merged, split, and omitted referents. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
         "Semantic Fragmentation": "The report discusses incompatibility among representations while the intended referent remains the same. In this object, it is assessed in the context of The ChatGPT report begins with the Reference Vocabulary and follows publication provenance, multilingual distribution, context files, independent reception, and derived application mappings.",
@@ -2220,10 +2273,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "deepseek",
         "paths": [
-          "analyses/deepseek.html"
+          "sources/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/deepseek.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/DeepSeek-DIO-ODI-Multidimensional-Analysis.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2244,7 +2297,7 @@
           "identity-preserving variation",
           "semantic coherence"
         ],
-        "C4_k6": "all",
+        "C4_semantic_connectome": "all",
         "C5_failures_robustness": [
           "Reconstruction Failure Modes",
           "Semantic Fragmentation",
@@ -2276,13 +2329,13 @@
         "observer": "The report distinguishes model-specific or entry-point-specific observation and reconstruction perspectives. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
         "identity-preserving variation": "The report distinguishes medium-, language-, version-, or genre-based variation from changes that would alter the referent or conceptual core. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
         "semantic coherence": "The report evaluates compatibility of conceptual meanings and relations across the distributed DIO/ODI representations. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
-        "K6 Semantic Connectome": "The report explicitly presents or analyzes the complete six-dimensional K6 construct. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
-        "Entity": "Entity is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
-        "Representation": "Representation is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
-        "Interpretation": "Interpretation is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
-        "Trust": "Trust is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
-        "Relationship": "Relationship is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
-        "Reconstruction": "Reconstruction is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
+        "Semantic Connectome": "The report explicitly presents or analyzes the complete six-dimensional Semantic Connectome construct. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
+        "Entity": "Entity is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
+        "Representation": "Representation is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
+        "Interpretation": "Interpretation is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
+        "Trust": "Trust is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
+        "Relationship": "Relationship is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
+        "Reconstruction": "Reconstruction is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
         "Reconstruction Failure Modes": "The report uses the DIO/ODI reconstruction-failure taxonomy to diagnose or assess weaknesses in the distributed ecosystem. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
         "Semantic Fragmentation": "The report discusses incompatibility among representations while the intended referent remains the same. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
         "Temporal Reconstruction Failures": "The report treats time-related reconstruction breakdowns as a distinct diagnostic family. In this object, it is assessed in the context of The DeepSeek report uses a SKOS-first, DIO/ODI-native reading to examine conceptual coherence, machine-readable representation, and network distribution.",
@@ -2309,10 +2362,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "gemini-deep-research",
         "paths": [
-          "analyses/gemini-deep-research.html"
+          "sources/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/gemini-deep-research.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Gemini-Deep-Research-Identity-Continuity-Graph-Topology-DIO-ODI.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2334,7 +2387,7 @@
           "identity-preserving constraints",
           "referential continuity"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [],
         "C6_machine_readable_representation": [
           "SKOS",
@@ -2372,10 +2425,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "gemini-pro-latest",
         "paths": [
-          "analyses/gemini-pro-latest.html"
+          "sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/gemini-pro-latest.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Gemini-Pro-Latest-Analyzing-Distribution-Reconstructability-DIO-ODI.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2398,7 +2451,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "Reconstruction Failure Modes",
           "Semantic Fragmentation",
@@ -2450,10 +2503,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "leo-ai",
         "paths": [
-          "analyses/leo-ai.html"
+          "sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/leo-ai.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2477,7 +2530,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "all",
+        "C4_semantic_connectome": "all",
         "C5_failures_robustness": [
           "Reconstruction Failure Modes",
           "Semantic Fragmentation",
@@ -2513,13 +2566,13 @@
         "identity-preserving variation": "The report distinguishes medium-, language-, version-, or genre-based variation from changes that would alter the referent or conceptual core. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
         "referential continuity": "The report examines whether works, concepts, versions, identity records, and distribution points remain attributable to the same intended referents. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
         "semantic coherence": "The report evaluates compatibility of conceptual meanings and relations across the distributed DIO/ODI representations. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
-        "K6 Semantic Connectome": "The report explicitly presents or analyzes the complete six-dimensional K6 construct. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
-        "Entity": "Entity is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
-        "Representation": "Representation is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
-        "Interpretation": "Interpretation is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
-        "Trust": "Trust is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
-        "Relationship": "Relationship is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
-        "Reconstruction": "Reconstruction is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
+        "Semantic Connectome": "The report explicitly presents or analyzes the complete six-dimensional Semantic Connectome construct. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
+        "Entity": "Entity is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
+        "Representation": "Representation is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
+        "Interpretation": "Interpretation is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
+        "Trust": "Trust is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
+        "Relationship": "Relationship is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
+        "Reconstruction": "Reconstruction is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
         "Reconstruction Failure Modes": "The report uses the DIO/ODI reconstruction-failure taxonomy to diagnose or assess weaknesses in the distributed ecosystem. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
         "Semantic Fragmentation": "The report discusses incompatibility among representations while the intended referent remains the same. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
         "Temporal Reconstruction Failures": "The report treats time-related reconstruction breakdowns as a distinct diagnostic family. In this object, it is assessed in the context of The Leo AI report distinguishes framework-level identity reconstruction from precise concept-status reconstruction and documents the single integrated-prompt delivery.",
@@ -2547,10 +2600,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "lumo",
         "paths": [
-          "analyses/lumo.html"
+          "sources/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/lumo.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Lumo-DIO-ODI-Analysis-Reconstruction.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2573,7 +2626,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "all",
+        "C4_semantic_connectome": "all",
         "C5_failures_robustness": [
           "Reconstruction Failure Modes",
           "Referential Reconstruction Failures",
@@ -2609,13 +2662,13 @@
         "identity-preserving variation": "The report distinguishes medium-, language-, version-, or genre-based variation from changes that would alter the referent or conceptual core. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
         "referential continuity": "The report examines whether works, concepts, versions, identity records, and distribution points remain attributable to the same intended referents. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
         "semantic coherence": "The report evaluates compatibility of conceptual meanings and relations across the distributed DIO/ODI representations. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
-        "K6 Semantic Connectome": "The report explicitly presents or analyzes the complete six-dimensional K6 construct. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
-        "Entity": "Entity is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
-        "Representation": "Representation is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
-        "Interpretation": "Interpretation is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
-        "Trust": "Trust is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
-        "Relationship": "Relationship is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
-        "Reconstruction": "Reconstruction is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
+        "Semantic Connectome": "The report explicitly presents or analyzes the complete six-dimensional Semantic Connectome construct. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
+        "Entity": "Entity is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
+        "Representation": "Representation is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
+        "Interpretation": "Interpretation is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
+        "Trust": "Trust is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
+        "Relationship": "Relationship is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
+        "Reconstruction": "Reconstruction is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
         "Reconstruction Failure Modes": "The report uses the DIO/ODI reconstruction-failure taxonomy to diagnose or assess weaknesses in the distributed ecosystem. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
         "Referential Reconstruction Failures": "The report discusses referential failure classes or the distinction between wrong, merged, split, and omitted referents. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
         "Semantic Fragmentation": "The report discusses incompatibility among representations while the intended referent remains the same. In this object, it is assessed in the context of The Lumo report frames the inquiry as a meta-analytical study of conceptual continuity, provenance, version history, accessibility, and multilingual representation.",
@@ -2644,10 +2697,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "mistral",
         "paths": [
-          "analyses/mistral.html"
+          "sources/pdf/Mistral-DIO-ODI-Applied-to-Itself.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/mistral.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Mistral-DIO-ODI-Applied-to-Itself.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2669,7 +2722,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "none",
+        "C4_semantic_connectome": "none",
         "C5_failures_robustness": [
           "Reconstruction Failure Modes",
           "Referential Reconstruction Failures",
@@ -2725,15 +2778,15 @@
     "dio-to-dio-qwen": {
       "status": "canonical-approved",
       "scope": "derived-public-webpage",
-      "purpose": "Qwen report on implementation, distribution, identity-level phenomena, and the distinction between conceptual K6 and the observed network.",
+      "purpose": "Qwen report on implementation, distribution, identity-level phenomena, and the distinction between conceptual Semantic Connectome and the observed network.",
       "surface": {
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "qwen",
         "paths": [
-          "analyses/qwen.html"
+          "sources/pdf/Qwen-Implementation-Distribution-Reconstructability.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/qwen.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Qwen-Implementation-Distribution-Reconstructability.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2744,8 +2797,8 @@
         ],
         "C2_work_positioning": [
           "implementation and distribution analysis",
-          "identity collapse",
-          "conceptual K6 framing",
+          "identity-level phenomenon",
+          "conceptual Semantic Connectome framing",
           "observed distribution graph"
         ],
         "C3_reconstruction_mechanics": [
@@ -2756,7 +2809,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "all",
+        "C4_semantic_connectome": "all",
         "C5_failures_robustness": [
           "Reconstruction Failure Modes",
           "Referential Reconstruction Failures",
@@ -2781,42 +2834,42 @@
         ]
       },
       "term_rationales": {
-        "artificial intelligence": "Large language models are the explicit observation systems whose reconstructions the project studies. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
+        "artificial intelligence": "Large language models are the explicit observation systems whose reconstructions the project studies. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
         "implementation and distribution analysis": "The Qwen report explicitly examines DIO/ODI implementation and distribution through its conceptual apparatus.",
-        "identity collapse": "The Qwen report explicitly treats Identity Collapse as a distinct phenomenon-level concept.",
-        "conceptual K6 framing": "The Qwen report explicitly distinguishes conceptual K6 from the observed distribution graph.",
+        "conceptual Semantic Connectome framing": "The Qwen report explicitly distinguishes conceptual Semantic Connectome from the observed distribution graph.",
         "observed distribution graph": "The Qwen report differentiates the conceptual graph from the empirical network of observed distribution artifacts.",
-        "observation domain": "The report defines a bounded corpus or snapshot and evaluates claims within that observed domain. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "observer": "The report distinguishes model-specific or entry-point-specific observation and reconstruction perspectives. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "reconstruction mechanism": "The report explains how an observer traverses available representations and reconstructs framework identity or concept status. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "identity-preserving variation": "The report distinguishes medium-, language-, version-, or genre-based variation from changes that would alter the referent or conceptual core. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "referential continuity": "The report examines whether works, concepts, versions, identity records, and distribution points remain attributable to the same intended referents. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "semantic coherence": "The report evaluates compatibility of conceptual meanings and relations across the distributed DIO/ODI representations. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "K6 Semantic Connectome": "The report explicitly presents or analyzes the complete six-dimensional K6 construct. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Entity": "Entity is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Representation": "Representation is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Interpretation": "Interpretation is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Trust": "Trust is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Relationship": "Relationship is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Reconstruction": "Reconstruction is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Reconstruction Failure Modes": "The report uses the DIO/ODI reconstruction-failure taxonomy to diagnose or assess weaknesses in the distributed ecosystem. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Referential Reconstruction Failures": "The report discusses referential failure classes or the distinction between wrong, merged, split, and omitted referents. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Semantic Fragmentation": "The report discusses incompatibility among representations while the intended referent remains the same. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Temporal Reconstruction Failures": "The report treats time-related reconstruction breakdowns as a distinct diagnostic family. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Temporal Discontinuity": "The report addresses a gap or break in identity-state continuity across time. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Temporal Misalignment": "The report identifies version, release, or snapshot differences that can cause observers to reconstruct different temporal states. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Contextual Adequacy Failures": "The report discusses cases where a representation is inadequate for the context or reconstruction task. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Contextual Displacement": "The report discusses a context or entry-point effect that makes one representation dominate an account beyond its evidential scope. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Identity Collapse": "The report explicitly discusses the phenomenon-level collapse or conflation of distinctions in reconstructed identity. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Semantic Vulnerability": "The report treats semantic vulnerability as susceptibility or robustness-related property, not automatically as a realized failure. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Semantic Robustness": "The report assesses resistance to local inconsistency, access limitations, or version variation. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "Reconstruction Capture": "The report discusses a structural condition where a hub or limited entry path could disproportionately control reconstruction. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "SKOS": "The report explicitly examines the canonical SKOS vocabulary or its role in the reference layer. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "RDF": "The report discusses RDF/Turtle as a machine-readable serialization in the observed DIO/ODI infrastructure. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "JSON-LD": "The report discusses JSON-LD as a structured representation or distribution layer. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "knowledge representation": "The report examines formal representation of DIO/ODI concepts, relations, or metadata. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "provenance": "The report traces source origins, authorship, version, citation, derivation, or distribution relationships. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph.",
-        "stable concept URIs": "The report discusses persistent SKOS concept identifiers as anchors for concept-level reference. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual K6 from the observed distribution graph."
+        "observation domain": "The report defines a bounded corpus or snapshot and evaluates claims within that observed domain. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "observer": "The report distinguishes model-specific or entry-point-specific observation and reconstruction perspectives. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "reconstruction mechanism": "The report explains how an observer traverses available representations and reconstructs framework identity or concept status. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "identity-preserving variation": "The report distinguishes medium-, language-, version-, or genre-based variation from changes that would alter the referent or conceptual core. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "referential continuity": "The report examines whether works, concepts, versions, identity records, and distribution points remain attributable to the same intended referents. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "semantic coherence": "The report evaluates compatibility of conceptual meanings and relations across the distributed DIO/ODI representations. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Semantic Connectome": "The report explicitly presents or analyzes the complete six-dimensional Semantic Connectome construct. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Entity": "Entity is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Representation": "Representation is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Interpretation": "Interpretation is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Trust": "Trust is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Relationship": "Relationship is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Reconstruction": "Reconstruction is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Reconstruction Failure Modes": "The report uses the DIO/ODI reconstruction-failure taxonomy to diagnose or assess weaknesses in the distributed ecosystem. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Referential Reconstruction Failures": "The report discusses referential failure classes or the distinction between wrong, merged, split, and omitted referents. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Semantic Fragmentation": "The report discusses incompatibility among representations while the intended referent remains the same. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Temporal Reconstruction Failures": "The report treats time-related reconstruction breakdowns as a distinct diagnostic family. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Temporal Discontinuity": "The report addresses a gap or break in identity-state continuity across time. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Temporal Misalignment": "The report identifies version, release, or snapshot differences that can cause observers to reconstruct different temporal states. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Contextual Adequacy Failures": "The report discusses cases where a representation is inadequate for the context or reconstruction task. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Contextual Displacement": "The report discusses a context or entry-point effect that makes one representation dominate an account beyond its evidential scope. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Identity Collapse": "The report explicitly discusses the phenomenon-level collapse or conflation of distinctions in reconstructed identity. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Semantic Vulnerability": "The report treats semantic vulnerability as susceptibility or robustness-related property, not automatically as a realized failure. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Semantic Robustness": "The report assesses resistance to local inconsistency, access limitations, or version variation. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "Reconstruction Capture": "The report discusses a structural condition where a hub or limited entry path could disproportionately control reconstruction. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "SKOS": "The report explicitly examines the canonical SKOS vocabulary or its role in the reference layer. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "RDF": "The report discusses RDF/Turtle as a machine-readable serialization in the observed DIO/ODI infrastructure. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "JSON-LD": "The report discusses JSON-LD as a structured representation or distribution layer. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "knowledge representation": "The report examines formal representation of DIO/ODI concepts, relations, or metadata. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "provenance": "The report traces source origins, authorship, version, citation, derivation, or distribution relationships. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "stable concept URIs": "The report discusses persistent SKOS concept identifiers as anchors for concept-level reference. In this object, it is assessed in the context of The Qwen report analyzes implementation and distribution through the DIO/ODI conceptual apparatus and explicitly separates conceptual Semantic Connectome from the observed distribution graph.",
+        "identity-level phenomenon": "The Qwen report explicitly distinguishes the phenomenon of identity collapse from the structure of the observed distribution graph and from the conceptual Semantic Connectome framing."
       }
     },
     "dio-to-dio-grok": {
@@ -2827,10 +2880,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "grok",
         "paths": [
-          "analyses/grok.html"
+          "sources/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/grok.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Grok-Distributed-Reconstructability-DIO-ODI-Snapshot-Analysis.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2853,7 +2906,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "all",
+        "C4_semantic_connectome": "all",
         "C5_failures_robustness": [
           "Reconstruction Failure Modes",
           "Referential Reconstruction Failures",
@@ -2889,13 +2942,13 @@
         "identity-preserving variation": "The report distinguishes medium-, language-, version-, or genre-based variation from changes that would alter the referent or conceptual core. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
         "referential continuity": "The report examines whether works, concepts, versions, identity records, and distribution points remain attributable to the same intended referents. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
         "semantic coherence": "The report evaluates compatibility of conceptual meanings and relations across the distributed DIO/ODI representations. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
-        "K6 Semantic Connectome": "The report explicitly presents or analyzes the complete six-dimensional K6 construct. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
-        "Entity": "Entity is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
-        "Representation": "Representation is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
-        "Interpretation": "Interpretation is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
-        "Trust": "Trust is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
-        "Relationship": "Relationship is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
-        "Reconstruction": "Reconstruction is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
+        "Semantic Connectome": "The report explicitly presents or analyzes the complete six-dimensional Semantic Connectome construct. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
+        "Entity": "Entity is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
+        "Representation": "Representation is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
+        "Interpretation": "Interpretation is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
+        "Trust": "Trust is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
+        "Relationship": "Relationship is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
+        "Reconstruction": "Reconstruction is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
         "Reconstruction Failure Modes": "The report uses the DIO/ODI reconstruction-failure taxonomy to diagnose or assess weaknesses in the distributed ecosystem. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
         "Referential Reconstruction Failures": "The report discusses referential failure classes or the distinction between wrong, merged, split, and omitted referents. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
         "Semantic Fragmentation": "The report discusses incompatibility among representations while the intended referent remains the same. In this object, it is assessed in the context of The Grok report is an early-November snapshot analysis comparing Zenodo and hub entry points while assessing route-specific acquisition limits and distributed reconstructability.",
@@ -2924,10 +2977,10 @@
         "repository": "dan-beranek/dio-to-dio",
         "page_key": "claude",
         "paths": [
-          "analyses/claude.html"
+          "sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html"
         ],
         "urls": [
-          "https://dan-beranek.github.io/dio-to-dio/analyses/claude.html"
+          "https://dan-beranek.github.io/dio-to-dio/sources/pdf/Claude-DIO-ODI-Reflexive-Analysis-Reconstruction-Resilience.html"
         ],
         "locale_policy": "single English-language page; report-specific profile is not inherited from the shared Dataset or from another model report"
       },
@@ -2951,7 +3004,7 @@
           "referential continuity",
           "semantic coherence"
         ],
-        "C4_k6": "all",
+        "C4_semantic_connectome": "all",
         "C5_failures_robustness": [
           "Reconstruction Failure Modes",
           "Semantic Fragmentation",
@@ -2985,13 +3038,13 @@
         "identity-preserving variation": "The report distinguishes medium-, language-, version-, or genre-based variation from changes that would alter the referent or conceptual core. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
         "referential continuity": "The report examines whether works, concepts, versions, identity records, and distribution points remain attributable to the same intended referents. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
         "semantic coherence": "The report evaluates compatibility of conceptual meanings and relations across the distributed DIO/ODI representations. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
-        "K6 Semantic Connectome": "The report explicitly presents or analyzes the complete six-dimensional K6 construct. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
-        "Entity": "Entity is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
-        "Representation": "Representation is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
-        "Interpretation": "Interpretation is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
-        "Trust": "Trust is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
-        "Relationship": "Relationship is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
-        "Reconstruction": "Reconstruction is one of the six dimensions explicitly presented in the report's K6 framing. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
+        "Semantic Connectome": "The report explicitly presents or analyzes the complete six-dimensional Semantic Connectome construct. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
+        "Entity": "Entity is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
+        "Representation": "Representation is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
+        "Interpretation": "Interpretation is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
+        "Trust": "Trust is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
+        "Relationship": "Relationship is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
+        "Reconstruction": "Reconstruction is one of the six dimensions explicitly presented in the report's Semantic Connectome framing. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
         "Reconstruction Failure Modes": "The report uses the DIO/ODI reconstruction-failure taxonomy to diagnose or assess weaknesses in the distributed ecosystem. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
         "Semantic Fragmentation": "The report discusses incompatibility among representations while the intended referent remains the same. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
         "Temporal Reconstruction Failures": "The report treats time-related reconstruction breakdowns as a distinct diagnostic family. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
@@ -3007,6 +3060,1260 @@
         "knowledge representation": "The report examines formal representation of DIO/ODI concepts, relations, or metadata. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
         "provenance": "The report traces source origins, authorship, version, citation, derivation, or distribution relationships. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries.",
         "stable concept URIs": "The report discusses persistent SKOS concept identifiers as anchors for concept-level reference. In this object, it is assessed in the context of The Claude report uses a four-level epistemic hierarchy and two distinct graph models, reporting extracted-network topology and explicit access boundaries."
+      }
+    },
+    "opensource-projects-home": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Main presentation applying DIO to open-source projects as distributed, evolving identity-bearing objects across technical, community, governance, and machine-facing representations.",
+      "surface": {
+        "repository": "dan-beranek/digital-identity-optimization-for-open-source-projects",
+        "page_key": "presentation",
+        "paths": [
+          "index.html"
+        ],
+        "urls": [
+          "https://dan-beranek.github.io/digital-identity-optimization-for-open-source-projects/"
+        ],
+        "locale_policy": "Single English-language slide presentation; the text companion has its own page profile.",
+        "entity_id": "https://dan-beranek.github.io/digital-identity-optimization-for-open-source-projects/#presentation"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [
+          "artificial intelligence",
+          "knowledge graphs"
+        ],
+        "C2_work_positioning": [
+          "open-source project identity",
+          "distributed project identity",
+          "project continuity across change",
+          "software project governance"
+        ],
+        "C3_reconstruction_mechanics": [
+          "distributed representational state",
+          "identity-preserving variation",
+          "referential continuity",
+          "semantic coherence"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "Identity Collapse"
+        ],
+        "C6_machine_readable_representation": []
+      },
+      "term_rationales": {
+        "artificial intelligence": "The presentation explicitly identifies AI systems and AI-generated descriptions or recommendations as machine-facing representations of open-source projects.",
+        "knowledge graphs": "The presentation explicitly names knowledge graphs as one of the machine-readable surfaces through which an open-source project is represented.",
+        "open-source project identity": "The presentation treats the open-source project itself, rather than only its repository, as the identity-bearing object.",
+        "distributed project identity": "The page describes the project as distributed across code, packages, documentation, governance, contributors, community, and machine-facing surfaces.",
+        "project continuity across change": "The central question asks what makes a project remain the same project when maintainers, repositories, package names, licenses, and governance change.",
+        "software project governance": "Governance structures and their changes are explicitly listed as identity-relevant project surfaces.",
+        "distributed representational state": "The project is described as one logical entity represented across heterogeneous technical, human, and machine surfaces.",
+        "identity-preserving variation": "The presentation distinguishes changes in maintainers, repositories, packages, and governance from the continuity of the project referent.",
+        "referential continuity": "The central identity-continuity question concerns whether changed representations still refer to the same open-source project.",
+        "semantic coherence": "The page explicitly frames the problem as maintaining coherence across the project's distributed identity representations.",
+        "Identity Collapse": "The presentation explicitly names identity collapse as a risk when the project's distributed representations are not kept coherent."
+      }
+    },
+    "opensource-projects-text": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Text companion presenting the same DIO application to open-source projects as a distributed identity and continuity problem.",
+      "surface": {
+        "repository": "dan-beranek/digital-identity-optimization-for-open-source-projects",
+        "page_key": "text-companion",
+        "paths": [
+          "text-version.html"
+        ],
+        "urls": [
+          "https://dan-beranek.github.io/digital-identity-optimization-for-open-source-projects/text-version.html"
+        ],
+        "locale_policy": "Single English-language text article; keeps a separate page identity from the slide presentation.",
+        "entity_id": "https://dan-beranek.github.io/digital-identity-optimization-for-open-source-projects/text-version.html#article"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [
+          "artificial intelligence",
+          "knowledge graphs"
+        ],
+        "C2_work_positioning": [
+          "open-source project identity",
+          "distributed project identity",
+          "project continuity across change",
+          "software project governance"
+        ],
+        "C3_reconstruction_mechanics": [
+          "distributed representational state",
+          "identity-preserving variation",
+          "referential continuity",
+          "semantic coherence"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "Identity Collapse"
+        ],
+        "C6_machine_readable_representation": []
+      },
+      "term_rationales": {
+        "artificial intelligence": "The presentation explicitly identifies AI systems and AI-generated descriptions or recommendations as machine-facing representations of open-source projects.",
+        "knowledge graphs": "The presentation explicitly names knowledge graphs as one of the machine-readable surfaces through which an open-source project is represented.",
+        "open-source project identity": "The presentation treats the open-source project itself, rather than only its repository, as the identity-bearing object.",
+        "distributed project identity": "The page describes the project as distributed across code, packages, documentation, governance, contributors, community, and machine-facing surfaces.",
+        "project continuity across change": "The central question asks what makes a project remain the same project when maintainers, repositories, package names, licenses, and governance change.",
+        "software project governance": "Governance structures and their changes are explicitly listed as identity-relevant project surfaces.",
+        "distributed representational state": "The project is described as one logical entity represented across heterogeneous technical, human, and machine surfaces.",
+        "identity-preserving variation": "The presentation distinguishes changes in maintainers, repositories, packages, and governance from the continuity of the project referent.",
+        "referential continuity": "The central identity-continuity question concerns whether changed representations still refer to the same open-source project.",
+        "semantic coherence": "The page explicitly frames the problem as maintaining coherence across the project's distributed identity representations.",
+        "Identity Collapse": "The presentation explicitly names identity collapse as a risk when the project's distributed representations are not kept coherent."
+      }
+    },
+    "mapping-ai-mediated-environments": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Secondary taxonomic and strategic map relating digital-visibility practices and positioning DIO as a proposed entity-level meta-layer, without presenting the map as empirical validation.",
+      "surface": {
+        "repository": "dan-beranek/mapping-digital-optimizations-in-ai-mediated-environments",
+        "page_key": "overview",
+        "paths": [
+          "index.html"
+        ],
+        "urls": [
+          "https://dan-beranek.github.io/mapping-digital-optimizations-in-ai-mediated-environments/"
+        ],
+        "locale_policy": "Single English-language secondary interpretive presentation.",
+        "entity_type": "WebPage",
+        "entity_url": "https://dan-beranek.github.io/mapping-digital-optimizations-in-ai-mediated-environments/"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [
+          "artificial intelligence",
+          "knowledge graphs",
+          "human observers"
+        ],
+        "C2_work_positioning": [
+          "taxonomy of digital optimization practices",
+          "AI-mediated visibility",
+          "entity-based visibility",
+          "strategic meta-layer"
+        ],
+        "C3_reconstruction_mechanics": [
+          "distributed representational state",
+          "semantic coherence"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "entity resolution",
+          "Semantic Fragmentation",
+          "Temporal Discontinuity",
+          "Identity Collapse",
+          "Semantic Vulnerability"
+        ],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "artificial intelligence": "The map explicitly concerns AI-mediated environments and the retrieval, synthesis, attribution, and recommendation of entities and claims by AI systems.",
+        "knowledge graphs": "Knowledge graphs are explicitly included among the entity-recognition and structured-relationship practices mapped by the presentation.",
+        "human observers": "The map explicitly distinguishes human-facing interpretation from technical and AI-mediated reconstruction.",
+        "taxonomy of digital optimization practices": "The page presents a taxonomic overview relating SEO, AEO, GEO, LLMO, AIO, Entity SEO, and DIO.",
+        "AI-mediated visibility": "AI-mediated discovery, retrieval, synthesis, attribution, and recommendation are explicit parts of the map's scope.",
+        "entity-based visibility": "The map positions DIO around the coherence, recognizability, attribution, and continuity of a digital entity rather than only a page or answer.",
+        "strategic meta-layer": "The page explicitly characterizes DIO as a proposed strategic meta-layer within a wider taxonomy, not as the name of the whole field.",
+        "distributed representational state": "The page describes entities as distributed across pages, profiles, databases, citations, structured data, platforms, and AI-generated responses.",
+        "semantic coherence": "The central DIO positioning is the coherence of an entity's distributed representation across human, technical, and AI-mediated contexts.",
+        "entity resolution": "The page explicitly relates optimization fragmentation to entity resolution.",
+        "Semantic Fragmentation": "The page names semantic fragmentation as a failure risk arising from incompatible or disconnected distributed records.",
+        "Temporal Discontinuity": "The page explicitly names temporal discontinuity as a risk when entities change but indexes, datasets, and summaries retain older states.",
+        "Identity Collapse": "The page explicitly names identity collapse as a risk caused by ambiguity, weak distinction, and conflation.",
+        "Semantic Vulnerability": "The page explicitly names semantic vulnerability as susceptibility to unverified, conflicting, or manipulated context.",
+        "provenance": "The map explicitly relates its diagnosis to provenance and identifies provenance among the relevant DIO/ODI dimensions."
+      }
+    },
+    "terminology-paradox-presentation": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Slide presentation documenting the self-referential DIO terminology paradox: overlapping names across three distinct ontological planes and the resulting interpretive ambiguity.",
+      "surface": {
+        "repository": "dan-beranek/dio-terminology-paradox",
+        "page_key": "presentation",
+        "paths": [
+          "index.html"
+        ],
+        "urls": [
+          "https://dan-beranek.github.io/dio-terminology-paradox/"
+        ],
+        "locale_policy": "Single English-language slide presentation; the text companion is a separate HTML object with equivalent case-study scope.",
+        "entity_id": "https://dan-beranek.github.io/dio-terminology-paradox/#presentation"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [
+          "artificial intelligence",
+          "human observers"
+        ],
+        "C2_work_positioning": [
+          "DIO terminology case study",
+          "ontological disambiguation",
+          "ontology governance",
+          "self-referential framework stress test"
+        ],
+        "C3_reconstruction_mechanics": [
+          "semantic field"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "Identity Collapse"
+        ],
+        "C6_machine_readable_representation": []
+      },
+      "term_rationales": {
+        "artificial intelligence": "The presentation explicitly describes an AI parser and AI systems as readers that may collapse the three ontological planes into one low-confidence referent.",
+        "human observers": "The presentation also addresses the casual human reader, whose interpretation can be affected by the same naming overlap.",
+        "DIO terminology case study": "The page is a self-referential case study of ambiguity arising from DIO's own terminology.",
+        "ontological disambiguation": "The presentation distinguishes three separate ontological planes that share a name root but have different referents.",
+        "ontology governance": "The case study concerns naming discipline, canonical identifiers, and explicit relational encoding between ontology layers.",
+        "self-referential framework stress test": "The presentation treats DIO itself as the stress-test object for the identity and terminology principles it proposes.",
+        "semantic field": "The presentation explicitly discusses the shared semantic field in which the three distinct ontological planes are named.",
+        "Identity Collapse": "The presentation repeatedly describes the conflation of distinct ontological planes as identity collapse."
+      }
+    },
+    "terminology-paradox-text": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Text version of the self-referential DIO terminology case study, preserving the presentation's distinctions between three ontological planes and their shared naming root.",
+      "surface": {
+        "repository": "dan-beranek/dio-terminology-paradox",
+        "page_key": "text-version",
+        "paths": [
+          "dio-terminology-paradox-text.html"
+        ],
+        "urls": [
+          "https://dan-beranek.github.io/dio-terminology-paradox/dio-terminology-paradox-text.html"
+        ],
+        "locale_policy": "Single English-language text article; semantically related to but separately identified from the slide presentation.",
+        "entity_id": "https://dan-beranek.github.io/dio-terminology-paradox/#text-version"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [
+          "artificial intelligence",
+          "human observers"
+        ],
+        "C2_work_positioning": [
+          "DIO terminology case study",
+          "ontological disambiguation",
+          "ontology governance",
+          "self-referential framework stress test"
+        ],
+        "C3_reconstruction_mechanics": [
+          "semantic field"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "Identity Collapse"
+        ],
+        "C6_machine_readable_representation": []
+      },
+      "term_rationales": {
+        "artificial intelligence": "The presentation explicitly describes an AI parser and AI systems as readers that may collapse the three ontological planes into one low-confidence referent.",
+        "human observers": "The presentation also addresses the casual human reader, whose interpretation can be affected by the same naming overlap.",
+        "DIO terminology case study": "The page is a self-referential case study of ambiguity arising from DIO's own terminology.",
+        "ontological disambiguation": "The presentation distinguishes three separate ontological planes that share a name root but have different referents.",
+        "ontology governance": "The case study concerns naming discipline, canonical identifiers, and explicit relational encoding between ontology layers.",
+        "self-referential framework stress test": "The presentation treats DIO itself as the stress-test object for the identity and terminology principles it proposes.",
+        "semantic field": "The presentation explicitly discusses the shared semantic field in which the three distinct ontological planes are named.",
+        "Identity Collapse": "The presentation repeatedly describes the conflation of distinct ontological planes as identity collapse."
+      }
+    },
+    "dio-odi-mcp-home": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Human-readable landing page for the public read-only DIO/ODI MCP service; protocol and health endpoints are separate non-page interfaces and are not indexed as webpages.",
+      "surface": {
+        "repository": "dan-beranek/dio-odi-mcp",
+        "page_key": "service-home",
+        "paths": [
+          "/"
+        ],
+        "urls": [
+          "https://mcp.danielberanek.cz/"
+        ],
+        "locale_policy": "Single English-language human-facing landing page; /mcp, /healthz, and machine-discovery endpoints are not assigned webpage profiles.",
+        "entity_id": "https://mcp.danielberanek.cz/#webpage"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "read-only Model Context Protocol service",
+          "canonical DIO/ODI reference interface",
+          "Agentic ER integration reference"
+        ],
+        "C3_reconstruction_mechanics": [],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "Reconstruction Failure Modes"
+        ],
+        "C6_machine_readable_representation": [
+          "SKOS",
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "read-only Model Context Protocol service": "The landing page identifies the service as a public, stateless, read-only Model Context Protocol interface.",
+        "canonical DIO/ODI reference interface": "The page describes the service as an interface to versioned DIO/ODI Reference Model material and the canonical Reference Vocabulary.",
+        "Agentic ER integration reference": "The page explicitly documents bounded Agentic ER diagnostic and commit-boundary reference material for integrating applications.",
+        "Reconstruction Failure Modes": "The landing page exposes a read-only tool that returns the four-domain Reconstruction Failure taxonomy and its eight failure modes.",
+        "SKOS": "The service landing page links the canonical SKOS Reference Vocabulary and presents it as a distinct canonical resource layer.",
+        "provenance": "The service page explicitly describes source and version provenance returned alongside reference material."
+      }
+    },
+    "measurement-methodology-home": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "DIO Measurement Methodology overview: the multi-metric measurement object, metric configurations, cross-metric analysis, and provenance.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "home",
+        "paths": [
+          "index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/"
+        ],
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "DIO Measurement Methodology",
+          "digital identity measurement",
+          "multi-metric methodology",
+          "metric configurations",
+          "Cross-Metric Pattern Analysis"
+        ],
+        "C3_reconstruction_mechanics": [
+          "semantic coherence"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "DIO Measurement Methodology": "The page identifies the named measurement methodology as its primary subject.",
+        "digital identity measurement": "The methodology observes and describes configurations of digital identity representations.",
+        "multi-metric methodology": "The overview defines the approach as a methodology built from complementary metric specifications.",
+        "metric configurations": "The declared observation object is the metric configuration rather than only an aggregate metric value.",
+        "Cross-Metric Pattern Analysis": "The page explicitly identifies Cross-Metric Pattern Analysis as a separate analytical layer.",
+        "semantic coherence": "Semantic coherence is an explicit construct represented by the methodology's metric catalogue.",
+        "provenance": "Source, context, method version, parameters and observation time are retained for traceability."
+      }
+    },
+    "measurement-methodology-metrics-index": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Catalogue of digital identity metrics, their observation targets, specifications, configurations and cross-metric relationships.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "metrics-index",
+        "paths": [
+          "metrics/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/metrics/"
+        ],
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "digital identity metrics",
+          "metric specifications",
+          "metric configurations",
+          "Cross-Metric Pattern Analysis"
+        ],
+        "C3_reconstruction_mechanics": [
+          "semantic coherence"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "entity resolution"
+        ],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "digital identity metrics": "The page is the canonical catalogue of metric specifications for observing digital identity configurations.",
+        "metric specifications": "The catalogue lists individual metric definitions, targets, equations, inputs, outputs and interpretation boundaries.",
+        "metric configurations": "The page distinguishes the configuration behind each aggregate metric value.",
+        "Cross-Metric Pattern Analysis": "The catalogue presents relations and research questions across metric outputs.",
+        "semantic coherence": "Semantic coherence is explicitly represented by multiple metric specifications.",
+        "entity resolution": "The catalogue includes disambiguation and entity-retrieval metrics.",
+        "provenance": "The methodology requires source and observation provenance to remain inspectable."
+      }
+    },
+    "measurement-methodology-abi": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Attention Binding Indicator: experimental model-internal attention-weight patterns associated with identity elements and context.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "abi",
+        "paths": [
+          "metrics/attention-binding-indicator/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/metrics/attention-binding-indicator/"
+        ],
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "Attention Binding Indicator",
+          "model-internal attention signals"
+        ],
+        "C3_reconstruction_mechanics": [],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "Attention Binding Indicator": "This page specifies the Attention Binding Indicator as a theoretical metric candidate.",
+        "model-internal attention signals": "The metric's observation target is the distribution of attention signals associated with identity-bearing tokens or spans.",
+        "provenance": "The methodology requires observations to retain source and processing context."
+      }
+    },
+    "measurement-methodology-clc": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Cross-Layer Consistency: agreement, complementarity and conflict among identity assertions across structural, narrative and relational layers.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "clc",
+        "paths": [
+          "metrics/cross-layer-consistency/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/metrics/cross-layer-consistency/"
+        ],
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "Cross-Layer Consistency",
+          "identity-layer consistency"
+        ],
+        "C3_reconstruction_mechanics": [
+          "semantic coherence"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "Cross-Layer Consistency": "This page specifies the Cross-Layer Consistency metric.",
+        "identity-layer consistency": "The metric compares assertions across structural, narrative and relational identity layers.",
+        "semantic coherence": "The metric examines whether identity assertions across layers align, complement or conflict.",
+        "provenance": "Source-level provenance is required to interpret cross-layer observations."
+      }
+    },
+    "measurement-methodology-de": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Disambiguation Entropy: uncertainty and concentration in probability distributions over candidate entities.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "disambiguation-entropy",
+        "paths": [
+          "metrics/disambiguation-entropy/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/metrics/disambiguation-entropy/"
+        ],
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "Disambiguation Entropy",
+          "candidate-entity probability distributions"
+        ],
+        "C3_reconstruction_mechanics": [],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "entity resolution"
+        ],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "Disambiguation Entropy": "This page specifies the Disambiguation Entropy metric.",
+        "candidate-entity probability distributions": "The metric observes the distribution of probabilities over candidate entities.",
+        "entity resolution": "The metric describes uncertainty arising within an entity-disambiguation process.",
+        "provenance": "Candidate distributions must remain connected to their source and processing context."
+      }
+    },
+    "measurement-methodology-erq": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Entity Retrieval Quality: ranked retrieval performance evaluated against explicit relevance judgments.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "entity-retrieval-quality",
+        "paths": [
+          "metrics/entity-retrieval-quality/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/metrics/entity-retrieval-quality/"
+        ],
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "Entity Retrieval Quality",
+          "entity retrieval evaluation"
+        ],
+        "C3_reconstruction_mechanics": [],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "entity resolution"
+        ],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "Entity Retrieval Quality": "This page specifies the Entity Retrieval Quality metric.",
+        "entity retrieval evaluation": "The metric evaluates ranked retrieval results against a declared ground-truth or relevance-judgment set.",
+        "entity resolution": "The metric evaluates whether a retrieval process identifies the correct or relevant entity.",
+        "provenance": "Per-query evidence and source provenance are required for later re-evaluation."
+      }
+    },
+    "measurement-methodology-gas": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Graph Authority Score: candidate measures of an identity node's structural position and influence in a declared graph.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "graph-authority-score",
+        "paths": [
+          "metrics/graph-authority-score/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/metrics/graph-authority-score/"
+        ],
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "Graph Authority Score",
+          "graph-relative entity position"
+        ],
+        "C3_reconstruction_mechanics": [],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "Graph Authority Score": "This page specifies the Graph Authority Score metric family.",
+        "graph-relative entity position": "The metric describes the structural position and influence of an identity node relative to a declared graph.",
+        "provenance": "Graph scope, represented relations and source coverage condition interpretation of the result."
+      }
+    },
+    "measurement-methodology-ic": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Invariance Coefficient: stability of identity interpretation under controlled semantic-preserving prompt or query variation.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "invariance-coefficient",
+        "paths": [
+          "metrics/invariance-coefficient/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/metrics/invariance-coefficient/"
+        ],
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "Invariance Coefficient",
+          "semantic-preserving input variation"
+        ],
+        "C3_reconstruction_mechanics": [
+          "identity-preserving variation"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "Invariance Coefficient": "This page specifies the Invariance Coefficient metric.",
+        "semantic-preserving input variation": "The metric compares extracted identity facts under controlled input variants intended to preserve meaning.",
+        "identity-preserving variation": "The metric's observation target is stability under transformations that should preserve identity-relevant meaning.",
+        "provenance": "Input transformations, equivalence rationale and extraction context must remain traceable."
+      }
+    },
+    "measurement-methodology-lcov": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Layer Coverage: observed presence and distribution of declared identity elements across structural, narrative and relational layers.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "layer-coverage",
+        "paths": [
+          "metrics/layer-coverage/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/metrics/layer-coverage/"
+        ],
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "Layer Coverage",
+          "identity-element coverage"
+        ],
+        "C3_reconstruction_mechanics": [],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "Layer Coverage": "This page specifies the Layer Coverage metric.",
+        "identity-element coverage": "The metric observes the presence and distribution of declared identity elements across selected representation layers.",
+        "provenance": "The declared reference set and observations require source and contextual traceability."
+      }
+    },
+    "measurement-methodology-lcd": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Local Cluster Density: geometric compactness in embedding space and topological density in a graph, treated as distinct observations.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "local-cluster-density",
+        "paths": [
+          "metrics/local-cluster-density/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/metrics/local-cluster-density/"
+        ],
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "Local Cluster Density",
+          "embedding-space compactness",
+          "graph density"
+        ],
+        "C3_reconstruction_mechanics": [],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "Local Cluster Density": "This page specifies the Local Cluster Density metric.",
+        "embedding-space compactness": "The metric distinguishes geometric compactness among observations in embedding space.",
+        "graph density": "The metric separately describes topological density in a graph.",
+        "provenance": "The underlying graph, embeddings and source observations condition interpretation."
+      }
+    },
+    "measurement-methodology-nmc": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Neighborhood Message Coherence: semantic compatibility between a canonical identity representation and its graph-neighborhood representation.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "neighborhood-message-coherence",
+        "paths": [
+          "metrics/neighborhood-message-coherence/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/metrics/neighborhood-message-coherence/"
+        ],
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "Neighborhood Message Coherence",
+          "graph-neighborhood semantics"
+        ],
+        "C3_reconstruction_mechanics": [
+          "semantic coherence"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "Neighborhood Message Coherence": "This page specifies the Neighborhood Message Coherence metric.",
+        "graph-neighborhood semantics": "The metric compares a canonical identity representation with messages contributed by its declared graph neighborhood.",
+        "semantic coherence": "The metric estimates semantic compatibility between the identity representation and neighborhood representations.",
+        "provenance": "Neighborhood definition, node-level contributions and source provenance must remain inspectable."
+      }
+    },
+    "measurement-methodology-nme": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Neighborhood Message Entropy: diversity or concentration of semantic and relation categories within an identity node's declared neighborhood.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "neighborhood-message-entropy",
+        "paths": [
+          "metrics/neighborhood-message-entropy/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/metrics/neighborhood-message-entropy/"
+        ],
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "Neighborhood Message Entropy",
+          "relational category diversity"
+        ],
+        "C3_reconstruction_mechanics": [],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "Neighborhood Message Entropy": "This page specifies the Neighborhood Message Entropy metric.",
+        "relational category diversity": "The metric describes diversity or concentration of semantic and relation categories among neighboring nodes or messages.",
+        "provenance": "Neighborhood scope and category assignments require source traceability."
+      }
+    },
+    "measurement-methodology-ppr": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Personalized PageRank Reachability: graph-relative probability mass reachable from a declared distribution of trusted or relevant seed nodes.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "personalized-pagerank-reachability",
+        "paths": [
+          "metrics/personalized-pagerank-reachability/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/metrics/personalized-pagerank-reachability/"
+        ],
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "Personalized PageRank Reachability",
+          "graph reachability"
+        ],
+        "C3_reconstruction_mechanics": [],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "Personalized PageRank Reachability": "This page specifies the Personalized PageRank Reachability metric.",
+        "graph reachability": "The metric observes probability mass in a graph relative to a declared seed distribution.",
+        "provenance": "Seed selection and graph scope must be recorded because they condition every result."
+      }
+    },
+    "measurement-methodology-sci": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Semantic Coherence Index: pairwise semantic alignment among multiple representations of the same identity using embedding vectors.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "semantic-coherence-index",
+        "paths": [
+          "metrics/semantic-coherence-index/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/metrics/semantic-coherence-index/"
+        ],
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "Semantic Coherence Index",
+          "semantic alignment",
+          "embedding similarity"
+        ],
+        "C3_reconstruction_mechanics": [
+          "semantic coherence"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "Semantic Coherence Index": "This page specifies the Semantic Coherence Index metric.",
+        "semantic alignment": "The metric estimates alignment among multiple representations associated with the same identity.",
+        "embedding similarity": "The metric uses embedding vectors and pairwise similarity among a declared set of representations.",
+        "semantic coherence": "The metric's construct is semantic coherence among identity representations.",
+        "provenance": "Representations, embedding model and compatibility conditions must remain traceable."
+      }
+    },
+    "measurement-methodology-methods-index": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Catalogue of mathematical and computational methods used to define, calculate and interpret DIO measurement metrics.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "methods-index",
+        "paths": [
+          "methods/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/methods/"
+        ],
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "mathematical and computational methods",
+          "metric calculation procedures",
+          "measurement operationalization"
+        ],
+        "C3_reconstruction_mechanics": [],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "mathematical and computational methods": "The page is the canonical catalogue of mathematical and computational methods used by the methodology.",
+        "metric calculation procedures": "The methods support metric calculation, analysis and interpretation.",
+        "measurement operationalization": "The catalogue describes procedures that operationalize measurement constructs.",
+        "provenance": "Method versions, parameters and transformations are part of reproducible observations."
+      }
+    },
+    "measurement-methodology-publications-index": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Registry of versioned DIO Measurement Methodology publications, previews and their release status.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "publications-index",
+        "paths": [
+          "publications/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/publications/"
+        ],
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "methodological publications",
+          "DIO Measurement Methodology publications"
+        ],
+        "C3_reconstruction_mechanics": [],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "methodological publications": "The page indexes publication records associated with the methodology.",
+        "DIO Measurement Methodology publications": "The page is the publication registry for the DIO Measurement Methodology site.",
+        "provenance": "Publication versions and release states are recorded explicitly."
+      }
+    },
+    "reference-model-research-genealogy": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Public Research Genealogy frontend: distinct research objects, processes, publication manifestations, archive observations, lineage and provenance.",
+      "surface": {
+        "repository": "dan-beranek/dio-odi-reference-model",
+        "page_key": "research-genealogy",
+        "paths": [
+          "research-genealogy/index.html"
+        ],
+        "urls": [
+          "https://vocab.danielberanek.cz/research-genealogy/"
+        ],
+        "entity_id": "https://vocab.danielberanek.cz/research-genealogy/",
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [
+          "artificial intelligence"
+        ],
+        "C2_work_positioning": [
+          "DIO/ODI Research Genealogy",
+          "research object lineage",
+          "AI-assisted research outputs",
+          "publication manifestations",
+          "archive observations"
+        ],
+        "C3_reconstruction_mechanics": [
+          "referential continuity"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "term_rationales": {
+        "artificial intelligence": "The page explicitly records AI-generated intermediate outputs and AI-assisted research processes as part of the documented genealogy.",
+        "DIO/ODI Research Genealogy": "The page is the navigable public frontend for the DIO/ODI Research Genealogy Registry.",
+        "research object lineage": "The registry distinguishes underlying research objects, processes, derived artefacts and their typed relations.",
+        "AI-assisted research outputs": "AI outputs and exploratory AI-assisted processes are explicit object classes and subjects of the page.",
+        "publication manifestations": "The page distinguishes an underlying research output from its web, chat, application, document and presentation manifestations.",
+        "archive observations": "The page records archive captures as observations of representations, not as the creation dates of underlying works.",
+        "referential continuity": "The registry preserves links among distinct research objects and their manifestations without collapsing merely related records into one identity.",
+        "provenance": "Source records, archive captures, dates and typed relations are central parts of the Research Genealogy."
+      }
+    },
+    "reference-model-genealogical-foundations": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Interpretive narrative of the professional, intellectual, methodological and practical foundations from which DIO and ODI emerged.",
+      "surface": {
+        "repository": "dan-beranek/dio-odi-reference-model",
+        "page_key": "genealogical-foundations",
+        "paths": [
+          "research-genealogy/foundations/index.html"
+        ],
+        "urls": [
+          "https://vocab.danielberanek.cz/research-genealogy/foundations/"
+        ],
+        "entity_id": "https://vocab.danielberanek.cz/research-genealogy/foundations/#article",
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "Genealogical Foundations of DIO/ODI",
+          "professional and intellectual history",
+          "communication and psychology",
+          "methodological formation",
+          "conceptual development"
+        ],
+        "C3_reconstruction_mechanics": [],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": []
+      },
+      "term_rationales": {
+        "Genealogical Foundations of DIO/ODI": "The page's explicit subject is the formation of DIO and ODI from a series of professional, intellectual and practical foundations.",
+        "professional and intellectual history": "The narrative traces professional practice and academic inquiry as distinct but interacting historical sources.",
+        "communication and psychology": "Communication studies and psychology are explicitly identified as academic and intellectual foundations.",
+        "methodological formation": "The page describes how professional practice, research methods and academic inquiry contributed to the emergence of the approach.",
+        "conceptual development": "The page traces the cumulative articulation of recurring ideas into Digital Identity Optimization and the Ontology of Digital Identity."
+      }
+    },
+    "apps-directory-home": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Public directory of Daniel Beránek's applications and interfaces for agentic entity resolution and DIO/ODI reference infrastructure.",
+      "surface": {
+        "repository": "dan-beranek-apps/dan-beranek-apps.github.io",
+        "page_key": "apps-home",
+        "paths": [
+          "index.html"
+        ],
+        "urls": [
+          "https://apps.danielberanek.cz/"
+        ],
+        "entity_id": "https://apps.danielberanek.cz/#webpage",
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [
+          "artificial intelligence"
+        ],
+        "C2_work_positioning": [
+          "DIO/ODI application directory",
+          "Agentic Entity Resolution Guardrail Planner",
+          "DIO/ODI MCP service",
+          "read-only reference interface",
+          "developer tools for entity resolution"
+        ],
+        "C3_reconstruction_mechanics": [],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "entity resolution"
+        ],
+        "C6_machine_readable_representation": []
+      },
+      "term_rationales": {
+        "artificial intelligence": "The directory includes an Agentic Entity Resolution Guardrail Planner, a design-time Agent Skill for AI-agent-proposed identity-changing operations.",
+        "DIO/ODI application directory": "The page is the top-level directory for the author's public applications and interfaces.",
+        "Agentic Entity Resolution Guardrail Planner": "The product is explicitly listed as one of the two public applications in the directory.",
+        "DIO/ODI MCP service": "The public read-only Model Context Protocol service is explicitly listed as the second directory entry.",
+        "read-only reference interface": "The MCP application is described as a public, stateless, read-only interface to versioned DIO/ODI reference data.",
+        "developer tools for entity resolution": "The directory's primary application is a developer-facing planner for agentic entity resolution workflows.",
+        "entity resolution": "Entity resolution is the explicit technical domain of the listed Guardrail Planner."
+      }
+    },
+    "mcp-privacy-policy": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Privacy policy for the public DIO/ODI MCP service, covering technical request processing, Cloudflare Workers logs, email correspondence and GDPR data-protection rights.",
+      "surface": {
+        "repository": "dan-beranek/dio-odi-mcp",
+        "page_key": "privacy-policy",
+        "paths": [
+          "/privacy/"
+        ],
+        "urls": [
+          "https://mcp.danielberanek.cz/privacy/"
+        ],
+        "entity_id": "https://mcp.danielberanek.cz/privacy/",
+        "locale_policy": "single canonical English frontend page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [],
+        "C2_work_positioning": [
+          "DIO/ODI MCP privacy policy",
+          "GDPR data protection notice",
+          "personal data processing",
+          "MCP request data",
+          "Cloudflare Workers logs",
+          "data protection rights"
+        ],
+        "C3_reconstruction_mechanics": [],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [],
+        "C6_machine_readable_representation": []
+      },
+      "term_rationales": {
+        "DIO/ODI MCP privacy policy": "The page is the privacy notice for the DIO/ODI MCP public service.",
+        "GDPR data protection notice": "The notice identifies GDPR rights and legal bases for processing as relevant to the service.",
+        "personal data processing": "The page explains technical, request-related and email data that may be processed by the operator and its infrastructure provider.",
+        "MCP request data": "The page explains how MCP operations and arguments supplied by a client are processed to return reference responses.",
+        "Cloudflare Workers logs": "The notice specifically documents Workers Logs, invocation metadata, retention and configuration boundaries.",
+        "data protection rights": "The page explains rights of access, rectification, erasure, restriction, objection and complaint."
+      }
+    },
+    "measurement-methodology-preprint-0-1-0-overview": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Versioned structured overview of DIO Measurement Methodology 0.1.0, generated from canonical JSON and presenting the metric catalogue, analytical methods, metric configurations, and cross-metric analysis.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "publication-0-1-0-overview",
+        "paths": [
+          "publications/dio-measurement-framework/0.1.0/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/"
+        ],
+        "locale_policy": "single canonical English versioned publication page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [
+          "knowledge graphs"
+        ],
+        "C2_work_positioning": [
+          "DIO Measurement Methodology",
+          "multi-metric methodology",
+          "metric configurations",
+          "Cross-Metric Pattern Analysis",
+          "metric catalogue",
+          "analytical methods"
+        ],
+        "C3_reconstruction_mechanics": [
+          "observation domain",
+          "semantic coherence"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "entity resolution",
+          "Merge Failure",
+          "Semantic Fragmentation",
+          "Temporal Discontinuity"
+        ],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "resolved_keywords": [
+        "Digital Identity Optimization",
+        "DIO",
+        "Ontology of Digital Identity",
+        "ODI",
+        "digital identity",
+        "identity reconstruction",
+        "knowledge graphs",
+        "DIO Measurement Methodology",
+        "multi-metric methodology",
+        "metric configurations",
+        "Cross-Metric Pattern Analysis",
+        "metric catalogue",
+        "analytical methods",
+        "observation domain",
+        "semantic coherence",
+        "entity resolution",
+        "Merge Failure",
+        "Semantic Fragmentation",
+        "Temporal Discontinuity",
+        "provenance"
+      ],
+      "term_rationales": {
+        "knowledge graphs": "The publication explicitly studies digital entity representations across knowledge graphs; the term refers to identity representations, not arbitrary graph-shaped structures.",
+        "DIO Measurement Methodology": "Identifies the specific measurement methodology documented by this versioned page.",
+        "multi-metric methodology": "The work specifies complementary metrics and treats their configurations without collapsing them into a composite score.",
+        "metric configurations": "Metric configurations, including their elements, distributions, relations, and provenance, are the central object of observation.",
+        "Cross-Metric Pattern Analysis": "The publication defines a separate analytical layer for examining recurring and interacting configurations across metric outputs.",
+        "metric catalogue": "The structured overview exposes the provisional metric catalogue and its individual specification states.",
+        "analytical methods": "The structured overview presents a separate catalogue of mathematical and computational methods used by the metric definitions.",
+        "observation domain": "The methodology specifies declared observation domains and their boundaries.",
+        "semantic coherence": "Semantic coherence is an explicit dimension of the measurement methodology and its metric specifications.",
+        "entity resolution": "The paper addresses uncertain referent assignments and evidence-sensitive entity-resolution outcomes.",
+        "Merge Failure": "The full text uses Merge Failure as a DIO/ODI reconstruction outcome in its synthetic positive and negative case.",
+        "Semantic Fragmentation": "The work situates metric interpretation within DIO/ODI reconstruction-failure concerns, including semantic fragmentation.",
+        "Temporal Discontinuity": "The paper treats time-bounded claims and temporal continuity as relevant to identity reconstruction.",
+        "provenance": "Source, context, method version, parameters, and observation time are retained as part of an inspectable metric configuration."
+      }
+    },
+    "measurement-methodology-preprint-0-1-0-full-text": {
+      "status": "canonical-approved",
+      "scope": "derived-public-webpage",
+      "purpose": "Complete scholarly full-text manuscript for DIO Measurement Methodology 0.1.0, covering metric configurations, Cross-Metric Pattern Analysis, temporal validity, methodological limits, and provenance.",
+      "surface": {
+        "repository": "dan-beranek/dio-measurement-framework",
+        "page_key": "publication-0-1-0-full-text",
+        "paths": [
+          "publications/dio-measurement-framework/0.1.0/full-text/index.html"
+        ],
+        "urls": [
+          "https://method.danielberanek.cz/publications/dio-measurement-framework/0.1.0/full-text/"
+        ],
+        "locale_policy": "single canonical English versioned publication page"
+      },
+      "chunks": {
+        "C0_identity_invariant": "all",
+        "C1_reconstruction_environments": [
+          "knowledge graphs"
+        ],
+        "C2_work_positioning": [
+          "DIO Measurement Methodology",
+          "multi-metric methodology",
+          "metric configurations",
+          "Cross-Metric Pattern Analysis",
+          "measurement validity",
+          "temporal validity",
+          "methodological validation"
+        ],
+        "C3_reconstruction_mechanics": [
+          "observation domain",
+          "semantic coherence"
+        ],
+        "C4_semantic_connectome": "none",
+        "C5_failures_robustness": [
+          "entity resolution",
+          "Merge Failure",
+          "Semantic Fragmentation",
+          "Temporal Discontinuity"
+        ],
+        "C6_machine_readable_representation": [
+          "provenance"
+        ]
+      },
+      "resolved_keywords": [
+        "Digital Identity Optimization",
+        "DIO",
+        "Ontology of Digital Identity",
+        "ODI",
+        "digital identity",
+        "identity reconstruction",
+        "knowledge graphs",
+        "DIO Measurement Methodology",
+        "multi-metric methodology",
+        "metric configurations",
+        "Cross-Metric Pattern Analysis",
+        "measurement validity",
+        "temporal validity",
+        "methodological validation",
+        "observation domain",
+        "semantic coherence",
+        "entity resolution",
+        "Merge Failure",
+        "Semantic Fragmentation",
+        "Temporal Discontinuity",
+        "provenance"
+      ],
+      "term_rationales": {
+        "knowledge graphs": "The publication explicitly studies digital entity representations across knowledge graphs; the term refers to identity representations, not arbitrary graph-shaped structures.",
+        "DIO Measurement Methodology": "Identifies the specific measurement methodology documented by this versioned page.",
+        "multi-metric methodology": "The work specifies complementary metrics and treats their configurations without collapsing them into a composite score.",
+        "metric configurations": "Metric configurations, including their elements, distributions, relations, and provenance, are the central object of observation.",
+        "Cross-Metric Pattern Analysis": "The publication defines a separate analytical layer for examining recurring and interacting configurations across metric outputs.",
+        "measurement validity": "The paper explicitly distinguishes metric values from what an observation can validly establish and outlines metric-specific validation work.",
+        "temporal validity": "The paper addresses claims with different periods of validity and the temporal conditions for comparing representations.",
+        "methodological validation": "The full text outlines a metric-specific validation agenda and distinguishes deterministic demonstrations from empirical validation.",
+        "observation domain": "The methodology specifies declared observation domains and their boundaries.",
+        "semantic coherence": "Semantic coherence is an explicit dimension of the measurement methodology and its metric specifications.",
+        "entity resolution": "The paper addresses uncertain referent assignments and evidence-sensitive entity-resolution outcomes.",
+        "Merge Failure": "The full text uses Merge Failure as a DIO/ODI reconstruction outcome in its synthetic positive and negative case.",
+        "Semantic Fragmentation": "The work situates metric interpretation within DIO/ODI reconstruction-failure concerns, including semantic fragmentation.",
+        "Temporal Discontinuity": "The paper treats time-bounded claims and temporal continuity as relevant to identity reconstruction.",
+        "provenance": "Source, context, method version, parameters, and observation time are retained as part of an inspectable metric configuration."
       }
     }
   }
