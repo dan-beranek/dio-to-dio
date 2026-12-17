@@ -2248,7 +2248,7 @@ def main() -> None:
 
     index_html = (ROOT / "index.html").read_text(encoding="utf-8")
     expected_headline = structured_data["website"]["headline"]
-    source_h1 = re.findall(r"<h1\\b[^>]*>(.*?)</h1>", index_html, flags=re.I | re.S)
+    source_h1 = re.findall(r"<h1\b[^>]*>(.*?)</h1>", index_html, flags=re.I | re.S)
     if len(source_h1) != 1:
         fail("The homepage must contain exactly one H1.")
     actual_headline = html.unescape(re.sub(r"<[^>]+>", "", source_h1[0])).strip()
