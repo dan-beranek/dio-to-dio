@@ -982,6 +982,8 @@ def build_jsonld(config: dict, site_url: str, records: list, integrity_records: 
             "publisher": person_ref,
             "about": [{"@id": uri} for uri in dataset_config["about"]],
             "keywords": dataset_config["keywords"],
+            # Google Dataset structured data permits URL or Dataset values here.
+            # Use canonical report-page URLs rather than CreativeWork @id references.
             "hasPart": [
                 urljoin(site_url, record["html"])
                 for record in records
