@@ -135,7 +135,10 @@
       "meta_description": "Lumo's meta-analysis examines DIO/ODI conceptual continuity, MVDIO, provenance, version history, multilingual representation and application mappings.",
       "generate_abstract_pdf_edition": true,
       "citation_publication_date": "2026/10/30",
-      "legacy_html": "analyses/lumo.html"
+      "legacy_html": "analyses/lumo.html",
+      "abstract_provenance": "Lumo-authored Abstract supplied by the project author on 17 December 2026. The text is reproduced verbatim. The available record does not establish the exact generation date, original prompt, or model/deployment version.",
+      "publication_note_label": "Publication note",
+      "publication_note": "A Lumo-authored Abstract supplied by the project author was added to this Markdown source after the original report was completed. The original Executive Summary, including its five numbered Core Findings and closing Assessment, is retained unchanged immediately after the Abstract. The report body remains unchanged. The original PDF is preserved unchanged; the Abstract is included in the separately identified PDF edition."
     },
     {
       "id": "mistral",
