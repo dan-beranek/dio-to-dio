@@ -827,6 +827,8 @@ def validate_structured_data(config: dict) -> None:
         fail("metadata/structured-data.json has incomplete project metadata.")
     if not website.get("name") or not website.get("description") or not website.get("inLanguage"):
         fail("metadata/structured-data.json has incomplete website metadata.")
+    if not website.get("headline"):
+        fail("metadata/structured-data.json is missing the canonical homepage headline.")
     dataset = config.get("dataset", {})
     if not dataset.get("@id") or not dataset.get("name") or not dataset.get("description"):
         fail("metadata/structured-data.json has incomplete dataset metadata.")
@@ -1006,6 +1008,7 @@ def build_jsonld(config: dict, site_url: str, records: list, integrity_records: 
             "@id": site_url + "#webpage",
             "url": site_url,
             "name": config["website"]["name"],
+            "headline": config["website"]["headline"],
             "description": config["website"]["description"],
             "inLanguage": config["website"]["inLanguage"],
             "isPartOf": website_ref,
@@ -2244,6 +2247,17 @@ def main() -> None:
             legacy_path.write_text(redirect_page(urljoin(site_url, record["html"]), record["title"]), encoding="utf-8")
 
     index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    expected_headline = structured_data["website"]["headline"]
+    source_h1 = re.findall(r"<h1\\b[^>]*>(.*?)</h1>", index_html, flags=re.I | re.S)
+    if len(source_h1) != 1:
+        fail("The homepage must contain exactly one H1.")
+    actual_headline = html.unescape(re.sub(r"<[^>]+>", "", source_h1[0])).strip()
+    if actual_headline != expected_headline:
+        fail("The homepage H1 does not match the canonical structured-data headline.")
+    artifact_config = json.loads((ROOT / "metadata" / "artifact-metadata.json").read_text(encoding="utf-8"))
+    homepage_artifact = next((item for item in artifact_config.get("artifacts", []) if item.get("id") == "dio-to-dio-home"), None)
+    if not homepage_artifact or homepage_artifact.get("headline") != expected_headline:
+        fail("The homepage headline diverges from resolved artifact metadata.")
     if CATALOGUE_START not in index_html or CATALOGUE_END not in index_html:
         fail("index.html must contain analysis catalogue markers.")
     cards = "\n".join(card(record, index, len(records)) for index, record in enumerate(records, start=1))
@@ -2366,7 +2380,7 @@ def main() -> None:
         "# DIO to DIO", "",
         "A reflexive research portfolio examining how large language models reconstruct Digital Identity Optimization (DIO) and the Ontology of Digital Identity (ODI) when the framework is applied to its own distributed ecosystem.", "",
         "The portfolio presents eleven author-led research reports using large language models. All eleven share one author-designed research and prompt framework. Ten models received the prompt in three sequential phases, with a model-specific clarification in phase two; the local label for this component varies by report. Leo AI received one integrated prompt consolidating the substantive content of all three phases. These differences concern prompt delivery, not the research design. The reports retain distinct analytical approaches and are not ranked, harmonized, or synthesized. Each is available as unchanged Markdown and PDF sources plus a faithful HTML representation.", "",
-        "## Project", f"- Home: {site_url}", "- Repository: https://github.com/dan-beranek/dio-to-dio", "",
+        "## Project", f"- Home: {site_url}", f"- Homepage H1: {structured_data['website']['headline']}", "- Repository: https://github.com/dan-beranek/dio-to-dio", "",
         "## Machine-readable dataset metadata",
         f"- DCAT JSON-LD: {urljoin(site_url, 'dataset.jsonld')}",
         f"- DCAT Turtle: {urljoin(site_url, 'dataset.ttl')}",
