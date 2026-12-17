@@ -105,6 +105,12 @@ dan@danielberanek.cz\par
 November 7, 2026\par
 \end{center}
 
+## Abstract
+
+Digital Identity Optimization (DIO) and the Ontology of Digital Identity (ODI), authored by Daniel Beránek, hold that identity is distributed across representations and is reconstructed by observers. This paper asks what the framework's own implementation and distribution reveal when read through those concepts, complemented by graph analysis: does a recognizable, referentially continuous and reconstructable identity hold across its web texts, archival records, machine-readable vocabulary and identity-linked platforms, and at what level of detail?
+
+At the observed snapshot (pages read on 6–7 November 2026), the core of the framework is recoverable from every entry point I inspected: the hub page, individual Zenodo records, the reference vocabulary and repository, a German-language edition (two hops from context) and a single web search. Each yields the same name, the same two-layer structure (DIO applied, ODI theoretical), the same six dimensions (entity, representation, interpretation, trust, relationship, reconstruction), the same failure-mode vocabulary, a consistent paper lineage and the same author identifier (ORCID 0009-0004-0050-0264). Reconstruction becomes less certain as the detail demanded rises: which release is current, which identifier denotes which state, whether all sixteen language editions align, and how non-human observers actually reconstruct the framework are respectively strained, role-dependent, partly inspected, and not determinable from the artifacts.
+
 ## 1. Executive summary
 
 **Question.** Digital Identity Optimization (DIO) and the Ontology of Digital Identity (ODI), authored by Daniel Beránek, hold that identity is distributed across representations and is reconstructed by observers. This paper asks what the framework's own implementation and distribution reveal when read through those concepts, complemented by graph analysis: does a recognizable, referentially continuous and reconstructable identity hold across its web texts, archival records, machine-readable vocabulary and identity-linked platforms, and at what level of detail?
