@@ -2,6 +2,7 @@
 """Build the DIO to DIO static portfolio from unchanged Markdown/PDF sources."""
 from __future__ import annotations
 import argparse, hashlib, html, json, re, shutil, subprocess, sys, urllib.request
+from datetime import date
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import quote, urljoin
@@ -106,7 +107,7 @@ def markdown_inline_to_reportlab(value: str) -> str:
     return value
 
 
-def create_abstract_pdf_edition(record: dict, markdown_path: Path, original_pdf_path: Path, output_dir: Path) -> dict:
+def create_abstract_pdf_edition(record: dict, markdown_path: Path, original_pdf_path: Path, output_dir: Path, edition_date: date) -> dict:
     """Prepend a clearly identified Abstract sheet and retain the original PDF as the report body."""
     try:
         from io import BytesIO
@@ -271,7 +272,8 @@ def create_abstract_pdf_edition(record: dict, markdown_path: Path, original_pdf_
         canvas.line(25 * mm, 18 * mm, width - 25 * mm, 18 * mm)
         canvas.setFillColor(colors.HexColor("#697386"))
         canvas.setFont("DIOBody", 7)
-        canvas.drawString(25 * mm, 10 * mm, "16 December 2026 · Original report PDF follows")
+        date_label = f"{edition_date.day} {edition_date:%B %Y}"
+        canvas.drawString(25 * mm, 10 * mm, f"{date_label} · Original report PDF follows")
         canvas.drawRightString(width - 25 * mm, 10 * mm, f"Page {document.page}")
         canvas.restoreState()
 
@@ -2108,6 +2110,13 @@ def main() -> None:
     args = parser.parse_args()
 
     metadata = json.loads((ROOT / "metadata" / "analyses.json").read_text(encoding="utf-8"))
+    edition_date_value = metadata.get("project", {}).get("pdf_edition_date")
+    try:
+        edition_date = date.fromisoformat(edition_date_value)
+    except (TypeError, ValueError):
+        fail("project.pdf_edition_date must be a valid ISO date (YYYY-MM-DD).")
+    if edition_date.isoformat() != edition_date_value:
+        fail("project.pdf_edition_date must use canonical YYYY-MM-DD formatting.")
     records = metadata.get("analyses", [])
     structured_data = json.loads((ROOT / "metadata" / "structured-data.json").read_text(encoding="utf-8"))
     validate_structured_data(structured_data)
@@ -2175,12 +2184,13 @@ def main() -> None:
                     record,
                     ROOT / safe_relative(record["markdown"]),
                     ROOT / safe_relative(record["pdf"]),
-                    OUT / "sources" / "pdf"
+                    OUT / "sources" / "pdf",
+                    edition_date
                 )
             )
     (OUT / "pdf-editions.json").write_text(
         json.dumps({
-            "edition_date": "2026-12-16",
+            "edition_date": edition_date.isoformat(),
             "policy": "Each Abstract edition prepends a separately typeset Abstract sheet to the original report PDF. The original source PDF remains available as a separate file and is never overwritten.",
             "editions": pdf_edition_records
         }, ensure_ascii=False, indent=2) + "\n",
