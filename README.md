@@ -25,6 +25,14 @@ For the framework's canonical terminology and current machine-readable reference
 - **Genealogical Foundations:** https://vocab.danielberanek.cz/research-genealogy/foundations/
 - **Live Semantic Change Feed:** https://vocab.danielberanek.cz/semantic-change-feed/
 
+## Homepage identity and H1
+
+The homepage H1 identifies this portfolio as **DIO to DIO: when framework studies itself**. Its editorial form is intentionally distinct from the website/entity name `DIO to DIO`: the H1 frames the subject of this particular page rather than redefining the identity of the website.
+
+The homepage follows the shared [DIO/ODI Project Landing-Page Identity and H1 Guidance](https://github.com/dan-beranek/dio-odi-reference-model/blob/main/docs/project-landing-page-identity-and-h1-guidance.md). That guidance applies to the project's landing page; it is not a template for individual research reports. Report titles and their H1 structure remain tied to each report's own identity and source content.
+
+The build validates consistency between the authored homepage H1, the declared `CollectionPage.headline`, and the resolved homepage artifact metadata. It does not require the H1 to equal `WebSite.name`, the HTML `<title>`, or the report titles.
+
 ## Publication principles
 
 - The original Markdown files in `reports/markdown/` are the authoritative text sources.
