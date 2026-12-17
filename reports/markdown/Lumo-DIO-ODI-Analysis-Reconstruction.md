@@ -48,6 +48,12 @@ October 30, 2026\par
 
 ---
 
+## Abstract
+
+This research examines the implementation and distribution of Daniel Beránek's Digital Identity Optimization (DIO) and Ontology of Digital Identity (ODI) framework through a dual lens: the framework's own conceptual apparatus and graph-theoretical network analysis. The central question concerns the extent to which the distributed DIO/ODI ecosystem sustains a recognizable, referentially continuous, and meaningfully reconstructable identity across heterogeneous representations and entry points at the observed point in time. Following a layered entry protocol spanning machine-readable, archival, and web representations, the analysis finds that the K6 Semantic Connectome and the four-tier Reconstruction Failure Mode taxonomy appear invariant across accessible representations, while six Zenodo publication records and persistent identifier infrastructure (ORCID, DOIs, vocabulary namespace URIs) provide redundant reconstruction pathways. The observed topology is hub-and-spoke, centered on the web manifest hub, with incomplete bidirectional cross-platform linking. Failed extractions of raw SKOS/Turtle files and llms-full.txt are treated as observer-relative acquisition route failures rather than evidence of resource absence. The analysis concludes that the ecosystem demonstrates moderate resilience to partial degradation: identity remains reconstructable through alternative pathways, and observed weaknesses—hub dependency, unverified live-versus-archived synchronization, and asymmetric linking—remain locally contained, though potentially significant. No computed centrality findings were possible; topology characterizations remain qualitative.
+
+---
+
 ## 1. EXECUTIVE SUMMARY
 
 This research examines the implementation and distribution of Daniel Beránek's Digital Identity Optimization (DIO) and Ontology of Digital Identity (ODI) framework through a dual lens: the framework's own conceptual apparatus and graph-theoretical network analysis. The central question concerns the extent to which the distributed DIO/ODI ecosystem sustains a recognizable, referentially continuous, and meaningfully reconstructable identity across heterogeneous representations and entry points at the observed point in time.
