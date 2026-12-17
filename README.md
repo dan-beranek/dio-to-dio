@@ -73,7 +73,7 @@ From the repository root:
 python3 scripts/build.py
 ```
 
-The build verifies every Markdown/PDF pair and exact filename matching, checks that the catalogue and source inventory agree, copies source files without modifying them, calculates SHA-256 hashes for the original sources, generates nine Abstract PDF editions without replacing the originals, and builds the static pages, citation metadata, PDF-edition manifest, sitemap, robots.txt, and `llms.txt`.
+The build verifies every Markdown/PDF pair and exact filename matching, checks that the catalogue and source inventory agree, copies source files without modifying them, calculates SHA-256 hashes for the original sources, generates nine Abstract PDF editions without replacing the originals, and builds the static pages, citation metadata, PDF-edition manifest, sitemap, robots.txt, and `llms.txt`. The sitemap includes the landing page, all eleven canonical report HTML pages, and one preferred PDF per report: the Abstract edition where generated, otherwise the original PDF. It therefore exposes 23 URLs without listing both an original PDF and its derivative edition.
 
 ## GitHub Pages
 

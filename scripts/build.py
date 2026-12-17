@@ -2315,7 +2315,29 @@ def main() -> None:
     (OUT / "dataset.jsonld").write_text(dcat_jsonld, encoding="utf-8")
     (OUT / "dataset.ttl").write_text(dcat_turtle, encoding="utf-8")
 
-    sitemap_urls = [site_url] + [urljoin(site_url, r["html"]) for r in records]
+    html_sitemap_urls = [urljoin(site_url, record["html"]) for record in records]
+    preferred_pdf_sitemap_urls = []
+    for record in records:
+        # Match citation_pdf_url: use the Abstract edition when available,
+        # otherwise use the original PDF (which already contains its Abstract).
+        pdf_filename = (
+            Path(record["pdf"]).stem + "-abstract-edition.pdf"
+            if record.get("generate_abstract_pdf_edition")
+            else Path(record["pdf"]).name
+        )
+        pdf_output_path = OUT / "sources" / "pdf" / pdf_filename
+        if not pdf_output_path.is_file():
+            fail(f"{record['id']}: preferred PDF is missing from the published site: {pdf_filename}")
+        preferred_pdf_sitemap_urls.append(
+            urljoin(site_url, "sources/pdf/" + pdf_filename)
+        )
+
+    sitemap_urls = [site_url, *html_sitemap_urls, *preferred_pdf_sitemap_urls]
+    if len(sitemap_urls) != len(set(sitemap_urls)):
+        fail("The sitemap contains duplicate URLs.")
+    if len(html_sitemap_urls) != len(records) or len(preferred_pdf_sitemap_urls) != len(records):
+        fail("The sitemap must include one canonical HTML page and one preferred PDF per report.")
+
     sitemap = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
     sitemap += "\n".join(f"  <url><loc>{html.escape(url)}</loc></url>" for url in sitemap_urls)
     sitemap += "\n</urlset>\n"

@@ -157,6 +157,8 @@ jobs:
             "analyses/qwen.html"
             "analyses/grok.html"
             "analyses/claude.html"
+            "sitemap.xml"
+            "robots.txt"
             "pdf-editions.json"
             "resolved-artifact-metadata.json"
             "keyword-registry.resolved.json"
@@ -229,6 +231,23 @@ jobs:
               assert f'href="{target_url}"' in redirect, f"{legacy}: fallback link missing"
           print(f"Verified {len(redirects)} legacy redirects to the PDF-adjacent canonical pages.")
           PY
+          curl --fail --location --silent --show-error "${SITE_URL}sitemap.xml" | python3 -c '
+          import sys
+          import xml.etree.ElementTree as ET
+          root = ET.parse(sys.stdin).getroot()
+          namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+          urls = [node.text for node in root.findall(f"{namespace}url/{namespace}loc")]
+          assert len(urls) == 23, f"Expected 23 sitemap URLs (home + 11 HTML + 11 PDF), got {len(urls)}"
+          assert len(urls) == len(set(urls)), "Sitemap contains duplicate URLs."
+          assert sum(url.endswith(".html") for url in urls) == 11, "Expected 11 canonical report HTML URLs."
+          assert sum(url.endswith(".pdf") for url in urls) == 11, "Expected 11 preferred PDF URLs."
+          assert urls.count(sys.argv[1]) == 1, "Landing page missing from sitemap."
+          assert all(url.startswith(sys.argv[1]) for url in urls), "Sitemap contains an off-site URL."
+          print("Verified 23 sitemap URLs: landing page, 11 canonical HTML reports, and 11 preferred PDFs.")
+          ' "${SITE_URL}"
+          curl --fail --location --silent --show-error "${SITE_URL}robots.txt" | grep -F "Sitemap: ${SITE_URL}sitemap.xml"
+          curl --fail --location --silent --show-error "${SITE_URL}robots.txt" | grep -F "Agentmap: https://vocab.danielberanek.cz/.well-known/ard.json"
+
           curl --fail --location --silent --show-error "${SITE_URL}pdf-editions.json" | python3 -c '
           import json, sys
           manifest = json.load(sys.stdin)
