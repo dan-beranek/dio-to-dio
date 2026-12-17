@@ -104,17 +104,42 @@ jobs:
           from pypdf import PdfReader
           from scripts.build import sha256
           root = Path("site")
+          records = json.loads(Path("metadata/analyses.json").read_text(encoding="utf-8"))["analyses"]
           manifest = json.loads((root / "pdf-editions.json").read_text(encoding="utf-8"))
           editions = manifest["editions"]
-          assert len(editions) == 9, f"Expected 9 Abstract editions, found {len(editions)}"
+          assert len(records) == len(editions) == 11, f"Expected 11 public PDF editions, found {len(editions)}"
+          by_id = {record["id"]: record for record in records}
+          expected_names = {Path(record["pdf"]).stem + "-abstract-edition.pdf" for record in records}
+          public_dir = root / "sources" / "pdf"
+          assert {path.name for path in public_dir.glob("*.pdf")} == expected_names
           for item in editions:
-              original = root / item["original_pdf"]
+              record = by_id[item["record_id"]]
+              original = Path(record["pdf"])
               edition = root / item["abstract_edition_pdf"]
               assert original.is_file() and edition.is_file(), item["record_id"]
               assert sha256(original) == item["original_pdf_sha256"], item["record_id"]
               assert sha256(edition) == item["abstract_edition_pdf_sha256"], item["record_id"]
+              assert not (public_dir / original.name).exists(), item["record_id"]
+              if item["edition_mode"] == "original-already-contained-abstract":
+                  assert sha256(edition) == sha256(original), item["record_id"]
+              else:
+                  assert item["edition_mode"] == "abstract-front-matter", item["record_id"]
               assert len(PdfReader(str(edition)).pages) == item["edition_page_count"], item["record_id"]
-          print(f"Verified {len(editions)} generated PDF editions; all original PDFs remain intact.")
+          for record in records:
+              name = Path(record["pdf"]).stem + "-abstract-edition.pdf"
+              page = (root / record["html"]).read_text(encoding="utf-8")
+              assert name in page, f"{record['id']}: HTML page does not link to its Abstract edition"
+              assert Path(record["pdf"]).name not in page, f"{record['id']}: original PDF leaks into page links"
+          sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
+          llms = (root / "llms.txt").read_text(encoding="utf-8")
+          dataset = (root / "dataset.jsonld").read_text(encoding="utf-8")
+          assert "Original PDF:" not in llms
+          for record in records:
+              original_name = Path(record["pdf"]).name
+              assert original_name not in sitemap
+              assert original_name not in llms
+              assert original_name not in dataset
+          print("Verified 11 Abstract PDF editions, original-source integrity, and absence of separate original-PDF downloads.")
           PY
       - name: Check patch whitespace
         run: git diff --check
