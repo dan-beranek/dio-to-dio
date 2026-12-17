@@ -49,6 +49,7 @@ For the framework's canonical terminology and current machine-readable reference
 ├── assets/
 │   ├── brand/                 # Canonical DIO/ODI SVG files
 │   └── css/site.css
+├── docs/                     # Development notes and publication case studies
 ├── metadata/
 │   ├── analyses.json          # Factual report catalogue
 │   └── structured-data.json   # Person, project, website, Dataset and DIO/ODI subjects
@@ -89,6 +90,8 @@ The logo assets in `assets/brand/` are exact copies of the canonical DIO/ODI SVG
 ## Scholarly HTML and DIO optimization experiment
 
 The publication layer is part of an ongoing DIO optimization experiment. The current iteration makes the paper's opening material, catalogue metadata, and publication-stage additions separately identifiable.
+
+For the complete development chronology, report-by-report Abstract provenance, date semantics, PDF-edition policy and validation record, see the [Abstract publication layer development case study](docs/abstract-publication-case-study.md).
 
 - **Paper-content layer:** an Abstract appears before the Catalogue record. A flat, unstructured source Executive Summary is presented as Abstract without changing its prose. If a distinct Abstract is followed by a structured Executive Summary, both are retained in order; the original Executive Summary, including its subsections and figures, remains intact. Post-generation Abstracts are kept separate from the original report body and their provenance is recorded.
 - **Catalogue-metadata layer:** the Catalogue record follows the paper opening and is explicitly marked with `data-document-layer="catalogue-metadata"`. It describes the report and its production context; it is not a section of the paper. Where an Abstract was generated in a follow-up, the record also identifies its prompt and provenance.
