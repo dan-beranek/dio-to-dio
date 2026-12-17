@@ -205,6 +205,7 @@
       "meta_title": "Claude Analysis of DIO/ODI | DIO to DIO",
       "meta_description": "Claude examines DIO/ODI reconstructability, identity continuity, versioning, local structural risks and alternative paths across distributed sources.",
       "generate_abstract_pdf_edition": true,
+      "abstract_provenance": "Editorially derived by the project author on 17 December 2026 from the original report’s opening Question and Answer paragraphs. The wording is reproduced verbatim, with the paragraph labels omitted. It is not a newly generated Claude response. The complete original Executive Summary is retained unchanged immediately after the Abstract.",
       "citation_publication_date": "2026/11/07",
       "legacy_html": "analyses/claude.html"
     }
