@@ -2320,7 +2320,11 @@ def main() -> None:
     sitemap += "\n".join(f"  <url><loc>{html.escape(url)}</loc></url>" for url in sitemap_urls)
     sitemap += "\n</urlset>\n"
     (OUT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {urljoin(site_url, 'sitemap.xml')}\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {urljoin(site_url, 'sitemap.xml')}\n"
+        "Agentmap: https://vocab.danielberanek.cz/.well-known/ard.json\n",
+        encoding="utf-8"
+    )
 
     llms_lines = [
         "# DIO to DIO", "",
