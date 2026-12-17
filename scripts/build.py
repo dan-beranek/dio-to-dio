@@ -1534,7 +1534,7 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
     publication_note = html.escape(
         record.get(
             "publication_note",
-            "The report is rendered from the unchanged Markdown source. The original PDF and Markdown files are available above.",
+            "The report is rendered from the unchanged Markdown source. The original PDF remains available at its established URL; where a separate Abstract edition exists, that edition is the preferred PDF link.",
         )
     )
     html_path = safe_relative(record["html"])
@@ -1584,10 +1584,7 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
             Path(record["pdf"]).stem + "-abstract-edition.pdf", quote=True
         )
         original_pdf_link = html.escape(Path(record["pdf"]).name, quote=True)
-        pdf_links_markup = (
-            f'<a href="{pdf_link}">PDF edition · Abstract</a>'
-            f'<a href="{original_pdf_link}">Original PDF</a>'
-        )
+        pdf_links_markup = f'<a href="{pdf_link}">PDF edition · Abstract</a>'
     else:
         pdf_link = html.escape(Path(record["pdf"]).name, quote=True)
         pdf_links_markup = f'<a href="{pdf_link}">PDF</a>'
@@ -1881,7 +1878,6 @@ def scholarly_report_page(
     if record.get("generate_abstract_pdf_edition"):
         pdf_links_markup = (
             f'<a class="citation_pdf_url" href="{pdf_link}" type="application/pdf">PDF edition · Abstract</a>'
-            f'<a href="{original_pdf_link}" type="application/pdf">Original PDF</a>'
         )
     else:
         pdf_links_markup = (

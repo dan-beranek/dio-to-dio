@@ -27,12 +27,13 @@ Both metadata blocks use the shared DIO Web Design System dark-surface palette. 
 - Six flat Executive Summaries are promoted to Abstract without requesting new model generations.
 - Gemini Deep Research receives a separate supplied Abstract; its original structured Executive Summary and diagram are retained.
 - Mistral and Gemini 4 Hydrogen Extra-High supplied separate post-generation Abstracts. The Gemini 4 Hydrogen Extra-High text is an addition to the report originally produced by Gemini Pro Latest, not a change of original report attribution.
+- Lumo supplied a separate model-authored Abstract. Its original structured Executive Summary is retained unchanged immediately after it; the available record does not establish the Abstract's exact generation date, original prompt, or model/deployment version.
 
 ## Original PDFs and generated Abstract editions
 
 The original PDF files must not be overwritten, regenerated, renamed, or moved by the website build. The site copies all eleven original PDFs unchanged.
 
-Nine reports receive a separately generated PDF edition named `*-abstract-edition.pdf`. Each edition consists of a newly typeset front page containing the Abstract and a short provenance/publication note, followed by the original PDF pages. It is therefore a transparent derivative edition: no original report pages are rewritten or removed. The original PDF remains separately linked and available.
+Nine reports receive a separately generated PDF edition named `*-abstract-edition.pdf`. Each edition consists of a newly typeset front page containing the Abstract and a short provenance/publication note, followed by the original PDF pages. It is therefore a transparent derivative edition: no original report pages are rewritten or removed. On report pages, the Abstract edition is the single visible PDF download action; the original PDF remains deployed at its established URL for existing links and provenance, and remains represented in machine-readable distribution metadata.
 
 ChatGPT and Leo AI already contain an Abstract in their original PDFs, so no duplicate edition is generated for them.
 
@@ -53,7 +54,7 @@ The Leo AI scholarly header separates the author heading from affiliation and se
 
 ## Publication identity and scholarly discovery
 
-The Leo AI page uses a scholarly citation header. It is placed beside the original PDF and exposes the same bibliographic title, author, affiliation, contact point, publication date, and an absolute `citation_pdf_url` pointing to the sibling PDF.
+The Leo AI page uses a scholarly citation header. It is placed beside its original PDF, which already contains an Abstract and therefore remains the report's single preferred PDF. It exposes the same bibliographic title, author, affiliation, contact point, publication date, and an absolute `citation_pdf_url` pointing to that sibling PDF.
 
 The experiment tests whether explicit and consistent publication identity improves referential continuity and reconstructability across search engines and scholarly discovery systems. This is an experimental objective, not a claim that Google Scholar will necessarily index the page or merge the HTML and PDF records.
 
@@ -70,6 +71,6 @@ python3 scripts/build.py --sync-leo-html
 python3 scripts/build.py
 ```
 
-The build verifies report-layer ordering and semantics, scholarly citation metadata on all report pages, Leo AI title/author structure and sibling original-PDF URL, the complete Catalogue record, the original PDF inventory and checksums, generated Abstract PDF page counts/checksums, and reproducibility of the generated HTML.
+The build verifies report-layer ordering and semantics, scholarly citation metadata on all report pages, Leo AI title/author structure and sibling original-PDF URL, the complete Catalogue record, all eleven original PDF URLs and checksums, the nine generated Abstract PDF page counts/checksums, one visible preferred PDF link per report page, and reproducibility of the generated HTML.
 
 All eleven canonical HTML pages are co-located with their matching original PDFs. Only the Leo AI HTML representation is tracked in the source repository; the remaining ten are generated from Markdown at build time. The legacy `/analyses/` routes remain redirects. No duplicate original PDFs are required.
