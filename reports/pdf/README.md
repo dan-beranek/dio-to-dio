@@ -2,6 +2,8 @@
 
 This directory contains the **eleven original PDF reports**, each preserved unchanged. The Markdown files in `../markdown/` are the authoritative text sources used to render the HTML report pages. They may include clearly documented post-generation Abstracts; these additions do not alter the original PDF files.
 
+For the development chronology, report-level Abstract provenance and the distinction between original PDFs and derivative editions, see the [Abstract publication layer development case study](../../docs/abstract-publication-case-study.md).
+
 The directory also contains the tracked full-text HTML representation of the Leo AI report:
 
 - `LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf` — original PDF;
