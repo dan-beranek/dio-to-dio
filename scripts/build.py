@@ -308,6 +308,7 @@ def create_abstract_pdf_edition(record: dict, markdown_path: Path, original_pdf_
     return {
         "record_id": record["id"],
         "model": record["model"],
+        "original_pdf": "sources/pdf/" + Path(record["pdf"]).name,
         "abstract_edition_pdf": "sources/pdf/" + target_path.name,
         "original_pdf_sha256": original_sha256,
         "abstract_edition_pdf_sha256": sha256(target_path),
@@ -315,51 +316,7 @@ def create_abstract_pdf_edition(record: dict, markdown_path: Path, original_pdf_
         "abstract_page_count": abstract_page_count,
         "original_page_count": original_page_count,
         "edition_page_count": len(edition_reader.pages),
-        "edition_mode": "abstract-front-matter",
-        "note": "The original PDF remains unchanged in reports/pdf/ and is not published as a separate website file."
-    }
-
-
-def copy_original_pdf_as_abstract_edition(record: dict, original_pdf_path: Path, output_dir: Path) -> dict:
-    """Publish a byte-identical copy when the source PDF already contains its Abstract."""
-    try:
-        from pypdf import PdfReader
-    except ImportError as exc:
-        fail(f"PDF Abstract editions require pypdf: {exc}")
-
-    original_sha256 = sha256(original_pdf_path)
-    reader = PdfReader(str(original_pdf_path), strict=False)
-    if not reader.pages:
-        fail(f"{record['id']}: cannot publish an empty original PDF.")
-
-    preview_text = "\n".join(
-        page.extract_text() or ""
-        for page in reader.pages[:5]
-    )
-    if not re.search(r"\babstract\b", preview_text, flags=re.IGNORECASE):
-        fail(
-            f"{record['id']}: the record says the original PDF already contains an Abstract, "
-            "but no Abstract heading was found in its first five pages."
-        )
-
-    output_dir.mkdir(parents=True, exist_ok=True)
-    target_path = output_dir / f"{Path(record['pdf']).stem}-abstract-edition.pdf"
-    shutil.copy2(original_pdf_path, target_path)
-    if sha256(target_path) != original_sha256:
-        fail(f"{record['id']}: byte-identical Abstract edition copy differs from its source PDF.")
-
-    return {
-        "record_id": record["id"],
-        "model": record["model"],
-        "abstract_edition_pdf": "sources/pdf/" + target_path.name,
-        "original_pdf_sha256": original_sha256,
-        "abstract_edition_pdf_sha256": sha256(target_path),
-        "abstract_source_heading": "Abstract already present in the original PDF",
-        "abstract_page_count": 0,
-        "original_page_count": len(reader.pages),
-        "edition_page_count": len(reader.pages),
-        "edition_mode": "original-already-contained-abstract",
-        "note": "The source PDF already contains its Abstract; the public edition is byte-identical. The original source remains unchanged in reports/pdf/ and is not published separately."
+        "note": "The original PDF file remains separately available and is not modified."
     }
 
 
@@ -891,9 +848,21 @@ def distribution_records(records: list, site_url: str, integrity_records: list) 
         integrity = hashes[record["id"]]
         items = [
             ("markdown", "Markdown", "sources/markdown/" + Path(record["markdown"]).name, "text/markdown", "https://www.iana.org/assignments/media-types/text/markdown", integrity["markdown_sha256"]),
-            ("pdf", "PDF edition with Abstract", "sources/pdf/" + Path(record["pdf"]).stem + "-abstract-edition.pdf", "application/pdf", "https://www.iana.org/assignments/media-types/application/pdf", integrity["abstract_edition_pdf_sha256"]),
+            ("pdf", "Original PDF", "sources/pdf/" + Path(record["pdf"]).name, "application/pdf", "https://www.iana.org/assignments/media-types/application/pdf", integrity["pdf_sha256"]),
             ("html", "HTML", record["html"], "text/html", "https://www.iana.org/assignments/media-types/text/html", None)
         ]
+        if record.get("generate_abstract_pdf_edition"):
+            items.insert(
+                2,
+                (
+                    "pdf-abstract-edition",
+                    "PDF edition with Abstract",
+                    "sources/pdf/" + Path(record["pdf"]).stem + "-abstract-edition.pdf",
+                    "application/pdf",
+                    "https://www.iana.org/assignments/media-types/application/pdf",
+                    None
+                )
+            )
         for key, label, path, media_type, media_type_uri, digest in items:
             distributions.append({
                 "id": f"{record['id']}-{key}",
@@ -1198,10 +1167,14 @@ def card(record: dict, index: int, total: int) -> str:
     snapshot = html.escape(record["observation_snapshot"])
     href = html.escape(record["html"], quote=True)
     md_href = html.escape(f"sources/markdown/{Path(record['markdown']).name}", quote=True)
-    pdf_href = html.escape(
-        f"sources/pdf/{Path(record['pdf']).stem}-abstract-edition.pdf", quote=True
-    )
-    pdf_label = "PDF edition · Abstract"
+    if record.get("generate_abstract_pdf_edition"):
+        pdf_href = html.escape(
+            f"sources/pdf/{Path(record['pdf']).stem}-abstract-edition.pdf", quote=True
+        )
+        pdf_label = "PDF edition · Abstract"
+    else:
+        pdf_href = html.escape(f"sources/pdf/{Path(record['pdf']).name}", quote=True)
+        pdf_label = "PDF"
     return f'''<article class="analysis-card">
   <div class="analysis-card-meta"><span>{index:02d} / {total:02d}</span><span>{model}</span><time>{snapshot}</time></div>
   <h3><a href="{href}">{title}</a></h3>
@@ -1509,7 +1482,11 @@ def validate_scholar_citation_metadata(page_html: str, record: dict, site_url: s
     citation_date = record.get("citation_publication_date", "").strip()
     if not re.fullmatch(r"\d{4}/\d{2}(?:/\d{2})?", citation_date):
         fail(f"{record['id']}: citation_publication_date must be YYYY/MM or YYYY/MM/DD.")
-    pdf_name = Path(record["pdf"]).stem + "-abstract-edition.pdf"
+    pdf_name = (
+        Path(record["pdf"]).stem + "-abstract-edition.pdf"
+        if record.get("generate_abstract_pdf_edition")
+        else Path(record["pdf"]).name
+    )
     expected = {
         "citation_title": record["title"],
         "citation_author": "Daniel Beránek",
@@ -1557,7 +1534,7 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
     publication_note = html.escape(
         record.get(
             "publication_note",
-            "The HTML is rendered from the unchanged Markdown source. The original PDF remains in the repository; the website publishes one PDF edition with an Abstract.",
+            "The report is rendered from the unchanged Markdown source. The original PDF remains available at its established URL; where a separate Abstract edition exists, that edition is the preferred PDF link.",
         )
     )
     html_path = safe_relative(record["html"])
@@ -1570,7 +1547,11 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
     citation_date = record.get("citation_publication_date", "").strip()
     if not re.fullmatch(r"\d{4}/\d{2}(?:/\d{2})?", citation_date):
         fail(f"{record['id']}: citation_publication_date must be YYYY/MM or YYYY/MM/DD.")
-    citation_pdf_name = Path(record["pdf"]).stem + "-abstract-edition.pdf"
+    citation_pdf_name = (
+        Path(record["pdf"]).stem + "-abstract-edition.pdf"
+        if record.get("generate_abstract_pdf_edition")
+        else Path(record["pdf"]).name
+    )
     citation_pdf_url = html.escape(
         urljoin(site_url, "sources/pdf/" + citation_pdf_name), quote=True
     )
@@ -1598,10 +1579,15 @@ def report_page(record: dict, index: int, total: int, html_fragment: str, site_u
             current_record=record, keyword_profiles=keyword_profiles
         )
     )
-    pdf_link = html.escape(
-        Path(record["pdf"]).stem + "-abstract-edition.pdf", quote=True
-    )
-    pdf_links_markup = f'<a href="{pdf_link}">PDF edition · Abstract</a>'
+    if record.get("generate_abstract_pdf_edition"):
+        pdf_link = html.escape(
+            Path(record["pdf"]).stem + "-abstract-edition.pdf", quote=True
+        )
+        original_pdf_link = html.escape(Path(record["pdf"]).name, quote=True)
+        pdf_links_markup = f'<a href="{pdf_link}">PDF edition · Abstract</a>'
+    else:
+        pdf_link = html.escape(Path(record["pdf"]).name, quote=True)
+        pdf_links_markup = f'<a href="{pdf_link}">PDF</a>'
     md_link = html.escape(
         "../markdown/" + Path(record["markdown"]).name, quote=True
     )
@@ -1856,7 +1842,12 @@ def scholarly_report_page(
         preamble_html, summary_html, summary_kind
     )
     page_url = urljoin(site_url, record["html"])
-    pdf_filename = Path(record["pdf"]).stem + "-abstract-edition.pdf"
+    original_pdf_filename = Path(record["pdf"]).name
+    pdf_filename = (
+        Path(record["pdf"]).stem + "-abstract-edition.pdf"
+        if record.get("generate_abstract_pdf_edition")
+        else original_pdf_filename
+    )
     html_filename = Path(record["pdf"]).with_suffix(".html").name
     pdf_url = urljoin(site_url, "sources/pdf/" + pdf_filename)
     canonical = html.escape(page_url, quote=True)
@@ -1877,15 +1868,21 @@ def scholarly_report_page(
 
     citation_keywords = html.escape("; ".join(page_profile["keywords"]), quote=True)
     pdf_link = html.escape(pdf_filename, quote=True)
+    original_pdf_link = html.escape(original_pdf_filename, quote=True)
     md_link = html.escape("../markdown/" + Path(record["markdown"]).name, quote=True)
     abstract_provenance = record.get("abstract_provenance", "").strip()
     abstract_provenance_markup = (
         f'<div><dt>Abstract provenance</dt><dd>{html.escape(abstract_provenance)}</dd></div>'
         if abstract_provenance else ""
     )
-    pdf_links_markup = (
-        f'<a class="citation_pdf_url" href="{pdf_link}" type="application/pdf">PDF edition · Abstract</a>'
-    )
+    if record.get("generate_abstract_pdf_edition"):
+        pdf_links_markup = (
+            f'<a class="citation_pdf_url" href="{pdf_link}" type="application/pdf">PDF edition · Abstract</a>'
+        )
+    else:
+        pdf_links_markup = (
+            f'<a class="citation_pdf_url" href="{pdf_link}" type="application/pdf">PDF</a>'
+        )
 
     return f'''<!doctype html>
 <html lang="{language}">
@@ -1991,7 +1988,7 @@ def validate_scholarly_pilot_page(page_html: str, record: dict, site_url: str, p
                 values.append(html.unescape(content_match.group(2)))
         return values
 
-    expected_pdf = urljoin(site_url, "sources/pdf/" + Path(record["pdf"]).stem + "-abstract-edition.pdf")
+    expected_pdf = urljoin(site_url, "sources/pdf/" + Path(record["pdf"]).name)
     expectations = {
         "citation_title": record["title"],
         "citation_author": project_metadata.get("publication_author", "Daniel Beránek"),
@@ -2167,61 +2164,28 @@ def main() -> None:
     shutil.copytree(ROOT / "assets", OUT / "assets")
     shutil.copy2(ROOT / "favicon.svg", OUT / "favicon.svg")
     shutil.copytree(source_md_dir, OUT / "sources" / "markdown", ignore=shutil.ignore_patterns("README.md"))
-    # Retain the tracked HTML source, but exclude all original PDFs from the website output.
-    shutil.copytree(
-        source_pdf_dir,
-        OUT / "sources" / "pdf",
-        ignore=shutil.ignore_patterns("*.pdf", "README.md")
-    )
+    shutil.copytree(source_pdf_dir, OUT / "sources" / "pdf")
     (OUT / "analyses").mkdir(parents=True)
 
     pdf_edition_records = []
     for record in records:
-        original_pdf_path = ROOT / safe_relative(record["pdf"])
         if record.get("generate_abstract_pdf_edition"):
-            edition = create_abstract_pdf_edition(
-                record,
-                ROOT / safe_relative(record["markdown"]),
-                original_pdf_path,
-                OUT / "sources" / "pdf"
+            pdf_edition_records.append(
+                create_abstract_pdf_edition(
+                    record,
+                    ROOT / safe_relative(record["markdown"]),
+                    ROOT / safe_relative(record["pdf"]),
+                    OUT / "sources" / "pdf"
+                )
             )
-        else:
-            edition = copy_original_pdf_as_abstract_edition(
-                record, original_pdf_path, OUT / "sources" / "pdf"
-            )
-        pdf_edition_records.append(edition)
-
-    edition_hashes = {
-        item["record_id"]: item["abstract_edition_pdf_sha256"]
-        for item in pdf_edition_records
-    }
-    if set(edition_hashes) != {record["id"] for record in records}:
-        fail("Every report must have exactly one public Abstract PDF edition.")
-    for integrity in integrity_records:
-        integrity["abstract_edition_pdf_sha256"] = edition_hashes[integrity["id"]]
-
     (OUT / "pdf-editions.json").write_text(
         json.dumps({
-            "edition_date": "2026-12-17",
-            "policy": "The website publishes exactly one PDF per report, named *-abstract-edition.pdf. Nine editions prepend a separately typeset Abstract sheet to the unchanged original PDF; two are byte-identical copies because their original PDFs already contain an Abstract. All original PDFs remain unchanged in reports/pdf/ and are not copied as separate files to the website.",
+            "edition_date": "2026-12-16",
+            "policy": "Each Abstract edition prepends a separately typeset Abstract sheet to the original report PDF. The original source PDF remains available as a separate file and is never overwritten.",
             "editions": pdf_edition_records
         }, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8"
     )
-
-    expected_public_pdf_names = {
-        Path(record["pdf"]).stem + "-abstract-edition.pdf"
-        for record in records
-    }
-    published_pdf_names = {
-        path.name for path in (OUT / "sources" / "pdf").glob("*.pdf")
-    }
-    if published_pdf_names != expected_public_pdf_names:
-        fail(
-            "The website must contain exactly one Abstract edition PDF per report; "
-            f"unexpected={sorted(published_pdf_names - expected_public_pdf_names)}, "
-            f"missing={sorted(expected_public_pdf_names - published_pdf_names)}."
-        )
 
     site_url = metadata.get("project", {}).get("site_url", "https://dan-beranek.github.io/dio-to-dio/")
     keyword_profiles, surface_manifest, registry_text, registry_snapshot_filename, registry_info = (
@@ -2345,7 +2309,7 @@ def main() -> None:
 
     (OUT / "source-integrity.json").write_text(json.dumps({
         "algorithm": "SHA-256",
-        "note": "Source hashes are calculated from unchanged repository files; Abstract-edition hashes identify the corresponding PDFs published by the website.",
+        "note": "Hashes are calculated from the original repository files before the website build.",
         "sources": integrity_records
     }, indent=2) + "\n", encoding="utf-8")
 
@@ -2378,7 +2342,13 @@ def main() -> None:
     html_sitemap_urls = [urljoin(site_url, record["html"]) for record in records]
     preferred_pdf_sitemap_urls = []
     for record in records:
-        pdf_filename = Path(record["pdf"]).stem + "-abstract-edition.pdf"
+        # Match citation_pdf_url: use the Abstract edition when available,
+        # otherwise use the original PDF (which already contains its Abstract).
+        pdf_filename = (
+            Path(record["pdf"]).stem + "-abstract-edition.pdf"
+            if record.get("generate_abstract_pdf_edition")
+            else Path(record["pdf"]).name
+        )
         pdf_output_path = OUT / "sources" / "pdf" / pdf_filename
         if not pdf_output_path.is_file():
             fail(f"{record['id']}: preferred PDF is missing from the published site: {pdf_filename}")
@@ -2405,7 +2375,7 @@ def main() -> None:
     llms_lines = [
         "# DIO to DIO", "",
         "A reflexive research portfolio examining how large language models reconstruct Digital Identity Optimization (DIO) and the Ontology of Digital Identity (ODI) when the framework is applied to its own distributed ecosystem.", "",
-        "The portfolio presents eleven author-led research reports using large language models. All eleven share one author-designed research and prompt framework. Ten models received the prompt in three sequential phases, with a model-specific clarification in phase two; the local label for this component varies by report. Leo AI received one integrated prompt consolidating the substantive content of all three phases. These differences concern prompt delivery, not the research design. The reports retain distinct analytical approaches and are not ranked, harmonized, or synthesized. Each is available as unchanged Markdown sources, one PDF edition with an Abstract, and a faithful HTML representation.", "",
+        "The portfolio presents eleven author-led research reports using large language models. All eleven share one author-designed research and prompt framework. Ten models received the prompt in three sequential phases, with a model-specific clarification in phase two; the local label for this component varies by report. Leo AI received one integrated prompt consolidating the substantive content of all three phases. These differences concern prompt delivery, not the research design. The reports retain distinct analytical approaches and are not ranked, harmonized, or synthesized. Each is available as unchanged Markdown and PDF sources plus a faithful HTML representation.", "",
         "## Project", f"- Home: {site_url}", f"- Homepage H1: {structured_data['website']['headline']}", "- Repository: https://github.com/dan-beranek/dio-to-dio", "",
         "## Machine-readable dataset metadata",
         f"- DCAT JSON-LD: {urljoin(site_url, 'dataset.jsonld')}",
@@ -2419,13 +2389,20 @@ def main() -> None:
         llms_lines.extend([
             f"### {record['model']}: {record['title']}",
             f"- Markdown: {urljoin(site_url, 'sources/markdown/' + Path(record['markdown']).name)}",
-            f"- PDF edition with Abstract: {urljoin(site_url, 'sources/pdf/' + Path(record['pdf']).stem + '-abstract-edition.pdf')}",
+            *(
+                [
+                    f"- PDF edition with Abstract: {urljoin(site_url, 'sources/pdf/' + Path(record['pdf']).stem + '-abstract-edition.pdf')}",
+                    f"- Original PDF: {urljoin(site_url, 'sources/pdf/' + Path(record['pdf']).name)}"
+                ]
+                if record.get("generate_abstract_pdf_edition")
+                else [f"- PDF: {urljoin(site_url, 'sources/pdf/' + Path(record['pdf']).name)}"]
+            ),
             f"- HTML: {urljoin(site_url, record['html'])}",
             f"- Description: {record['description']}", ""
         ])
     (OUT / "llms.txt").write_text("\n".join(llms_lines), encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"Built {len(records)} report pages, copied {len(expected_md)} Markdown sources, and published {len(pdf_edition_records)} Abstract PDF editions. Original PDF sources remain in the repository only.")
+    print(f"Built {len(records)} report pages and copied {len(expected_md)} Markdown / {len(expected_pdf)} PDF source pairs into {OUT.relative_to(ROOT)}")
 
 if __name__ == "__main__":
     main()
