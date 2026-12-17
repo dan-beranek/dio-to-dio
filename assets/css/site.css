@@ -273,13 +273,27 @@ h3 { margin: 1.7rem 0 .7rem; font-size: 1.3rem; letter-spacing: -.02em; }
 .report-description.report-catalogue-record {
   margin-block: 0 2.5rem;
   padding: clamp(1.35rem, 3vw, 2.2rem);
-  border: 1px solid #dfe3e8;
+  border: 1px solid var(--line-dark);
   border-radius: 14px;
-  background: #f7f8fa;
+  background: var(--ink);
+  color: var(--white);
 }
 .report-catalogue-record h2 {
   margin: 0 0 1rem;
+  color: var(--white);
   font-size: 1.35rem;
+}
+.report-catalogue-record .report-description-main > p:last-child {
+  color: var(--muted-dark);
+}
+.report-catalogue-record .report-facts div {
+  border-color: var(--line-dark);
+}
+.report-catalogue-record .report-facts dt {
+  color: var(--muted-dark);
+}
+.report-catalogue-record .report-facts dd {
+  color: var(--white);
 }
 .report-catalogue-record .report-facts div:last-child { padding-bottom: 0; border-bottom: 0; }
 

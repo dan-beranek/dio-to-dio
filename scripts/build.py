@@ -1781,9 +1781,6 @@ def scholarly_report_page(
     manifest_url: str,
     project_metadata: dict,
 ) -> str:
-    if record.get("id") != "leo-ai":
-        fail("The scholarly pilot renderer is restricted to the Leo AI report.")
-
     model = html.escape(record["model"])
     title = html.escape(record["title"])
     description = html.escape(record["description"])
@@ -1793,24 +1790,25 @@ def scholarly_report_page(
     meta_title = record.get("meta_title", "").strip()
     meta_description = record.get("meta_description", "").strip()
     if not meta_title or len(meta_title) > 65:
-        fail("leo-ai: missing or overlong SEO meta title.")
+        fail(f"{record['id']}: missing or overlong SEO meta title.")
     if not meta_description or len(meta_description) > 165:
-        fail("leo-ai: missing or overlong SEO meta description.")
+        fail(f"{record['id']}: missing or overlong SEO meta description.")
 
     citation_date = record.get("citation_publication_date", "")
-    date_match = re.fullmatch(r"(\d{4})/(\d{1,2})/(\d{1,2})", citation_date)
+    date_match = re.fullmatch(r"(\d{4})/(\d{1,2})(?:/(\d{1,2}))?", citation_date)
     if not date_match:
-        fail("leo-ai: citation_publication_date must be YYYY/M/D.")
+        fail(f"{record['id']}: citation_publication_date must be YYYY/M or YYYY/M/D.")
     year, month, day = date_match.groups()
-    month_int, day_int = int(month), int(day)
-    if not (1 <= month_int <= 12 and 1 <= day_int <= 31):
-        fail("leo-ai: invalid citation publication date.")
-    publication_iso = f"{year}-{month_int:02d}-{day_int:02d}"
+    month_int = int(month)
+    day_int = int(day) if day else None
+    if not (1 <= month_int <= 12) or (day_int is not None and not 1 <= day_int <= 31):
+        fail(f"{record['id']}: invalid citation publication date.")
+    publication_iso = f"{year}-{month_int:02d}" + (f"-{day_int:02d}" if day_int else "")
     month_names = (
         "January", "February", "March", "April", "May", "June",
         "July", "August", "September", "October", "November", "December",
     )
-    publication_display = f"{month_names[month_int - 1]} {day_int}, {year}"
+    publication_display = f"{month_names[month_int - 1]} {day_int}, {year}" if day_int else f"{month_names[month_int - 1]} {year}"
 
     author_value = project_metadata.get("publication_author", "Daniel Beránek")
     affiliation_value = project_metadata.get(
@@ -1830,7 +1828,12 @@ def scholarly_report_page(
         preamble_html, summary_html, summary_kind
     )
     page_url = urljoin(site_url, record["html"])
-    pdf_filename = Path(record["pdf"]).name
+    original_pdf_filename = Path(record["pdf"]).name
+    pdf_filename = (
+        Path(record["pdf"]).stem + "-abstract-edition.pdf"
+        if record.get("generate_abstract_pdf_edition")
+        else original_pdf_filename
+    )
     html_filename = Path(record["pdf"]).with_suffix(".html").name
     pdf_url = urljoin(site_url, "sources/pdf/" + pdf_filename)
     canonical = html.escape(page_url, quote=True)
@@ -1842,7 +1845,7 @@ def scholarly_report_page(
 
     page_profile = keyword_profiles.get(record["id"])
     if page_profile is None:
-        fail("Missing keyword surface profile for Leo AI.")
+        fail(f"Missing keyword surface profile for {record['id']}.")
     schema = build_jsonld(
         structured_data, site_url, all_records, integrity_records,
         current_record=record, keyword_profiles=keyword_profiles
@@ -1851,7 +1854,22 @@ def scholarly_report_page(
 
     citation_keywords = html.escape("; ".join(page_profile["keywords"]), quote=True)
     pdf_link = html.escape(pdf_filename, quote=True)
+    original_pdf_link = html.escape(original_pdf_filename, quote=True)
     md_link = html.escape("../markdown/" + Path(record["markdown"]).name, quote=True)
+    abstract_provenance = record.get("abstract_provenance", "").strip()
+    abstract_provenance_markup = (
+        f'<div><dt>Abstract provenance</dt><dd>{html.escape(abstract_provenance)}</dd></div>'
+        if abstract_provenance else ""
+    )
+    if record.get("generate_abstract_pdf_edition"):
+        pdf_links_markup = (
+            f'<a class="citation_pdf_url" href="{pdf_link}" type="application/pdf">PDF edition · Abstract</a>'
+            f'<a href="{original_pdf_link}" type="application/pdf">Original PDF</a>'
+        )
+    else:
+        pdf_links_markup = (
+            f'<a class="citation_pdf_url" href="{pdf_link}" type="application/pdf">PDF</a>'
+        )
 
     return f'''<!doctype html>
 <html lang="{language}">
@@ -1912,7 +1930,7 @@ def scholarly_report_page(
       <p class="citation_publication_date"><time datetime="{publication_iso}">{publication_display}</time></p>
       <p class="eyebrow report-kind">Author-led research report · {index:02d} / {total:02d}</p>
       <div class="report-source-links">
-        <a class="citation_pdf_url" href="{pdf_link}" type="application/pdf">PDF</a>
+        {pdf_links_markup}
         <a href="{md_link}" type="text/markdown">Markdown source</a>
         <a href="{html_filename}" type="text/html">HTML</a>
       </div>
@@ -1929,6 +1947,7 @@ def scholarly_report_page(
         <div><dt>Observation snapshot</dt><dd>{snapshot}</dd></div>
         <div><dt>Prompt arrangement</dt><dd>{prompt}</dd></div>
         <div><dt>Graph approach in this report</dt><dd>{graph}</dd></div>
+        {abstract_provenance_markup}
       </dl>
     </section>
     <section class="report-rendered shell">
@@ -2175,6 +2194,7 @@ def main() -> None:
                 integrity_records, records, keyword_profiles,
                 registry_info["registry_version"], manifest_url, metadata.get("project", {})
             )
+            page_html = "\n".join(line.rstrip() for line in page_html.splitlines()) + "\n"
             validate_scholarly_pilot_page(
                 page_html, record, site_url, metadata.get("project", {}),
                 ROOT / safe_relative(record["pdf"])
@@ -2191,12 +2211,14 @@ def main() -> None:
                 if tracked_html != page_html:
                     fail("Tracked Leo AI scholarly HTML is stale; run scripts/build.py --sync-leo-html.")
         else:
-            page_html = report_page(
+            page_html = scholarly_report_page(
                 record, index, len(records), fragment, site_url, structured_data,
                 integrity_records, records, keyword_profiles,
-                registry_info["registry_version"], manifest_url
+                registry_info["registry_version"], manifest_url, metadata.get("project", {})
             )
 
+        # Keep generated HTML deterministic and compatible with git diff --check.
+        page_html = "\n".join(line.rstrip() for line in page_html.splitlines()) + "\n"
         validate_report_layer_order(page_html, record["id"])
         validate_scholar_citation_metadata(page_html, record, site_url)
         output_path.write_text(page_html, encoding="utf-8")
