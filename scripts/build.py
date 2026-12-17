@@ -958,7 +958,6 @@ def build_jsonld(config: dict, site_url: str, records: list, integrity_records: 
             "@id": website_id,
             "url": site_url,
             "name": config["website"]["name"],
-            "headline": config["website"]["headline"],
             "description": config["website"]["description"],
             "inLanguage": config["website"]["inLanguage"],
             "publisher": person_ref
@@ -1009,6 +1008,7 @@ def build_jsonld(config: dict, site_url: str, records: list, integrity_records: 
             "@id": site_url + "#webpage",
             "url": site_url,
             "name": config["website"]["name"],
+            "headline": config["website"]["headline"],
             "description": config["website"]["description"],
             "inLanguage": config["website"]["inLanguage"],
             "isPartOf": website_ref,
