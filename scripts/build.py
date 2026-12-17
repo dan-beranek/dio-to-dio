@@ -830,6 +830,8 @@ def validate_structured_data(config: dict) -> None:
     dataset = config.get("dataset", {})
     if not dataset.get("@id") or not dataset.get("name") or not dataset.get("description"):
         fail("metadata/structured-data.json has incomplete dataset metadata.")
+    if dataset.get("license") != "https://creativecommons.org/licenses/by/4.0":
+        fail("The Dataset must declare the canonical CC BY 4.0 license URL.")
     expected_about = {
         "https://vocab.danielberanek.cz/dio-odi/#DIO",
         "https://vocab.danielberanek.cz/dio-odi/#ODI"
@@ -974,13 +976,14 @@ def build_jsonld(config: dict, site_url: str, records: list, integrity_records: 
             "name": dataset_config["name"],
             "description": dataset_config["description"],
             "url": site_url,
+            "license": dataset_config["license"],
             "inLanguage": config["website"]["inLanguage"],
             "creator": person_ref,
             "publisher": person_ref,
             "about": [{"@id": uri} for uri in dataset_config["about"]],
             "keywords": dataset_config["keywords"],
             "hasPart": [
-                {"@id": urljoin(site_url, record["html"]) + "#report"}
+                urljoin(site_url, record["html"])
                 for record in records
             ],
             "distribution": [
@@ -1045,6 +1048,13 @@ def build_jsonld(config: dict, site_url: str, records: list, integrity_records: 
     datasets = [node for node in parsed["@graph"] if node.get("@type") == "Dataset"]
     if len(datasets) != 1 or datasets[0].get("@id") != dataset_id:
         fail("Generated JSON-LD does not contain exactly one canonical Dataset node.")
+    dataset_node = datasets[0]
+    if dataset_node.get("license") != dataset_config["license"]:
+        fail("Generated Schema.org Dataset is missing its canonical license URL.")
+    expected_parts = [urljoin(site_url, record["html"]) for record in records]
+    actual_parts = dataset_node.get("hasPart", [])
+    if actual_parts != expected_parts or not all(isinstance(part, str) for part in actual_parts):
+        fail("Dataset hasPart must contain direct URLs for all eleven canonical report pages.")
     return parsed
 
 
@@ -1060,6 +1070,7 @@ def build_dcat_exports(config: dict, site_url: str, records: list, integrity_rec
         "dcterms:description": {"@value": dataset["description"], "@language": "en"},
         "dcterms:creator": {"@id": person_id},
         "dcterms:publisher": {"@id": person_id},
+        "dcterms:license": {"@id": dataset["license"]},
         "dcterms:isPartOf": {"@id": site_url + "#project"},
         "dcterms:language": {"@id": "http://id.loc.gov/vocabulary/iso639-1/en"},
         "dcat:landingPage": {"@id": site_url},
@@ -1107,6 +1118,7 @@ def build_dcat_exports(config: dict, site_url: str, records: list, integrity_rec
         f"  dcterms:description {ttl_literal(dataset['description'])} ;",
         f"  dcterms:creator <{person_id}> ;",
         f"  dcterms:publisher <{person_id}> ;",
+        f"  dcterms:license <{dataset['license']}> ;",
         f"  dcterms:isPartOf <{site_url}#project> ;",
         "  dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;",
         f"  dcat:landingPage <{site_url}> ;",

@@ -248,6 +248,37 @@ jobs:
           curl --fail --location --silent --show-error "${SITE_URL}robots.txt" | grep -F "Sitemap: ${SITE_URL}sitemap.xml"
           curl --fail --location --silent --show-error "${SITE_URL}robots.txt" | grep -F "Agentmap: https://vocab.danielberanek.cz/.well-known/ard.json"
 
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from urllib.request import urlopen
+
+          site = os.environ["SITE_URL"]
+          with urlopen(site) as response:
+              homepage = response.read().decode("utf-8")
+          scripts = re.findall(
+              r'<script\\b(?=[^>]*\\btype=["\\']application/ld\\+json["\\'])[^>]*>(.*?)</script>',
+              homepage,
+              re.IGNORECASE | re.DOTALL,
+          )
+          graphs = [json.loads(payload) for payload in scripts]
+          dataset_nodes = [
+              node
+              for graph in graphs
+              for node in graph.get("@graph", [])
+              if node.get("@type") == "Dataset"
+          ]
+          assert len(dataset_nodes) == 1, f"Expected one Dataset node, found {len(dataset_nodes)}."
+          dataset = dataset_nodes[0]
+          assert dataset.get("license") == "https://creativecommons.org/licenses/by/4.0", "Dataset CC BY 4.0 license is missing or incorrect."
+          parts = dataset.get("hasPart", [])
+          assert len(parts) == 11, f"Expected 11 Dataset.hasPart values, got {len(parts)}."
+          assert all(isinstance(item, str) for item in parts), "Dataset.hasPart values must be direct URLs, not object references."
+          assert all(item.startswith(site + "sources/pdf/") and item.endswith(".html") and "#" not in item for item in parts), "Dataset.hasPart contains a non-canonical report URL."
+          print("Verified Dataset license (CC BY 4.0) and all 11 direct hasPart report URLs.")
+          PY
+
           curl --fail --location --silent --show-error "${SITE_URL}pdf-editions.json" | python3 -c '
           import json, sys
           manifest = json.load(sys.stdin)
