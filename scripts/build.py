@@ -1856,12 +1856,7 @@ def scholarly_report_page(
         preamble_html, summary_html, summary_kind
     )
     page_url = urljoin(site_url, record["html"])
-    original_pdf_filename = Path(record["pdf"]).name
-    pdf_filename = (
-        Path(record["pdf"]).stem + "-abstract-edition.pdf"
-        if record.get("generate_abstract_pdf_edition")
-        else original_pdf_filename
-    )
+    pdf_filename = Path(record["pdf"]).stem + "-abstract-edition.pdf"
     html_filename = Path(record["pdf"]).with_suffix(".html").name
     pdf_url = urljoin(site_url, "sources/pdf/" + pdf_filename)
     canonical = html.escape(page_url, quote=True)
@@ -1882,22 +1877,15 @@ def scholarly_report_page(
 
     citation_keywords = html.escape("; ".join(page_profile["keywords"]), quote=True)
     pdf_link = html.escape(pdf_filename, quote=True)
-    original_pdf_link = html.escape(original_pdf_filename, quote=True)
     md_link = html.escape("../markdown/" + Path(record["markdown"]).name, quote=True)
     abstract_provenance = record.get("abstract_provenance", "").strip()
     abstract_provenance_markup = (
         f'<div><dt>Abstract provenance</dt><dd>{html.escape(abstract_provenance)}</dd></div>'
         if abstract_provenance else ""
     )
-    if record.get("generate_abstract_pdf_edition"):
-        pdf_links_markup = (
-            f'<a class="citation_pdf_url" href="{pdf_link}" type="application/pdf">PDF edition · Abstract</a>'
-            f'<a href="{original_pdf_link}" type="application/pdf">Original PDF</a>'
-        )
-    else:
-        pdf_links_markup = (
-            f'<a class="citation_pdf_url" href="{pdf_link}" type="application/pdf">PDF</a>'
-        )
+    pdf_links_markup = (
+        f'<a class="citation_pdf_url" href="{pdf_link}" type="application/pdf">PDF edition · Abstract</a>'
+    )
 
     return f'''<!doctype html>
 <html lang="{language}">
@@ -2003,7 +1991,7 @@ def validate_scholarly_pilot_page(page_html: str, record: dict, site_url: str, p
                 values.append(html.unescape(content_match.group(2)))
         return values
 
-    expected_pdf = urljoin(site_url, "sources/pdf/" + Path(record["pdf"]).name)
+    expected_pdf = urljoin(site_url, "sources/pdf/" + Path(record["pdf"]).stem + "-abstract-edition.pdf")
     expectations = {
         "citation_title": record["title"],
         "citation_author": project_metadata.get("publication_author", "Daniel Beránek"),
