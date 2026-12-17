@@ -258,7 +258,7 @@ jobs:
           with urlopen(site) as response:
               homepage = response.read().decode("utf-8")
           scripts = re.findall(
-              r'<script type="application/ld\\+json">(.*?)</script>',
+              r'<script type="application/ld[+]json">(.*?)</script>',
               homepage,
               re.IGNORECASE | re.DOTALL,
           )
