@@ -27,6 +27,7 @@ Both metadata blocks use the shared DIO Web Design System dark-surface palette. 
 - Six flat Executive Summaries are promoted to Abstract without requesting new model generations.
 - Gemini Deep Research receives a separate supplied Abstract; its original structured Executive Summary and diagram are retained.
 - Mistral and Gemini 4 Hydrogen Extra-High supplied separate post-generation Abstracts. The Gemini 4 Hydrogen Extra-High text is an addition to the report originally produced by Gemini Pro Latest, not a change of original report attribution.
+- Lumo supplied a separate model-authored Abstract. Its original structured Executive Summary is retained unchanged immediately after it; the available record does not establish the Abstract's exact generation date, original prompt, or model/deployment version.
 
 ## Original PDFs and generated Abstract editions
 
