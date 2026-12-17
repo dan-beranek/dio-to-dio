@@ -100,46 +100,71 @@ jobs:
         run: |
           python3 - <<'PY'
           import json
+          import re
           from pathlib import Path
           from pypdf import PdfReader
           from scripts.build import sha256
           root = Path("site")
-          records = json.loads(Path("metadata/analyses.json").read_text(encoding="utf-8"))["analyses"]
+          config = json.loads(Path("metadata/analyses.json").read_text(encoding="utf-8"))
+          records = config["analyses"]
+          site_url = config.get("project", {}).get("site_url", "https://dan-beranek.github.io/dio-to-dio/")
           manifest = json.loads((root / "pdf-editions.json").read_text(encoding="utf-8"))
           editions = manifest["editions"]
-          assert len(records) == len(editions) == 11, f"Expected 11 public PDF editions, found {len(editions)}"
-          by_id = {record["id"]: record for record in records}
-          expected_names = {Path(record["pdf"]).stem + "-abstract-edition.pdf" for record in records}
-          public_dir = root / "sources" / "pdf"
-          assert {path.name for path in public_dir.glob("*.pdf")} == expected_names
-          for item in editions:
-              record = by_id[item["record_id"]]
-              original = Path(record["pdf"])
-              edition = root / item["abstract_edition_pdf"]
-              assert original.is_file() and edition.is_file(), item["record_id"]
-              assert sha256(original) == item["original_pdf_sha256"], item["record_id"]
-              assert sha256(edition) == item["abstract_edition_pdf_sha256"], item["record_id"]
-              assert not (public_dir / original.name).exists(), item["record_id"]
-              if item["edition_mode"] == "original-already-contained-abstract":
-                  assert sha256(edition) == sha256(original), item["record_id"]
-              else:
-                  assert item["edition_mode"] == "abstract-front-matter", item["record_id"]
-              assert len(PdfReader(str(edition)).pages) == item["edition_page_count"], item["record_id"]
-          for record in records:
-              name = Path(record["pdf"]).stem + "-abstract-edition.pdf"
-              page = (root / record["html"]).read_text(encoding="utf-8")
-              assert name in page, f"{record['id']}: HTML page does not link to its Abstract edition"
-              assert Path(record["pdf"]).name not in page, f"{record['id']}: original PDF leaks into page links"
-          sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
+          assert len(records) == 11, f"Expected 11 reports, found {len(records)}"
+          assert len(editions) == 9, f"Expected 9 generated Abstract editions, found {len(editions)}"
+          edition_by_id = {item["record_id"]: item for item in editions}
+          expected_pdf_files = set()
+          homepage = (root / "index.html").read_text(encoding="utf-8")
+          dcat = (root / "dataset.jsonld").read_text(encoding="utf-8")
           llms = (root / "llms.txt").read_text(encoding="utf-8")
-          dataset = (root / "dataset.jsonld").read_text(encoding="utf-8")
-          assert "Original PDF:" not in llms
+
           for record in records:
               original_name = Path(record["pdf"]).name
-              assert original_name not in sitemap
-              assert original_name not in llms
-              assert original_name not in dataset
-          print("Verified 11 Abstract PDF editions, original-source integrity, and absence of separate original-PDF downloads.")
+              original_source = Path(record["pdf"])
+              original_public = root / "sources" / "pdf" / original_name
+              assert original_source.is_file() and original_public.is_file(), f"{record['id']}: stable original PDF URL/file missing"
+              assert sha256(original_source) == sha256(original_public), f"{record['id']}: original PDF changed in published output"
+              expected_pdf_files.add(original_name)
+              original_url = site_url + "sources/pdf/" + original_name
+              assert original_url in homepage, f"{record['id']}: original PDF DataDownload URL is missing from homepage structured data"
+              assert original_url in dcat, f"{record['id']}: original PDF DCAT distribution URL is missing"
+              assert original_url in llms, f"{record['id']}: original PDF reference is missing from llms.txt"
+
+              if record.get("generate_abstract_pdf_edition"):
+                  item = edition_by_id.get(record["id"])
+                  assert item is not None, f"{record['id']}: generated edition missing from manifest"
+                  edition_name = Path(item["abstract_edition_pdf"]).name
+                  edition = root / item["abstract_edition_pdf"]
+                  assert edition.is_file(), f"{record['id']}: Abstract edition missing"
+                  assert sha256(edition) == item["abstract_edition_pdf_sha256"], f"{record['id']}: Abstract edition checksum mismatch"
+                  assert sha256(original_source) == item["original_pdf_sha256"], f"{record['id']}: original checksum differs from edition manifest"
+                  assert len(PdfReader(str(edition)).pages) == item["edition_page_count"], f"{record['id']}: Abstract edition page count mismatch"
+                  edition_url = site_url + "sources/pdf/" + edition_name
+                  assert edition_url in homepage, f"{record['id']}: Abstract edition DataDownload URL missing from homepage structured data"
+                  assert edition_url in dcat and edition_url in llms, f"{record['id']}: Abstract edition machine-readable reference missing"
+                  preferred_name = edition_name
+              else:
+                  assert record["id"] not in edition_by_id, f"{record['id']}: unexpected duplicate edition generated for a source PDF that already contains Abstract"
+                  preferred_name = original_name
+
+              page_path = root / record["html"]
+              page = page_path.read_text(encoding="utf-8")
+              source_links = re.search(r'<div class="report-source-links">(.*?)</div>', page, re.DOTALL)
+              assert source_links, f"{record['id']}: report source-link row missing"
+              hrefs = re.findall(r'''href=["']([^"']+)["']''', source_links.group(1))
+              pdf_hrefs = [href for href in hrefs if href.lower().endswith(".pdf")]
+              assert len(pdf_hrefs) == 1, f"{record['id']}: expected exactly one visible PDF link, found {pdf_hrefs}"
+              assert pdf_hrefs[0].endswith(preferred_name), f"{record['id']}: visible PDF link does not target preferred asset: {pdf_hrefs[0]}"
+              citation = re.findall(r'<meta\b[^>]*name=["\']citation_pdf_url["\'][^>]*content=["\']([^"\']+)["\']', page, re.IGNORECASE)
+              assert citation == [site_url + "sources/pdf/" + preferred_name], f"{record['id']}: citation_pdf_url diverges from preferred PDF"
+
+          assert set(edition_by_id) == {record["id"] for record in records if record.get("generate_abstract_pdf_edition")}
+          public_pdf_files = {path.name for path in (root / "sources" / "pdf").glob("*.pdf")}
+          assert public_pdf_files == expected_pdf_files | {
+              Path(item["abstract_edition_pdf"]).name for item in editions
+          }, f"Unexpected public PDF inventory: {sorted(public_pdf_files)}"
+
+          print("Verified 11 stable original PDF URLs, 9 Abstract editions, one visible preferred PDF link per report, citation targets, and all source checksums.")
           PY
       - name: Check patch whitespace
         run: git diff --check
