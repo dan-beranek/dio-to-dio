@@ -2216,6 +2216,8 @@ def main() -> None:
                 registry_info["registry_version"], manifest_url, metadata.get("project", {})
             )
 
+        # Keep generated HTML deterministic and compatible with git diff --check.
+        page_html = "\n".join(line.rstrip() for line in page_html.splitlines()) + "\n"
         validate_report_layer_order(page_html, record["id"])
         validate_scholar_citation_metadata(page_html, record, site_url)
         output_path.write_text(page_html, encoding="utf-8")
