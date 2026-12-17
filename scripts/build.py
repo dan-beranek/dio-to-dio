@@ -2194,6 +2194,7 @@ def main() -> None:
                 integrity_records, records, keyword_profiles,
                 registry_info["registry_version"], manifest_url, metadata.get("project", {})
             )
+            page_html = "\n".join(line.rstrip() for line in page_html.splitlines()) + "\n"
             validate_scholarly_pilot_page(
                 page_html, record, site_url, metadata.get("project", {}),
                 ROOT / safe_relative(record["pdf"])
