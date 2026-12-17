@@ -41,7 +41,7 @@ The build stops if:
 - the files in the source folders do not match the catalogue inventory;
 - Pandoc or the source-preservation filter is unavailable.
 
-Before rendering, the build validates the canonical Person identifier and ORCID `sameAs` link in `metadata/structured-data.json`. The Dataset license is declared as CC BY 4.0, and Dataset `hasPart` uses direct URLs to the eleven canonical report pages, as required by Google's Dataset structured-data profile. It emits a consistent Schema.org graph on the landing page and each report page; do not hand-edit JSON-LD in generated HTML.
+Before rendering, the build validates the canonical Person identifier and ORCID `sameAs` link in `metadata/structured-data.json`. The Dataset license is declared as CC BY 4.0 and emitted as both Schema.org `license` and DCAT `dcterms:license`. Dataset `hasPart` uses direct URL values for the eleven canonical report pages, as required by Google's Dataset structured-data profile; it does not use general `CreativeWork` references. The build validates these structures, emits a consistent Schema.org graph on the landing page and each report page, and rejects hand-edited JSON-LD in generated HTML.
 
 The build then:
 - renders the Markdown source to HTML using Pandoc;
