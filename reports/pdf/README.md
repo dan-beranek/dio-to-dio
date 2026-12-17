@@ -1,13 +1,13 @@
 # Original PDF reports and scholarly HTML publication pages
 
-This directory contains the **eleven original PDF reports**, each preserved unchanged in the repository. The Markdown files in `../markdown/` are the authoritative text sources used to render the HTML report pages. They may include clearly documented post-generation Abstracts; these additions do not alter the original PDF files. The website build does not copy these original PDFs into its deployable output; it publishes one `*-abstract-edition.pdf` per report instead.
+This directory contains the **eleven original PDF reports**, each preserved unchanged. The Markdown files in `../markdown/` are the authoritative text sources used to render the HTML report pages. They may include clearly documented post-generation Abstracts; these additions do not alter the original PDF files.
 
 The directory also contains the tracked full-text HTML representation of the Leo AI report:
 
-- `LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf` — original PDF retained in the repository;
+- `LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf` — original PDF;
 - `LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html` — generated full-text HTML representation.
 
-The other ten HTML report pages are generated from Markdown under `sources/pdf/`, alongside the corresponding public `*-abstract-edition.pdf` files. The original source PDFs remain in `reports/pdf/` in the repository and are not copied as separate files to the website.
+The other ten HTML report pages are generated beside their matching original PDFs under `sources/pdf/`. All eleven HTML pages use the shared publication rules in `scripts/build.py`. The previous `/analyses/<report>.html` routes are retained as noindex redirects to these PDF-adjacent canonical HTML pages.
 
 ## Document layers
 
@@ -30,13 +30,13 @@ Both metadata blocks use the shared DIO Web Design System dark-surface palette. 
 
 ## Original PDFs and generated Abstract editions
 
-The original PDF files must not be overwritten, regenerated, renamed, or moved by the website build. They remain in `reports/pdf/` in the repository and are excluded from the website output.
+The original PDF files must not be overwritten, regenerated, renamed, or moved by the website build. The site copies all eleven original PDFs unchanged.
 
-The website publishes exactly one PDF per report under a standardized filename, `*-abstract-edition.pdf`:
-- Nine editions consist of a newly typeset Abstract front page and publication note followed by the unchanged original PDF pages.
-- ChatGPT and Leo AI already contain an Abstract in their original PDFs. For these two reports, the public edition is a byte-identical copy under the same `*-abstract-edition.pdf` naming pattern; no duplicate Abstract page is added.
+Nine reports receive a separately generated PDF edition named `*-abstract-edition.pdf`. Each edition consists of a newly typeset front page containing the Abstract and a short provenance/publication note, followed by the original PDF pages. It is therefore a transparent derivative edition: no original report pages are rewritten or removed. On report pages, the Abstract edition is the single visible PDF download action; the original PDF remains deployed at its established URL for existing links and provenance, and remains represented in machine-readable distribution metadata.
 
-The original PDFs remain available in the repository, but are not separately linked or copied into the published website. The build emits `pdf-editions.json` with all eleven public edition paths, edition modes, page counts, and SHA-256 checksums for both the original source PDFs and the published editions. The original-source checksums are also included in `source-integrity.json`.
+ChatGPT and Leo AI already contain an Abstract in their original PDFs, so no duplicate edition is generated for them.
+
+The build emits `pdf-editions.json` with the generated edition paths, source heading, page counts, and SHA-256 checksums for both original and derived files. The original-file checksums are also included in `source-integrity.json`; derivative files are not misrepresented as original sources.
 
 ## Scholarly citation metadata
 
@@ -47,13 +47,13 @@ All eleven HTML report pages expose these Google Scholar citation meta tags in t
 - `citation_publication_date`
 - `citation_pdf_url`
 
-The PDF URL is absolute and always points to the single public `*-abstract-edition.pdf` for the report. Publication dates follow the dates printed in the source report title pages; where a source states only a month (Grok), the metadata does not invent a day. Citation metadata is intended to support scholarly discovery; it does not guarantee Google Scholar indexing or merging of HTML and PDF records.
+The PDF URL is absolute and points to the generated Abstract edition where present, otherwise to the original PDF. Publication dates follow the dates printed in the source report title pages; where a source states only a month (Grok), the metadata does not invent a day. Citation metadata is intended to support scholarly discovery; it does not guarantee Google Scholar indexing or merging of HTML and PDF records.
 
 The Leo AI scholarly header separates the author heading from affiliation and secondary identifiers. Affiliation, ORCID and email are rendered as paragraphs, with identifier text slightly smaller than the author heading rather than misrepresented as peer headings.
 
 ## Publication identity and scholarly discovery
 
-The Leo AI page uses a scholarly citation header. It is placed beside the public Abstract edition and exposes the same bibliographic title, author, affiliation, contact point, publication date, and an absolute `citation_pdf_url` pointing to the sibling PDF.
+The Leo AI page uses a scholarly citation header. It is placed beside its original PDF, which already contains an Abstract and therefore remains the report's single preferred PDF. It exposes the same bibliographic title, author, affiliation, contact point, publication date, and an absolute `citation_pdf_url` pointing to that sibling PDF.
 
 The experiment tests whether explicit and consistent publication identity improves referential continuity and reconstructability across search engines and scholarly discovery systems. This is an experimental objective, not a claim that Google Scholar will necessarily index the page or merge the HTML and PDF records.
 
@@ -70,6 +70,6 @@ python3 scripts/build.py --sync-leo-html
 python3 scripts/build.py
 ```
 
-The build verifies report-layer ordering and semantics, scholarly citation metadata on all report pages, Leo AI title/author structure and sibling original-PDF URL, the complete Catalogue record, the original PDF inventory and checksums, generated Abstract PDF page counts/checksums, and reproducibility of the generated HTML.
+The build verifies report-layer ordering and semantics, scholarly citation metadata on all report pages, Leo AI title/author structure and sibling original-PDF URL, the complete Catalogue record, all eleven original PDF URLs and checksums, the nine generated Abstract PDF page counts/checksums, one visible preferred PDF link per report page, and reproducibility of the generated HTML.
 
 All eleven canonical HTML pages are co-located with their matching original PDFs. Only the Leo AI HTML representation is tracked in the source repository; the remaining ten are generated from Markdown at build time. The legacy `/analyses/` routes remain redirects. No duplicate original PDFs are required.
