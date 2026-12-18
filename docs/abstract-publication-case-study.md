@@ -23,13 +23,19 @@ Both notifications pointed to the same original PDF of the Leo AI report, not to
 - **Alert target — original Leo AI PDF:** [PDF](https://dan-beranek.github.io/dio-to-dio/sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf)
 - **Related representation — canonical scholarly HTML page (not an alert target):** [HTML](https://dan-beranek.github.io/dio-to-dio/sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html)
 
-The two alerts are recorded as distinct signals, not as two citations: the first explicitly reported one new citation to the author's articles, while the second reported a new article in the author's Google Scholar profile. Both notifications pointed to the original PDF identified above. The HTML URL is included only to identify the related web representation; neither alert pointed to that page. The alerts therefore provided the immediate trigger to inspect the PDF's scholarly identity and its relationship to the HTML representation, then to review whether the rest of the DIO to DIO corpus exposed sufficiently consistent Abstracts, bibliographic metadata and citation targets.
+The two alerts are recorded as distinct signals, not as two citations: the first explicitly reported one new citation to the author's articles, while the second reported a new article in the author's Google Scholar profile. Both notifications pointed to the original PDF identified above. The HTML URL is included only to identify the related web representation; neither alert pointed to that page.
+
+The broader significance was that this PDF belonged to a **secondary, internally oriented research analysis** within the wider DIO work, yet it had entered an external scholarly knowledge and citation system. Its inclusion was treated as an empirical signal and an opportunity to examine the publication representation of the research portfolio as a whole. The response was therefore not limited to improving the one PDF that had surfaced.
+
+Instead, the project became a **corpus-level optimization experiment**: to adapt the way the complete DIO to DIO research set is represented so that its constituent research objects expose the bibliographic identity, document structure, provenance, machine-readable metadata and stable relationships relevant to their identification, inclusion, description, linking and mapping by external knowledge infrastructures. The intention was not to reverse-engineer or optimize exclusively for Google Scholar. Google Scholar was the observed instance that initiated the experiment; the underlying principle is applicable more broadly to scholarly indexes, repositories, knowledge bases and other systems that select and map research objects. This is an effort to improve compatibility and legibility, not a claim that every system's criteria are fully known or that inclusion, ranking or citation can be guaranteed.
 
 Both notifications were received on **16 December 2026 at 13:21 (Europe/Prague)**. The supplied time applies to both messages. The implementation sequence itself is timestamped separately in the development chronology below.
 
 ## 1. Executive overview
 
 The portfolio contains eleven model-authored research reports. Their original publication snapshots belong to October and November 2026. At the start of the publication-layer work, only the ChatGPT and Leo AI original PDFs already contained an Abstract. The remaining reports needed a consistent opening summary for HTML presentation and scholarly discovery, but the original reports and their existing PDF URLs had to remain identifiable and intact.
+
+The initiating event was the appearance of a PDF from a secondary research analysis in an external scholarly knowledge system. The project treated that event as a reason to test whether the **entire research corpus**, rather than only the individual PDF, could be made more legible and compatible with the inclusion and mapping practices of knowledge infrastructures. Google Scholar was the trigger for the experiment, not its conceptual limit.
 
 The solution was deliberately layered rather than destructive:
 
@@ -191,7 +197,9 @@ This work is a practical example of preserving referential continuity while chan
 
 **Semantic layers need machine-readable boundaries.** Paper content, Catalogue metadata and publication metadata are adjacent but not equivalent. Explicit structural markers and validators reduce the risk that a parser treats catalogue descriptions or publication notes as part of the original paper.
 
-These are implementation observations from this project, not evidence that a specific search or scholarly index will necessarily ingest, rank or merge the resulting records.
+**A single inclusion event can motivate corpus-level optimization.** The appearance of one PDF from a secondary research stream in an external scholarly knowledge system can be treated as a signal to examine the representation of the wider corpus. The optimization target is not merely the already-discovered file: it is the consistency and machine-legibility of all relevant research objects, including their bibliographic identity, structure, provenance and relationships. The system that supplied the initial signal is one concrete instance; the principle is not tied to that platform.
+
+These are implementation observations from this project, not evidence that a specific search, repository or scholarly knowledge system will necessarily ingest, include, rank, cite or map the resulting records.
 
 ## 10. Maintained reference locations
 
