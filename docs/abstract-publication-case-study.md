@@ -2,11 +2,30 @@
 
 **Project:** DIO to DIO  
 **Repository:** [dan-beranek/dio-to-dio](https://github.com/dan-beranek/dio-to-dio)  
-**Period covered:** 16–17 December 2026  
+**Initiating event:** Two Google Scholar Alerts concerning the Leo AI report (notification delivery date not recorded)  
+**Implementation period:** 16–17 December 2026  
 **Status:** Implemented, validated and deployed  
 **Last recorded change:** 17 December 2026 — PDF edition date corrected to 2026-12-17
 
 This case study records how the DIO to DIO research portfolio acquired a consistent scholarly opening layer: Abstracts, provenance statements, bibliographic metadata, canonical HTML report pages and separately generated PDF editions. It documents both the editorial decisions and the implementation history so that later maintenance or research can distinguish original report content from subsequent publication-stage additions.
+
+## 0. Initiating event: Google Scholar Alerts
+
+The publication-layer work was initiated after the project author received two Google Scholar Alerts:
+
+1. **“1 new citation to your articles”**
+2. **“New articles in my profile”**
+
+Both notifications concerned the same Leo AI report:
+
+**When the Framework Studies Itself: Distributed Implementation, Reconstruction and Resilience in the DIO/ODI Ecosystem**
+
+- [Original Leo AI PDF](https://dan-beranek.github.io/dio-to-dio/sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf)
+- [Canonical scholarly HTML page](https://dan-beranek.github.io/dio-to-dio/sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html)
+
+The two alerts are recorded as distinct signals, not as two citations: the first explicitly reported one new citation to the author's articles, while the second reported a new article in the author's Google Scholar profile. Both led to the same Leo AI publication being surfaced. The alerts therefore provided the immediate trigger to inspect the publication's scholarly identity and the relationship between its PDF and HTML representations, then to review whether the rest of the DIO to DIO corpus exposed sufficiently consistent Abstracts, bibliographic metadata and citation targets.
+
+The exact delivery date and time of the two notifications were not recorded in the available project notes. They are consequently documented as the initiating event, but are not assigned an invented timestamp. The implementation sequence itself is timestamped separately in the development chronology below.
 
 ## 1. Executive overview
 
@@ -120,7 +139,7 @@ The citation tags support scholarly discovery and machine identification; they d
 
 ## 7. Development chronology
 
-The following PRs record the main sequence of publication-layer decisions. Times are GitHub merge timestamps (UTC).
+The initiating alerts above precede the implementation sequence. The following PRs record the main sequence of publication-layer decisions. Times are GitHub merge timestamps (UTC).
 
 | Date and time (UTC) | Change | Recorded outcome |
 |---|---|---|
