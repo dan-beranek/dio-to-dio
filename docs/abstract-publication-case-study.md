@@ -2,7 +2,7 @@
 
 **Project:** DIO to DIO  
 **Repository:** [dan-beranek/dio-to-dio](https://github.com/dan-beranek/dio-to-dio)  
-**Initiating event:** Two Google Scholar Alerts concerning the Leo AI report (notification delivery date not recorded)  
+**Initiating event:** Two Google Scholar Alerts concerning the Leo AI report, received 16 December 2026 at 13:21 (Europe/Prague)  
 **Implementation period:** 16–17 December 2026  
 **Status:** Implemented, validated and deployed  
 **Last recorded change:** 17 December 2026 — PDF edition date corrected to 2026-12-17
@@ -25,7 +25,7 @@ Both notifications concerned the same Leo AI report:
 
 The two alerts are recorded as distinct signals, not as two citations: the first explicitly reported one new citation to the author's articles, while the second reported a new article in the author's Google Scholar profile. Both led to the same Leo AI publication being surfaced. The alerts therefore provided the immediate trigger to inspect the publication's scholarly identity and the relationship between its PDF and HTML representations, then to review whether the rest of the DIO to DIO corpus exposed sufficiently consistent Abstracts, bibliographic metadata and citation targets.
 
-The exact delivery date and time of the two notifications were not recorded in the available project notes. They are consequently documented as the initiating event, but are not assigned an invented timestamp. The implementation sequence itself is timestamped separately in the development chronology below.
+Both notifications were received on **16 December 2026 at 13:21 (Europe/Prague)**. The supplied time applies to both messages. The implementation sequence itself is timestamped separately in the development chronology below.
 
 ## 1. Executive overview
 
