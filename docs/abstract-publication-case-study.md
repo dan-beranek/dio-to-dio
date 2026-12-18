@@ -2,7 +2,7 @@
 
 **Project:** DIO to DIO  
 **Repository:** [dan-beranek/dio-to-dio](https://github.com/dan-beranek/dio-to-dio)  
-**Initiating event:** Two Google Scholar Alerts concerning the Leo AI report, received 16 December 2026 at 13:21 (Europe/Prague)  
+**Initiating event:** Two Google Scholar Alerts pointing to the original Leo AI PDF, received 16 December 2026 at 13:21 (Europe/Prague)  
 **Implementation period:** 16–17 December 2026  
 **Status:** Implemented, validated and deployed  
 **Last recorded change:** 17 December 2026 — PDF edition date corrected to 2026-12-17
@@ -16,14 +16,14 @@ The publication-layer work was initiated after the project author received two G
 1. **“1 new citation to your articles”**
 2. **“New articles in my profile”**
 
-Both notifications concerned the same Leo AI report:
+Both notifications pointed to the same original PDF of the Leo AI report, not to its HTML page:
 
 **When the Framework Studies Itself: Distributed Implementation, Reconstruction and Resilience in the DIO/ODI Ecosystem**
 
-- [Original Leo AI PDF](https://dan-beranek.github.io/dio-to-dio/sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf)
-- [Canonical scholarly HTML page](https://dan-beranek.github.io/dio-to-dio/sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html)
+- **Alert target — original Leo AI PDF:** [PDF](https://dan-beranek.github.io/dio-to-dio/sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.pdf)
+- **Related representation — canonical scholarly HTML page (not an alert target):** [HTML](https://dan-beranek.github.io/dio-to-dio/sources/pdf/LeoAI-Implementation-Reconstruction-Resilience-DIO-ODI.html)
 
-The two alerts are recorded as distinct signals, not as two citations: the first explicitly reported one new citation to the author's articles, while the second reported a new article in the author's Google Scholar profile. Both led to the same Leo AI publication being surfaced. The alerts therefore provided the immediate trigger to inspect the publication's scholarly identity and the relationship between its PDF and HTML representations, then to review whether the rest of the DIO to DIO corpus exposed sufficiently consistent Abstracts, bibliographic metadata and citation targets.
+The two alerts are recorded as distinct signals, not as two citations: the first explicitly reported one new citation to the author's articles, while the second reported a new article in the author's Google Scholar profile. Both notifications pointed to the original PDF identified above. The HTML URL is included only to identify the related web representation; neither alert pointed to that page. The alerts therefore provided the immediate trigger to inspect the PDF's scholarly identity and its relationship to the HTML representation, then to review whether the rest of the DIO to DIO corpus exposed sufficiently consistent Abstracts, bibliographic metadata and citation targets.
 
 Both notifications were received on **16 December 2026 at 13:21 (Europe/Prague)**. The supplied time applies to both messages. The implementation sequence itself is timestamped separately in the development chronology below.
 
